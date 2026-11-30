@@ -1,25 +1,23 @@
 #include "Trader.h"
 
-// 他のファイル（Field.cppなど）で定義されているステージ番号を参照
 extern int g_currentStage;
+int g_playerGold = 500;
 
-// ==========================================
-// アニメーションデータ定義
-// ==========================================
-static TexAnim _idleMae[] = {
-    {0, 12},
-    {1, 12},
+struct ShopItem {
+    const char* name;
+    int price;
 };
 
-static TexAnim _idleUshiro[] = {
-    {4, 12},
-    {5, 12},
+static ShopItem g_shopItems[] = {
+    { "HP Potion",    100 },
+    { "Attack Boost", 250 },
+    { "Speed Shoes",  200 },
 };
+static const int ITEM_COUNT = sizeof(g_shopItems) / sizeof(g_shopItems);
 
-static TexAnim _idleYoko[] = {
-    {8, 12},
-    {9, 12},
-};
+static TexAnim _idleMae[] = { {0, 12}, {1, 12} };
+static TexAnim _idleUshiro[] = { {4, 12}, {5, 12} };
+static TexAnim _idleYoko[] = { {8, 12}, {9, 12} };
 
 TexAnimData Trader::_anim_data[] = {
     ANIMDATA(_idleMae),
@@ -27,80 +25,175 @@ TexAnimData Trader::_anim_data[] = {
     ANIMDATA(_idleYoko),
 };
 
-// ==========================================
-// コンストラクタ
-// ==========================================
 Trader::Trader(const CVector2D& pos) : Base(eType_Trader)
 {
     m_img = COPY_RESOURCE("Trader", CImage);
     m_img.ChangeAnimation(eAnimIdleMae, true);
 
-    // 初期座標の設定
     m_pos_old = m_pos = pos;
-
-    // 表示サイズ・中心位置の設定
     m_img.SetSize(128, 128);
     m_img.SetCenter(64, 123);
-
-    // 当たり判定用矩形の設定
     m_rect = CRect(-32, -108, 32, 0);
 
-    // フラグ初期化
     m_is_near = false;
     m_is_shop_open = false;
+    m_selected_item = -1;
 }
 
-// ==========================================
-// 更新処理
-// ==========================================
 void Trader::Update()
 {
-    // ★ ステージ5以外になったら即座に自滅（削除）する！
+    // ステージ5以外なら即座に自滅
     if (g_currentStage != 5) {
         m_is_near = false;
         m_is_shop_open = false;
-        SetKill(); // エンジン側に自身を削除させる命令
+        SetKill();
         return;
     }
 
     m_img.UpdateAnimation();
-    m_is_near = false;
-}
 
-// ==========================================
-// 描画処理
-// ==========================================
-void Trader::Draw()
-{
-    // ★ ステージ5以外なら描画しない
-    if (g_currentStage != 5) return;
+    // ★① プレイヤーとの距離判定（横幅150px、高さ250px以内なら会話可能エリア）
+    Base* player = Base::FindObject(eType_Player);
+    if (player) {
+        float diffX = fabsf(player->m_pos.x - m_pos.x);
+        float diffY = fabsf(player->m_pos.y - m_pos.y);
 
-    m_img.SetPos(m_pos);
-    m_img.Draw();
-
-    // DrawRect(); // デバッグ用の枠線は非表示
-}
-
-// ==========================================
-// 当たり判定処理
-// ==========================================
-void Trader::Collision(Base* b)
-{
-    // ★ ステージ5以外なら判定を即遮断（判定残り防止）
-    if (g_currentStage != 5) {
+        if (diffX <= 150.0f && diffY <= 250.0f) {
+            m_is_near = true;
+        }
+        else {
+            m_is_near = false;
+        }
+    }
+    else {
         m_is_near = false;
-        return;
     }
 
-    if (b->GetType() == eType_Player) {
-        // プレイヤーと重なっているかチェック
-        if (Base::CollisionRect(this, b)) {
-            m_is_near = true;
+    // ★② Zキー（eButton1）でショップを開閉
+    if (PUSH(CInput::eButton1)) {
+        if (m_is_shop_open) {
+            m_is_shop_open = false; // 開いている時は閉じる（戻る）
+        }
+        else if (m_is_near) {
+            m_is_shop_open = true;  // 近くにいる時にZキーで開く
+        }
+    }
 
-            // 接近中にZキー（eButton1）が押されたらショップ画面の開閉をトグル
-            if (PUSH(CInput::eButton1)) {
-                m_is_shop_open = !m_is_shop_open;
+    // ショップが開いている時だけマウス選択処理
+    m_selected_item = -1;
+    if (m_is_shop_open) {
+        CVector2D mousePos = CInput::GetMousePoint();
+
+        float startX = 460.0f;
+        float startY = 220.0f;
+        float itemWidth = 200.0f;
+        float itemHeight = 65.0f;
+        float spacing = 80.0f;
+
+        for (int i = 0; i < ITEM_COUNT; ++i) {
+            float boxY = startY + i * spacing;
+
+            if (mousePos.x >= startX && mousePos.x <= startX + itemWidth &&
+                mousePos.y >= boxY && mousePos.y <= boxY + itemHeight)
+            {
+                m_selected_item = i;
             }
         }
     }
+}
+
+void Trader::Draw()
+{
+    if (g_currentStage != 5) return;
+
+    // スクロール位置を考慮して商人描画
+    CVector2D screenPos = GetScreenPos(m_pos);
+    m_img.SetPos(screenPos);
+    m_img.Draw();
+
+    // ★ 接近時：頭上に [Z] SHOP 表示
+    if (m_is_near && !m_is_shop_open) {
+        Utility::DrawQuad(
+            CVector2D(screenPos.x - 60, screenPos.y - 150),
+            CVector2D(120, 36),
+            CVector4D(0.0f, 0.0f, 0.0f, 0.75f)
+        );
+        if (FONT_T()) {
+            FONT_T()->Draw(
+                (int)(screenPos.x - 48),
+                (int)(screenPos.y - 144),
+                1.0f, 1.0f, 1.0f, "[Z] SHOP"
+            );
+        }
+    }
+
+    // ショップ画面描画
+    if (m_is_shop_open) {
+        CVector2D winPos(200, 140);
+        CVector2D winSize(880, 560);
+
+        Utility::DrawQuad(winPos, winSize, CVector4D(0.05f, 0.05f, 0.12f, 0.92f));
+
+        Utility::DrawQuad(winPos, CVector2D(winSize.x, 4), CVector4D(0.9f, 0.75f, 0.2f, 1.0f));
+        Utility::DrawQuad(winPos, CVector2D(4, winSize.y), CVector4D(0.9f, 0.75f, 0.2f, 1.0f));
+        Utility::DrawQuad(CVector2D(winPos.x, winPos.y + winSize.y - 4), CVector2D(winSize.x, 4), CVector4D(0.9f, 0.75f, 0.2f, 1.0f));
+        Utility::DrawQuad(CVector2D(winPos.x + winSize.x - 4, winPos.y), CVector2D(4, winSize.y), CVector4D(0.9f, 0.75f, 0.2f, 1.0f));
+
+        if (FONT_T()) {
+            FONT_T()->Draw((int)winPos.x + 340, (int)winPos.y + 25, 1.0f, 0.85f, 0.2f, "=== ITEM SHOP ===");
+        }
+
+        // PLAYER枠
+        CVector2D pBoxPos(winPos.x + 30, winPos.y + 80);
+        CVector2D pBoxSize(180, 360);
+        Utility::DrawQuad(pBoxPos, pBoxSize, CVector4D(0.1f, 0.14f, 0.22f, 0.85f));
+
+        if (FONT_T()) {
+            FONT_T()->Draw((int)pBoxPos.x + 35, (int)pBoxPos.y + 20, 0.7f, 0.9f, 1.0f, "[ PLAYER ]");
+            FONT_T()->Draw((int)pBoxPos.x + 55, (int)pBoxPos.y + 120, 1.0f, 1.0f, 1.0f, "( Hero )");
+            FONT_T()->Draw((int)pBoxPos.x + 20, (int)pBoxPos.y + 280, 1.0f, 0.9f, 0.3f, "GOLD: %d G", g_playerGold);
+        }
+
+        // TRADER枠
+        CVector2D tBoxPos(winPos.x + winSize.x - 210, winPos.y + 80);
+        CVector2D tBoxSize(180, 360);
+        Utility::DrawQuad(tBoxPos, tBoxSize, CVector4D(0.1f, 0.14f, 0.22f, 0.85f));
+
+        if (FONT_T()) {
+            FONT_T()->Draw((int)tBoxPos.x + 35, (int)tBoxPos.y + 20, 1.0f, 0.85f, 0.2f, "[ TRADER ]");
+            FONT_T()->Draw((int)tBoxPos.x + 50, (int)tBoxPos.y + 120, 1.0f, 0.9f, 0.4f, "( Merchant )");
+            FONT_T()->Draw((int)tBoxPos.x + 25, (int)tBoxPos.y + 280, 0.8f, 0.8f, 0.8f, "Welcome!");
+        }
+
+        // 商品リスト
+        float startX = 460.0f;
+        float startY = 220.0f;
+        float itemWidth = 200.0f;
+        float itemHeight = 65.0f;
+        float spacing = 80.0f;
+
+        for (int i = 0; i < ITEM_COUNT; ++i) {
+            float boxY = startY + i * spacing;
+            bool isSelected = (m_selected_item == i);
+
+            CVector4D bgColor = isSelected ? CVector4D(0.22f, 0.32f, 0.5f, 0.95f) : CVector4D(0.12f, 0.15f, 0.22f, 0.85f);
+            CVector4D borderColor = isSelected ? CVector4D(1.0f, 0.85f, 0.3f, 1.0f) : CVector4D(0.35f, 0.4f, 0.5f, 0.8f);
+
+            Utility::DrawQuad(CVector2D(startX, boxY), CVector2D(itemWidth, itemHeight), bgColor);
+            Utility::DrawQuad(CVector2D(startX, boxY), CVector2D(itemWidth, 2), borderColor);
+            Utility::DrawQuad(CVector2D(startX, boxY), CVector2D(2, itemHeight), borderColor);
+            Utility::DrawQuad(CVector2D(startX, boxY + itemHeight - 2), CVector2D(itemWidth, 2), borderColor);
+            Utility::DrawQuad(CVector2D(startX + itemWidth - 2, boxY), CVector2D(2, itemHeight), borderColor);
+
+            if (FONT_T()) {
+                FONT_T()->Draw((int)startX + 15, (int)boxY + 12, 1.0f, 1.0f, 1.0f, g_shopItems[i].name);
+                FONT_T()->Draw((int)startX + 15, (int)boxY + 36, 1.0f, 0.85f, 0.2f, "%d G", g_shopItems[i].price);
+            }
+        }
+    }
+}
+
+void Trader::Collision(Base* b)
+{
+    // 距離判定はUpdate内で行うため空でOK
 }
