@@ -4,7 +4,7 @@
 extern int g_currentStage;
 
 // プレイヤーの所持ゴールド（初期値 1500G）
-int g_playerGold = 1500;
+int g_playerGold = 1600;
 
 // ==========================================
 // 商品データ定義（6種類・縦3×横2）
