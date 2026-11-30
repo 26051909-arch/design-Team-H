@@ -1,10 +1,10 @@
-#include"GhostT.h"
+#include"GhostY.h"
 #include"Field.h"
 #include"Player.h"
 #include<cmath>
 
 
-GhostT::GhostT(const CVector2D& pos, int direction) : Base(eType_GhostT)
+GhostY::GhostY(const CVector2D& pos, int direction) : Base(eType_GhostT)
 {
     m_img = COPY_RESOURCE("Ghost", CImage);
     //座標設定
@@ -18,6 +18,10 @@ GhostT::GhostT(const CVector2D& pos, int direction) : Base(eType_GhostT)
 
     //体力の初期化(最大20)
     m_hp = 20.0f;
+
+    // 生成されたステージを記録
+    m_stage = g_currentStage;
+
     //通常状態へ
     m_state = eState_Idle;
     //向きの初期化
@@ -53,7 +57,7 @@ GhostT::GhostT(const CVector2D& pos, int direction) : Base(eType_GhostT)
 }
 
 
-void GhostT::StateIdle()
+void GhostY::StateIdle()
 {
 
     //視界にプレイヤーが入った場合
@@ -83,7 +87,7 @@ void GhostT::StateIdle()
 }
 
 
-void GhostT::StateChase()
+void GhostY::StateChase()
 {
 
     //追跡処理
@@ -103,14 +107,13 @@ void GhostT::StateChase()
     float distance = sqrt(dx * dx + dy * dy);
 
 
-    //一定距離まで近づいたら攻撃状態へ
-    const float attack_distance = 50.0f;
-
-    if (distance <= attack_distance)
-    {
-        m_state = eState_Attack;
+    // 距離がほぼ0なら移動しない
+    if (distance < 0.001f)
         return;
-    }
+
+    // プレイヤーと保ちたい距離（ここを調整）
+    const float keep_distance = 200.0f;
+
 
     //移動速度
     const float chase_speed = 4.5f;
@@ -135,48 +138,72 @@ void GhostT::StateChase()
 
 
 
-    // 向きに応じてチェイスアニメーションに変更
+    // 向きに応じてチェイスアニメーションを変更
     switch (m_direction)
     {
     case eDirection_Mae:
         SetPlayerAnimation(eAnimChaseMae);
+        m_flip = false;
         break;
 
     case eDirection_Ushiro:
         SetPlayerAnimation(eAnimChaseUshiro);
+        m_flip = false;
         break;
 
     case eDirection_Left:
+        SetPlayerAnimation(eAnimChaseYoko);
+        m_flip = true;
+        break;
+
     case eDirection_Right:
         SetPlayerAnimation(eAnimChaseYoko);
+        m_flip = false;
         break;
     }
 
 
-    // 移動方向を正規化して移動
-    m_vec.x = dx / distance;
-    m_vec.y = dy / distance;
+    // 保ちたい距離より離れている場合だけ近づく
+    if (distance > keep_distance)
+    {
+        float move_distance = distance - keep_distance;
 
-    m_pos.x += m_vec.x * chase_speed;
-    m_pos.y += m_vec.y * chase_speed;
+        // 1フレームで移動しすぎないようにする
+        if (move_distance > chase_speed)
+            move_distance = chase_speed;
+
+        // 移動方向を正規化して移動
+        m_vec.x = dx / distance;
+        m_vec.y = dy / distance;
+
+        m_pos.x += m_vec.x * move_distance;
+        m_pos.y += m_vec.y * move_distance;
+    }
+    else
+    {
+        // 距離を保つために停止
+        m_vec.x = 0;
+        m_vec.y = 0;
+    }
+
 
 }
 
 
-void GhostT::StateAttack()
+void GhostY::StateAttack()
 {
 
 }
 
 
-void GhostT::StateDeath()
+void GhostY::StateDeath()
 {
 
 }
 
 
 
-bool GhostT::CheckSight()
+bool GhostY::CheckSight()
 {
     // プレイヤーを取得
     Player* player = dynamic_cast<Player*>(Base::FindObject(eType_Player));
@@ -214,7 +241,7 @@ bool GhostT::CheckSight()
 }
 
 
-void GhostT::DrawSight()
+void GhostY::DrawSight()
 {
     float left;
     float top = m_pos.y - 108.0f;
@@ -246,8 +273,13 @@ void GhostT::DrawSight()
 }
 
 
-void GhostT::Update()
+void GhostY::Update()
 {
+
+    // 自分の所属ステージではない場合は行動しない
+    if (g_currentStage != m_stage)
+        return;
+
     m_pos_old = m_pos;
 
     switch (m_state)
@@ -276,8 +308,12 @@ void GhostT::Update()
 }
 
 
-void GhostT::Draw()
+void GhostY::Draw()
 {
+
+    // 自分の所属ステージではない場合は描画しない
+    if (g_currentStage != m_stage)
+        return;
 
     //視界を描画
     DrawSight();
@@ -292,8 +328,12 @@ void GhostT::Draw()
 }
 
 
-void GhostT::Collision(Base* b)
+void GhostY::Collision(Base* b)
 {
+
+    if (g_currentStage != m_stage)
+        return;
+
     switch (b->m_type) {
     case eType_Field:
         if (Field* f = dynamic_cast<Field*>(b)) {
@@ -339,7 +379,7 @@ void GhostT::Collision(Base* b)
 
 
 
-void GhostT::TakeDamage(float damage)
+void GhostY::TakeDamage(float damage)
 {
 
     if (m_state == eState_Death)
@@ -355,7 +395,7 @@ void GhostT::TakeDamage(float damage)
 
 
 
-void GhostT::SetPlayerAnimation(int anim)
+void GhostY::SetPlayerAnimation(int anim)
 {
 
     //現在と同じアニメーションなら何もしない
@@ -517,7 +557,7 @@ static TexAnim _deathYokoC[] = {
 };
 
 
-TexAnimData GhostT::_anim_data[] = {
+TexAnimData GhostY::_anim_data[] = {
     ANIMDATA(_warkMae),
     ANIMDATA(_chaseMae),
     ANIMDATA(_warkUshiro),

@@ -1,5 +1,14 @@
 #include "Field.h"
 #include"Trader.h"
+#include"GhostY.h"
+
+
+// ステージごとの幽霊生成フラグ
+bool g_stage1GhostCreated = false;
+bool g_stage2GhostCreated = false;
+bool g_stage3GhostCreated = false;
+bool g_stage4GhostCreated = false;
+bool g_stage5GhostCreated = false;
 
 // 迷路のマップデータ（0:空, 1:床, 2~6:壁, 7~10:移動口）
 static int mazeData1[MAP_HEIGHT][MAP_WIDTH] = {
@@ -249,13 +258,30 @@ int GetMapTile(int stage, int row, int col) {
 // コンストラクタ
 Field::Field() : Base(eType_Field) {
     m_img = COPY_RESOURCE("MapTip", CImage);
+
+
     m_stage5CharacterCreated = false; // フラグ初期化
+   
 }
 
 void Field::Update() {
+
+    // ステージ1の幽霊を生成
+    if (g_currentStage == 1 && !g_stage1GhostCreated)
+    {
+        new GhostY(CVector2D(640, 768), GhostY::eDirection_Right);
+
+        // 生成済みにする
+        g_stage1GhostCreated = true;
+    }
+   
+
+
+
     if (g_currentStage == 5) {
         // ★ ステージ5に入ったら1体だけ商人を作成
         if (!m_stage5CharacterCreated) {
+
             new Trader(CVector2D(960, 248));
             m_stage5CharacterCreated = true;
         }

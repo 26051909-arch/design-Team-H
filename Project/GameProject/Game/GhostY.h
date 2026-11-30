@@ -2,7 +2,7 @@
 #include"Base/Base.h"
 
 
-class GhostT : public Base
+class GhostY : public Base
 {
 private:
 	//アニメーションの種類
@@ -76,7 +76,7 @@ public:
 
 
 
-	GhostT(const CVector2D& pos, int direction);
+	GhostY(const CVector2D& pos, int direction);
 	//視界の判定
 	bool CheckSight();
 	//視界の描画
@@ -93,6 +93,9 @@ public:
 
 	//現在のアニメーション
 	int m_anim;
+
+	// 生成されたステージ
+	int m_stage;
 
 	static TexAnimData _anim_data[];
 
