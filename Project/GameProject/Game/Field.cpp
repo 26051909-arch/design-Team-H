@@ -1,6 +1,7 @@
 #include "Field.h"
 #include"Trader.h"
 #include"GhostY.h"
+#include"GhostT.h"
 
 
 // ステージごとの幽霊生成フラグ
@@ -276,6 +277,15 @@ void Field::Update() {
     }
    
 
+
+    // ステージ3の幽霊を生成
+    if (g_currentStage == 3 && !g_stage3GhostCreated)
+    {
+        new GhostT(CVector2D(300, 300), GhostT::eDirection_Mae);
+
+        // 生成済みにする
+        g_stage3GhostCreated = true;
+    }
 
 
     if (g_currentStage == 5) {

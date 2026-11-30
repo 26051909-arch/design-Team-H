@@ -1,6 +1,7 @@
 #include "Base/Base.h"
 #include"Game/Player.h"
 #include"Game/GhostY.h"
+#include"Game/GhostT.h"
 #include"Game/Trader.h"
 
 
@@ -99,6 +100,8 @@ void Init(void)
 	ADD_RESOURCE("Player", CImage::CreateImage("Image/Player/HitoSprite(3).png", Player::_anim_data, 128, 128));
 	ADD_RESOURCE("Trader", CImage::CreateImage("Image/Shouninn/ShouninnSprite.png", Trader::_anim_data, 128, 128));
 	ADD_RESOURCE("Ghost", CImage::CreateImage("Image/Ghost/BoureiSprite.png", GhostY::_anim_data, 128, 128));
+	ADD_RESOURCE("Ghost", CImage::CreateImage("Image/Ghost/BoureiSprite.png", GhostT::_anim_data, 128, 128));
+
 
 
 
