@@ -97,6 +97,12 @@ public:
 	// 生成されたステージ
 	int m_stage;
 
+	// 生成時の座標を保存
+	CVector2D m_startPos;
+
+	// 生成時の向きを保存
+	int m_startDirection;
+
 	static TexAnimData _anim_data[];
 
 };

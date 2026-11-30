@@ -9,6 +9,11 @@ GhostY::GhostY(const CVector2D& pos, int direction) : Base(eType_GhostT)
     m_img = COPY_RESOURCE("Ghost", CImage);
     //座標設定
     m_pos_old = m_pos = pos;
+
+    // 生成時の座標と向きを保存
+    m_startPos = pos;
+    m_startDirection = direction;
+
     //サイズ設定
     m_img.SetSize(128, 128);
     //中心位置設定
@@ -60,6 +65,31 @@ GhostY::GhostY(const CVector2D& pos, int direction) : Base(eType_GhostT)
 void GhostY::StateIdle()
 {
 
+    // 通常歩行アニメーションに戻す
+    switch (m_direction)
+    {
+    case eDirection_Mae:
+        SetPlayerAnimation(eAnimWarkMae);
+        m_flip = false;
+        break;
+
+    case eDirection_Ushiro:
+        SetPlayerAnimation(eAnimWarkUshiro);
+        m_flip = false;
+        break;
+
+    case eDirection_Left:
+        SetPlayerAnimation(eAnimWarkYoko);
+        m_flip = true;
+        break;
+
+    case eDirection_Right:
+        SetPlayerAnimation(eAnimWarkYoko);
+        m_flip = false;
+        break;
+    }
+
+
     //視界にプレイヤーが入った場合
     if (CheckSight())
     {
@@ -76,9 +106,16 @@ void GhostY::StateIdle()
     {
         m_vec.x = -walk_speed;
     }
-    else
+    else if (m_direction == eDirection_Right)
     {
         m_vec.x = walk_speed;
+    }
+    else
+    {
+        // 前後を向いている場合は右向きにする
+        m_direction = eDirection_Right;
+        m_vec.x = walk_speed;
+        m_flip = false;
     }
 
     //移動
@@ -276,9 +313,28 @@ void GhostY::DrawSight()
 void GhostY::Update()
 {
 
-    // 自分の所属ステージではない場合は行動しない
+    // 自分の所属ステージではない場合
     if (g_currentStage != m_stage)
+    {
+        // 元の座標に戻す
+        m_pos = m_startPos;
+        m_pos_old = m_startPos;
+
+        // 元の向きに戻す
+        m_direction = m_startDirection;
+        m_flip = (m_direction == eDirection_Left);
+
+        // 通常状態に戻す
+        m_state = eState_Idle;
+
+        // 移動速度をリセット
+        m_vec.x = 0;
+        m_vec.y = 0;
+
         return;
+    }
+
+    
 
     m_pos_old = m_pos;
 
@@ -353,7 +409,8 @@ void GhostY::Collision(Base* b)
                 {
                     m_direction = eDirection_Left;
                 }
-                else {
+                else if(m_direction == eDirection_Left) 
+                {
                     m_direction = eDirection_Right;
                 }
               
