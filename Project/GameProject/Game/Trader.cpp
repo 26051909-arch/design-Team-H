@@ -1,7 +1,7 @@
 #include "Trader.h"
 
 extern int g_currentStage;
-int g_playerGold = 500;
+int g_playerGold = 450;
 
 struct ShopItem {
     const char* name;
@@ -9,7 +9,7 @@ struct ShopItem {
 };
 
 static ShopItem g_shopItems[] = {
-    { "HP Potion",    100 },
+    { "はさみ",    100 },
     { "Attack Boost", 250 },
     { "Speed Shoes",  200 },
 };
@@ -42,7 +42,7 @@ Trader::Trader(const CVector2D& pos) : Base(eType_Trader)
 
 void Trader::Update()
 {
-    // ステージ5以外なら即座に自滅
+    // ステージ5以外なら自滅
     if (g_currentStage != 5) {
         m_is_near = false;
         m_is_shop_open = false;
@@ -52,34 +52,28 @@ void Trader::Update()
 
     m_img.UpdateAnimation();
 
-    // ★① プレイヤーとの距離判定（横幅150px、高さ250px以内なら会話可能エリア）
+    // 1. プレイヤーとの距離判定（横150px, 縦250px以内）
     Base* player = Base::FindObject(eType_Player);
     if (player) {
         float diffX = fabsf(player->m_pos.x - m_pos.x);
         float diffY = fabsf(player->m_pos.y - m_pos.y);
-
-        if (diffX <= 150.0f && diffY <= 250.0f) {
-            m_is_near = true;
-        }
-        else {
-            m_is_near = false;
-        }
+        m_is_near = (diffX <= 150.0f && diffY <= 250.0f);
     }
     else {
         m_is_near = false;
     }
 
-    // ★② Zキー（eButton1）でショップを開閉
+    // 2. Zキーでショップ開閉
     if (PUSH(CInput::eButton1)) {
         if (m_is_shop_open) {
-            m_is_shop_open = false; // 開いている時は閉じる（戻る）
+            m_is_shop_open = false; // 開いている時は閉じる
         }
         else if (m_is_near) {
-            m_is_shop_open = true;  // 近くにいる時にZキーで開く
+            m_is_shop_open = true;  // 近くにいる時は開く
         }
     }
 
-    // ショップが開いている時だけマウス選択処理
+    // 3. マウスのホバー選択 ＆ 左クリックで購入処理
     m_selected_item = -1;
     if (m_is_shop_open) {
         CVector2D mousePos = CInput::GetMousePoint();
@@ -96,12 +90,18 @@ void Trader::Update()
             if (mousePos.x >= startX && mousePos.x <= startX + itemWidth &&
                 mousePos.y >= boxY && mousePos.y <= boxY + itemHeight)
             {
-                m_selected_item = i;
+                m_selected_item = i; // ホバー表示用の番号
+
+                // ★ 左クリック（eMouseL）で購入！
+                if (PUSH(CInput::eMouseL)) {
+                    if (g_playerGold >= g_shopItems[i].price) {
+                        g_playerGold -= g_shopItems[i].price; // Goldを減らす
+                    }
+                }
             }
         }
     }
 }
-
 void Trader::Draw()
 {
     if (g_currentStage != 5) return;
@@ -161,7 +161,7 @@ void Trader::Draw()
 
         if (FONT_T()) {
             FONT_T()->Draw((int)tBoxPos.x + 35, (int)tBoxPos.y + 20, 1.0f, 0.85f, 0.2f, "[ TRADER ]");
-            FONT_T()->Draw((int)tBoxPos.x + 50, (int)tBoxPos.y + 120, 1.0f, 0.9f, 0.4f, "( Merchant )");
+            FONT_T()->Draw((int)tBoxPos.x + 25, (int)tBoxPos.y + 120, 1.0f, 0.9f, 0.4f, "( Merchant )");
             FONT_T()->Draw((int)tBoxPos.x + 25, (int)tBoxPos.y + 280, 0.8f, 0.8f, 0.8f, "Welcome!");
         }
 

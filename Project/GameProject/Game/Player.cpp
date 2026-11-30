@@ -1,6 +1,6 @@
 ﻿#include "Player.h"
 #include "Field.h"
-#include"Trader.h"
+#include "Trader.h"
 
 
 
@@ -338,7 +338,11 @@ void Player::StateDown()
 void Player::Update()
 {
 
-
+    // ★ショップが開いている間は操作・移動をストップする
+    Trader* trader = dynamic_cast<Trader*>(Base::FindObject(eType_Trader));
+    if (trader && trader->IsShopOpen()) {
+        return; // ショップが開いていたらここで更新処理を抜ける（動けない）
+    }
 
 
 
