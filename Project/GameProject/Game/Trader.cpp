@@ -15,18 +15,13 @@ struct ShopItem {
 };
 
 static ShopItem g_shopItems[] = {
-    { "Debug Item",100 }, // i = 0: 何度でも購入可能
-    { "Item 2",    120 }, // i = 1: 購入したアイテムだけ個別SOLD OUT
-    { "Item 3",    250 }, // i = 2
-    { "Item 4",    200 }, // i = 3
-    { "Item 5",    200 }, // i = 4
-    { "Item 6",    500 }, // i = 5
+    { "清めた水", 100 }, // 何度でも購入可能
+    { "薬",       120 }, // 何度でも購入可能
+    { "弓矢",     250 }, // 何度でも購入可能
 };
 
 static const int ITEM_COUNT = sizeof(g_shopItems) / sizeof(g_shopItems[0]);
 
-// ★ 個別SOLD OUT管理用配列（初期値はすべてfalse）
-bool g_isSoldOut[ITEM_COUNT] = { false };
 
 // ==========================================
 // アニメーションデータ定義
@@ -121,14 +116,24 @@ void Trader::Update()
 
                 // 左クリックで購入！
                 if (PUSH(CInput::eMouseL)) {
-                    // ★ まだSOLD OUTになっておらず、ゴールドが足りている場合
-                    if (!g_isSoldOut[i] && g_playerGold >= g_shopItems[i].price) {
+                    // ★ ゴールドが足りている場合（すべて何度でも購入可能！）
+                    if (g_playerGold >= g_shopItems[i].price) {
                         g_playerGold -= g_shopItems[i].price; // ゴールド消費
 
-                        // HP Potion (0番) 以外は、購入したアイテムだけ個別にSOLD OUTにする
-                        if (i != 0) {
-                            g_isSoldOut[i] = true;
+                        //  購入したアイテムの付与処理（所持数を増やすなど）
+                        switch (i) {
+                        case 0: // 清めた水
+                            // g_itemWater++; や 所持品追加処理
+                            break;
+                        case 1: // 薬
+                            // g_itemPotion++; や 所持品追加処理
+                            break;
+                        case 2: // 弓矢
+                            // g_arrowCount += 10; など矢の数を増やす処理
+                            break;
                         }
+
+                        // ※ g_isSoldOut[i] = true; の処理を消すことで、何度でも買えるようになります！
                     }
                 }
             }
@@ -162,7 +167,6 @@ void Trader::Draw()
             );
         }
     }
-
     // ショップ画面描画
     if (m_is_shop_open) {
         CVector2D winPos(200, 140);
@@ -217,24 +221,16 @@ void Trader::Draw()
             float boxY = startY + row * spacingY;
             bool isSelected = (m_selected_item == i);
 
-            // ★ 対象のアイテムが個別にSOLD OUTかチェック
-            bool isSoldOut = g_isSoldOut[i];
-
             CVector4D bgColor;
             CVector4D borderColor;
 
-            if (isSoldOut) {
-                // 売り切れ時：暗いグレー色
-                bgColor = CVector4D(0.08f, 0.08f, 0.1f, 0.8f);
-                borderColor = CVector4D(0.2f, 0.2f, 0.25f, 0.6f);
-            }
-            else if (isSelected) {
-                // 選択中：青明るめ
+            if (isSelected) {
+                // 選択中：青明るめ＆金枠
                 bgColor = CVector4D(0.22f, 0.32f, 0.5f, 0.95f);
                 borderColor = CVector4D(1.0f, 0.85f, 0.3f, 1.0f);
             }
             else {
-                // 通常時：濃い青
+                // 通常時：濃い青＆グレー枠
                 bgColor = CVector4D(0.12f, 0.15f, 0.22f, 0.85f);
                 borderColor = CVector4D(0.35f, 0.4f, 0.5f, 0.8f);
             }
@@ -246,20 +242,12 @@ void Trader::Draw()
             Utility::DrawQuad(CVector2D(boxX, boxY + itemHeight - 2), CVector2D(itemWidth, 2), borderColor);
             Utility::DrawQuad(CVector2D(boxX + itemWidth - 2, boxY), CVector2D(2, itemHeight), borderColor);
 
-            // テキストを描画
+            // テキストを描画（全アイテム通常表示）
             if (FONT_T()) {
-                if (isSoldOut) {
-                    // 売り切れ表示
-                    FONT_T()->Draw((int)boxX + 10, (int)boxY + 12, 0.5f, 0.5f, 0.5f, g_shopItems[i].name);
-                    FONT_T()->Draw((int)boxX + 10, (int)boxY + 36, 0.8f, 0.2f, 0.2f, "SOLD OUT");
-                }
-                else {
-                    // 通常表示
-                    FONT_T()->Draw((int)boxX + 10, (int)boxY + 12, 0.85f, 1.0f, 1.0f, g_shopItems[i].name);
-                    FONT_T()->Draw((int)boxX + 10, (int)boxY + 36, 0.85f, 0.85f, 0.2f, "%d G", g_shopItems[i].price);
-                }
+                FONT_T()->Draw((int)boxX + 10, (int)boxY + 12, 0.85f, 1.0f, 1.0f, g_shopItems[i].name);
+                FONT_T()->Draw((int)boxX + 10, (int)boxY + 36, 0.85f, 0.85f, 0.2f, "%d G", g_shopItems[i].price);
             }
-        }
+        } 
     }
 }
 
