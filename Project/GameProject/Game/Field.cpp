@@ -308,7 +308,7 @@ int Field::GetTip(const CVector2D& pos) {
 
     return GetMapTile(g_currentStage, row, col);
 }
-// 当たり判定チェック（1, 7以上 はすり抜けOK）
+// 当たり判定チェック（1, 7から10 はすり抜けOK）
 int Field::CollisionPoint(const CVector2D& pos) {
     int t = GetTip(pos);
 
