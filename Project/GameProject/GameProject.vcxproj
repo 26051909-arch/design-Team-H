@@ -22,6 +22,7 @@
     <ClInclude Include="Base\Base.h" />
     <ClInclude Include="Game\DorobouY.h" />
     <ClInclude Include="Game\Field.h" />
+    <ClInclude Include="Game\Geninn.h" />
     <ClInclude Include="Game\GhostT.h" />
     <ClInclude Include="Game\GhostY.h" />
     <ClInclude Include="Game\Player.h" />
@@ -33,6 +34,7 @@
     <ClCompile Include="Base\Base.cpp" />
     <ClCompile Include="Game\DorobouY.cpp" />
     <ClCompile Include="Game\Field.cpp" />
+    <ClCompile Include="Game\Geninn.cpp" />
     <ClCompile Include="Game\GhostT.cpp" />
     <ClCompile Include="Game\GhostY.cpp" />
     <ClCompile Include="Game\Player.cpp" />
