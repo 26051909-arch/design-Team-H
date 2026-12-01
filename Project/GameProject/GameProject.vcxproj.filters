@@ -10,6 +10,7 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Game\GhostT.cpp" />
     <ClCompile Include="Game\DorobouY.cpp" />
+    <ClCompile Include="Game\Geninn.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Base\Base.h" />
@@ -21,5 +22,6 @@
     <ClInclude Include="Global.h" />
     <ClInclude Include="Game\GhostT.h" />
     <ClInclude Include="Game\DorobouY.h" />
+    <ClInclude Include="Game\Geninn.h" />
   </ItemGroup>
 </Project>

@@ -10,6 +10,7 @@ enum {
     eType_GhostY,
     eType_BoureiY,
     eType_BoureiT,
+    eType_Geninn,
     eType_Trader,
     eType_Goal,
     eType_Player_Attack,
