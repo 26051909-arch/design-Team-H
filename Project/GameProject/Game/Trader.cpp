@@ -123,13 +123,13 @@ void Trader::Update()
                         //  購入したアイテムの付与処理（所持数を増やすなど）
                         switch (i) {
                         case 0: // 清めた水
-                            // g_itemWater++; や 所持品追加処理
+                            // g_itemWater++; 追加処理
                             break;
                         case 1: // 薬
-                            // g_itemPotion++; や 所持品追加処理
+                            // g_itemPotion++; 追加処理
                             break;
                         case 2: // 弓矢
-                            // g_arrowCount += 10; など矢の数を増やす処理
+                            // g_arrowCount += 10; 追加処理
                             break;
                         }
 
