@@ -8,6 +8,8 @@ enum {
     eType_Enemy,
     eType_GhostT,
     eType_GhostY,
+    eType_BoureiY,
+    eType_BoureiT,
     eType_Trader,
     eType_Goal,
     eType_Player_Attack,

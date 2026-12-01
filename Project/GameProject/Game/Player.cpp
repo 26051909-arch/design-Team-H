@@ -19,6 +19,7 @@ Player::Player(const CVector2D& pos, int direction) : Base(eType_Player)
     m_img.SetCenter(64, 123);
 
 
+
     //体力の初期化(最大100)
     m_hp = 100.0f;
     //通常状態へ
