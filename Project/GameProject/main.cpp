@@ -2,6 +2,7 @@
 #include"Game/Player.h"
 #include"Game/GhostY.h"
 #include"Game/GhostT.h"
+#include"Game/Fire.h"
 #include"Game/DorobouY.h"
 #include"Game/Trader.h"
 
@@ -102,6 +103,7 @@ void Init(void)
 	ADD_RESOURCE("Trader", CImage::CreateImage("Image/Shouninn/ShouninnSprite.png", Trader::_anim_data, 128, 128));
 	ADD_RESOURCE("Ghost", CImage::CreateImage("Image/Ghost/BoureiSprite.png", GhostY::_anim_data, 128, 128));
 	ADD_RESOURCE("Ghost", CImage::CreateImage("Image/Ghost/BoureiSprite.png", GhostT::_anim_data, 128, 128));
+	ADD_RESOURCE("Fire", CImage::CreateImage("Image/Ghost/HinotamaSprite.png", Fire::_anim_data, 128, 128));
 	//ADD_RESOURCE("Dorobou", CImage::CreateImage("Image/Dorobou/Dorobou.png", DorobouY::_anim_data, 128, 128));
 
 

@@ -1,6 +1,7 @@
 #include"GhostY.h"
 #include"Field.h"
 #include"Player.h"
+#include"Fire.h"
 #include<cmath>
 
 
@@ -33,6 +34,9 @@ GhostY::GhostY(const CVector2D& pos, int direction) : Base(eType_GhostT)
     m_direction = direction;
 
 
+    m_attack_started = false;
+    m_attack_cooldown = 0;
+
     //視界の設定
     m_sight_len = 250.0f;
     m_sight_height = 80.0f;
@@ -47,16 +51,16 @@ GhostY::GhostY(const CVector2D& pos, int direction) : Base(eType_GhostT)
     switch (m_direction)
     {
     case eDirection_Mae:
-        m_img.ChangeAnimation(eAnimWarkMae);
+        SetPlayerAnimation(eAnimWarkMae);
         break;
 
     case eDirection_Ushiro:
-        m_img.ChangeAnimation(eAnimWarkUshiro);
+        SetPlayerAnimation(eAnimWarkUshiro);
         break;
 
     case eDirection_Left:
     case eDirection_Right:
-        m_img.ChangeAnimation(eAnimWarkYoko);
+        SetPlayerAnimation(eAnimWarkYoko);
         break;
     }
 }
@@ -144,12 +148,26 @@ void GhostY::StateChase()
     float distance = sqrt(dx * dx + dy * dy);
 
 
+    // 攻撃後の待機時間を減らす
+    if (m_attack_cooldown > 0)
+    {
+        m_attack_cooldown -= 1.0f / 60.0f;
+    }
+
+    // 一定距離まで近づいたら攻撃状態へ
+    if (distance <= 260.0f && m_attack_cooldown <= 0)
+    {
+        m_state = eState_Attack;
+        return;
+    }
+
+
     // 距離がほぼ0なら移動しない
     if (distance < 0.001f)
         return;
 
     // プレイヤーと保ちたい距離（ここを調整）
-    const float keep_distance = 200.0f;
+    const float keep_distance = 250.0f;
 
 
     //移動速度
@@ -230,6 +248,93 @@ void GhostY::StateChase()
 void GhostY::StateAttack()
 {
 
+    //攻撃開始時の処理
+    if (!m_attack_started)
+    {
+        m_attack_started = true;
+
+
+        //移動を停止
+        m_vec.x = 0;
+        m_vec.y = 0;
+
+
+        // 攻撃アニメーションを設定
+        switch (m_direction)
+        {
+        case eDirection_Mae:
+            SetPlayerAnimation(eAnimAttackMae);
+            m_flip = false;
+            break;
+
+        case eDirection_Ushiro:
+            SetPlayerAnimation(eAnimAttackUshiro);
+            m_flip = false;
+            break;
+
+        case eDirection_Left:
+            SetPlayerAnimation(eAnimAttackYoko);
+            m_flip = true;
+            break;
+
+        case eDirection_Right:
+            SetPlayerAnimation(eAnimAttackYoko);
+            m_flip = false;
+            break;
+        }
+
+        // m_attack_timer = 0;
+        return;
+
+    }
+
+    //アニメーションの終了を確認
+    if (m_img.CheckAnimationEnd())
+    {
+        // プレイヤーを取得
+        Player* player = dynamic_cast<Player*>(
+            Base::FindObject(eType_Player)
+            );
+
+        if (player != nullptr)
+        {
+            // プレイヤーの方向を計算
+            float dx = player->m_pos.x - m_pos.x;
+            float dy = player->m_pos.y - m_pos.y;
+
+            // 火の玉の向きを決定
+            int direction;
+
+            if (fabs(dx) > fabs(dy))
+            {
+                if (dx < 0)
+                    direction = Fire::eDirection_Left;
+                else
+                    direction = Fire::eDirection_Right;
+            }
+            else
+            {
+                if (dy < 0)
+                    direction = Fire::eDirection_Ushiro;
+                else
+                    direction = Fire::eDirection_Mae;
+            }
+
+            // 火の玉を生成
+            new Fire(m_pos, direction);
+        }
+
+
+        // 攻撃状態をリセット
+        m_attack_started = false;
+
+        // 次の攻撃まで5秒待つ
+        m_attack_cooldown = 5.0f;
+
+        // 追跡状態に戻す
+        m_state = eState_Chase;
+
+    }
 }
 
 
@@ -371,8 +476,12 @@ void GhostY::Draw()
     if (g_currentStage != m_stage)
         return;
 
-    //視界を描画
-    DrawSight();
+    
+     //通常状態の時だけ視界を描画
+    if (m_state == eState_Idle)
+    {
+        DrawSight();
+    }
 
     m_img.SetPos(m_pos);
     m_img.SetFlipH(m_flip);
@@ -461,8 +570,19 @@ void GhostY::SetPlayerAnimation(int anim)
 
     m_anim = anim;
 
-    //アニメーション変更
-    m_img.ChangeAnimation(anim);
+    // 攻撃アニメーションかどうか
+    if (anim == eAnimAttackMae ||
+        anim == eAnimAttackUshiro ||
+        anim == eAnimAttackYoko)
+    {
+        // 攻撃アニメーションはループさせない
+        m_img.ChangeAnimation(anim, false);
+    }
+    else
+    {
+        // それ以外はループさせる
+        m_img.ChangeAnimation(anim, true);
+    }
 
 }
 

@@ -97,6 +97,12 @@ public:
 	// 生成されたステージ
 	int m_stage;
 
+	
+	bool m_attack_started;
+
+	// 攻撃後の待機時間
+	float m_attack_cooldown;
+
 	// 生成時の座標を保存
 	CVector2D m_startPos;
 

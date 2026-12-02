@@ -315,7 +315,13 @@ void GhostT::Draw()
     if (g_currentStage != m_stage)
         return;
 
-    DrawSight();
+
+    //’Êíó‘Ô‚Ì‚¾‚¯‹ŠE‚ğ•`‰æ
+    if (m_state == eState_Idle)
+    {
+        DrawSight();
+    }
+
 
     m_img.SetPos(m_pos);
     m_img.SetFlipH(m_flip);
