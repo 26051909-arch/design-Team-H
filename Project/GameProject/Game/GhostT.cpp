@@ -1,6 +1,7 @@
 #include "GhostT.h"
 #include "Field.h"
 #include "Player.h"
+#include"Fire.h"
 #include <cmath>
 #include <algorithm>
 
@@ -31,8 +32,13 @@ GhostT::GhostT(const CVector2D& pos, int direction)
     // 通常状態
     m_state = eState_Idle;
 
-    // 向き
+    // 向きの初期化
     m_direction = direction;
+
+
+    m_attack_started = false;
+    m_attack_cooldown = 0;
+
 
     // 視界の設定
     m_sight_len = 250.0f;
@@ -44,11 +50,11 @@ GhostT::GhostT(const CVector2D& pos, int direction)
     // 向きに応じたアニメーション
     if (m_direction == eDirection_Mae)
     {
-        m_img.ChangeAnimation(eAnimWarkMae);
+        SetPlayerAnimation(eAnimWarkMae);
     }
     else
     {
-        m_img.ChangeAnimation(eAnimWarkUshiro);
+        SetPlayerAnimation(eAnimWarkUshiro);
     }
 }
 
@@ -95,7 +101,7 @@ void GhostT::StateIdle()
 }
 
 
-// チェイス状態
+//追跡状態
 void GhostT::StateChase()
 {
     Player* player = dynamic_cast<Player*>(
@@ -110,6 +116,22 @@ void GhostT::StateChase()
 
     float distance = sqrt(dx * dx + dy * dy);
 
+
+    // 攻撃後の待機時間を減らす
+    if (m_attack_cooldown > 0)
+    {
+        m_attack_cooldown -= 1.0f / 60.0f;
+    }
+
+    // 一定距離まで近づいたら攻撃状態へ
+    if (distance <= 260.0f && m_attack_cooldown <= 0)
+    {
+        m_state = eState_Attack;
+        return;
+    }
+
+
+    // 距離がほぼ0なら移動しない
     if (distance < 0.001f)
         return;
 
@@ -180,6 +202,94 @@ void GhostT::StateChase()
 
 void GhostT::StateAttack()
 {
+
+    //攻撃開始時の処理
+    if (!m_attack_started)
+    {
+        m_attack_started = true;
+
+
+        //移動を停止
+        m_vec.x = 0;
+        m_vec.y = 0;
+
+
+        // 攻撃アニメーションを設定
+        switch (m_direction)
+        {
+        case eDirection_Mae:
+            SetPlayerAnimation(eAnimAttackMae);
+            m_flip = false;
+            break;
+
+        case eDirection_Ushiro:
+            SetPlayerAnimation(eAnimAttackUshiro);
+            m_flip = false;
+            break;
+
+        case eDirection_Left:
+            SetPlayerAnimation(eAnimAttackYoko);
+            m_flip = true;
+            break;
+
+        case eDirection_Right:
+            SetPlayerAnimation(eAnimAttackYoko);
+            m_flip = false;
+            break;
+        }
+
+        // m_attack_timer = 0;
+        return;
+
+    }
+
+    //アニメーションの終了を確認
+    if (m_img.CheckAnimationEnd())
+    {
+        // プレイヤーを取得
+        Player* player = dynamic_cast<Player*>(
+            Base::FindObject(eType_Player)
+            );
+
+        if (player != nullptr)
+        {
+            // プレイヤーの方向を計算
+            float dx = player->m_pos.x - m_pos.x;
+            float dy = player->m_pos.y - m_pos.y;
+
+            // 火の玉の向きを決定
+            int direction;
+
+            if (fabs(dx) > fabs(dy))
+            {
+                if (dx < 0)
+                    direction = Fire::eDirection_Left;
+                else
+                    direction = Fire::eDirection_Right;
+            }
+            else
+            {
+                if (dy < 0)
+                    direction = Fire::eDirection_Ushiro;
+                else
+                    direction = Fire::eDirection_Mae;
+            }
+
+            // 火の玉を生成
+            new Fire(m_pos, direction);
+        }
+
+
+        // 攻撃状態をリセット
+        m_attack_started = false;
+
+        // 次の攻撃まで5秒待つ
+        m_attack_cooldown = 5.0f;
+
+        // 追跡状態に戻す
+        m_state = eState_Chase;
+
+    }
 }
 
 
@@ -400,11 +510,25 @@ void GhostT::TakeDamage(float damage)
 // アニメーション変更
 void GhostT::SetPlayerAnimation(int anim)
 {
+    //現在と同じアニメーションなら何もしない
     if (m_anim == anim)
         return;
 
     m_anim = anim;
-    m_img.ChangeAnimation(anim);
+    
+    // 攻撃アニメーションかどうか
+    if (anim == eAnimAttackMae ||
+        anim == eAnimAttackUshiro ||
+        anim == eAnimAttackYoko)
+    {
+        // 攻撃アニメーションはループさせない
+        m_img.ChangeAnimation(anim, false);
+    }
+    else
+    {
+        // それ以外はループさせる
+        m_img.ChangeAnimation(anim, true);
+    }
 }
 
 

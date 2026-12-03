@@ -72,6 +72,12 @@ public:
     int m_anim;
     int m_stage;
 
+
+    bool m_attack_started;
+
+    // UŒ‚Œã‚Ì‘Ò‹@ŠÔ
+    float m_attack_cooldown;
+
     // ¶¬‚ÌÀ•W‚ÆŒü‚«
     CVector2D m_startPos;
     int m_startDirection;
