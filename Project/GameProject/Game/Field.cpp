@@ -2,6 +2,7 @@
 #include"Trader.h"
 #include"GhostY.h"
 #include"GhostT.h"
+#include"DorobouY.h"
 
 
 // ステージごとの幽霊生成フラグ
@@ -10,6 +11,16 @@ bool g_stage2GhostCreated = false;
 bool g_stage3GhostCreated = false;
 bool g_stage4GhostCreated = false;
 bool g_stage5GhostCreated = false;
+
+
+// ステージごとの盗人生成フラグ
+bool g_stage1DorobouCreated = false;
+bool g_stage2DorobouCreated = false;
+bool g_stage3DorobouCreated = false;
+bool g_stage4DorobouCreated = false;
+bool g_stage5DorobouCreated = false;
+
+
 // 迷路のマップデータ（0:空, 1:床, 2~6:壁, 7~10:移動口）
 static int mazeData1[MAP_HEIGHT][MAP_WIDTH] = {
     {2 ,4 ,4 ,4 ,4 ,4 ,4 ,7 ,4 ,4 ,4 ,4 ,4 ,4 ,2 },
@@ -266,12 +277,15 @@ Field::Field() : Base(eType_Field) {
 void Field::Update() {
 
     // ステージ1の幽霊を生成
-    if (g_currentStage == 1 && !g_stage1GhostCreated)
+    if (g_currentStage == 1 && !g_stage1GhostCreated && !g_stage1DorobouCreated)
     {
         new GhostY(CVector2D(640, 768), GhostY::eDirection_Right);
+        new DorobouY(CVector2D(640, 500), DorobouY::eDirection_Right);
 
         // 生成済みにする
         g_stage1GhostCreated = true;
+        g_stage1DorobouCreated = true;
+
     }
    
 

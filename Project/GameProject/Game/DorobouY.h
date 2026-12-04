@@ -8,11 +8,11 @@ private:
 	//アニメーションの種類
 	enum {
 		eAnimWarkMae,
-		eAnimRunMae,
+		eAnimChaseMae,
 		eAnimWarkUshiro,
-		eAnimRunUshiro,
+		eAnimChaseUshiro,
 		eAnimWarkYoko,
-		eAnimRunYoko,
+		eAnimChaseYoko,
 		eAnimAttackMae,
 		eAnimAttackUshiro,
 		eAnimAttackYoko,
@@ -30,6 +30,7 @@ private:
 		eState_Idle,
 		eState_Chase,
 		eState_Attack,
+		eState_Damage,
 		eState_Death,
 	};
 
@@ -38,6 +39,7 @@ private:
 	void StateIdle();
 	void StateChase();
 	void StateAttack();
+	void StateDamage();
 	void StateDeath();
 
 
@@ -87,6 +89,12 @@ public:
 
 	// 生成されたステージ
 	int m_stage;
+
+	bool m_attack_started;
+
+	// 攻撃後の待機時間
+	float m_attack_cooldown;
+
 
 	// 生成時の座標を保存
 	CVector2D m_startPos;
