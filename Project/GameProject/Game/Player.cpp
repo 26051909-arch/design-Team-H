@@ -7,6 +7,8 @@
 
 Player::Player(const CVector2D& pos, int direction) : Base(eType_Player)
 {
+    m_max_hp = 100; // ★ 最大HPを100に設定
+    m_hp = m_max_hp; // 初期HPを最大値に
     m_pos_old = m_pos;
     m_is_ground = true;
     m_rect = CRect(-32, -108, 32, 0);
@@ -656,6 +658,41 @@ void Player::Collision(Base* b) {
         }
         break;
     } // switch (b->m_type) の終わり
+
+
+    // --------------------------------------------------
+    // ★ ここにHPバーのコードを貼り付けます！
+    // --------------------------------------------------
+    CVector2D hpPos(20.0f, 20.0f);   // HPバーの位置（左上 20, 20）
+    CVector2D hpSize(200.0f, 20.0f); // HPバーのサイズ（幅200, 高さ20）
+
+    // 1. HPの割合（0.0f 〜 1.0f）を計算
+    float hpRate = (float)m_hp / (float)m_max_hp;
+    if (hpRate < 0.0f) hpRate = 0.0f;
+    if (hpRate > 1.0f) hpRate = 1.0f;
+
+    // 2. 外枠（黒背景）
+    Utility::DrawQuad(hpPos - CVector2D(2, 2), hpSize + CVector2D(4, 4), CVector4D(0.0f, 0.0f, 0.0f, 0.8f));
+
+    // 3. ダメージ部分の背景（暗い赤）
+    Utility::DrawQuad(hpPos, hpSize, CVector4D(0.2f, 0.05f, 0.05f, 0.8f));
+
+    // 4. 残りHPバー（赤色）
+    if (hpRate > 0.0f) {
+        CVector2D currentHpSize(hpSize.x * hpRate, hpSize.y);
+        Utility::DrawQuad(hpPos, currentHpSize, CVector4D(0.85f, 0.15f, 0.15f, 1.0f));
+    }
+
+    // 5. HPバーの右隣に現在HPの数字を表示
+    if (FONT_T()) {
+        int textX = (int)(hpPos.x + hpSize.x + 15.0f);
+        int textY = (int)hpPos.y + 2;
+
+        FONT_T()->Draw(textX, textY, 1.0f, 1.0f, 1.0f, "%d", m_hp);
+    }
+
+
+
 }     // Player::Collision 関数の終わり
 
 

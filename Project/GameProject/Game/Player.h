@@ -59,6 +59,7 @@ private:
 
 	//‘Ì—Í
 	float m_hp;
+	float m_max_hp;
 
 	CImage m_img;
 	bool m_is_ground;
