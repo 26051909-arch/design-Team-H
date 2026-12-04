@@ -18,6 +18,9 @@ private:
 	int m_direction;
 	//反転フラグ
 	bool m_flip;
+	//攻撃有効フラグ
+	bool m_attack;
+
 
 	CImage m_img;
 

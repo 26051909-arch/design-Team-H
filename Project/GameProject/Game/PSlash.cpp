@@ -14,8 +14,15 @@ PSlash::PSlash(const CVector2D& pos, int direction) : Base(eType_PSlash)
     // 中心位置設定
     m_img.SetCenter(64, 64);
 
+    //当たり判定用短形
+    m_rect = CRect(-64, -64, 64, 64);
+
     // 向きの初期化
     m_direction = direction;
+
+    //攻撃有効フラグ
+    m_attack = true;
+
 
     // 左右反転
     m_flip = (m_direction == eDirection_Left);
@@ -95,6 +102,8 @@ void PSlash::Draw()
     m_img.SetFlipH(m_flip);
 
     m_img.Draw();
+    DrawRect();
+
 
 }
 
@@ -102,19 +111,21 @@ void PSlash::Draw()
 void PSlash::Collision(Base* b)
 {
 
+    if (!m_attack) return;
     switch (b->m_type) {
         //敵との判定
-    case eType_Enemy:
-        if (m_type == eType_Player_Attack) {
+    case eType_DorobouY:
             //Enemy型へキャスト、型変換できたら
             if (DorobouY* dy = dynamic_cast<DorobouY*>(b)) {
                 if (Base::CollisionRect(this, b)) {
-                    dy->TakeDamage(50);
+                    dy->TakeDamage(10);
+                    m_attack = false;
+
                 }
             }
+            break;
         }
-        break;
-    }
+       
 
 }
 

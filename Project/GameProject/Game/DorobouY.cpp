@@ -524,7 +524,7 @@ void DorobouY::Collision(Base* b)
 
 
 
-void DorobouY::TakeDamage(float damage)
+void DorobouY::TakeDamage(int damage)
 {
     //HPå∏è≠
     m_hp = max(m_hp - damage, 0);

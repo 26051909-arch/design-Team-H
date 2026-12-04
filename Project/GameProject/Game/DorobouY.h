@@ -82,7 +82,7 @@ public:
 
 
 	//ダメージ処理
-	void TakeDamage(float damage);
+	void TakeDamage(int damage);
 
 	//現在のアニメーション
 	int m_anim;
