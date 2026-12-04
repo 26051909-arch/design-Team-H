@@ -102,6 +102,9 @@ public:
 	//ƒQƒbƒg”¯
 	int m_hear_count;
 
+	// aŒ‚‚ğ¶¬‚µ‚½‚©
+	bool m_slash_created;
+
 	float m_damage_timer = 0.0f;
 
 	//‰ß‹‚ÌˆÊ’u
