@@ -389,7 +389,15 @@ void Player::Update()
         return; // ショップが開いていたらここで更新処理を抜ける（動けない）
     }
 
+    if (PUSH(CInput::eButton2)) // Xキーが押された瞬間
+    {
+        m_hp -= 5; // 5ダメージ引く
 
+        // HPが 0 未満にならないようにガード
+        if (m_hp < 0) {
+            m_hp = 0;
+        }
+    }
 
 
 
@@ -472,52 +480,52 @@ void Player::Draw()
     m_img.Draw();
 
     //DrawRect();
-
-// --------------------------------------------------
-    // ★ 画面左上のHPバー描画（HP量に応じて緑➔黄➔赤に変化）
+     // --------------------------------------------------
+    // ★ 黒い壁の上でもくっきり見えるHPバー設定
     // --------------------------------------------------
-    CVector2D hpPos(50.0f, 50.0f);   // 位置（X:50px, Y:50px）
-    CVector2D hpSize(200.0f, 24.0f); // バーのサイズ（幅200, 高さ24）
+    CVector2D hpPos(50.0f, 50.0f);   // 位置
+    CVector2D hpSize(200.0f, 24.0f); // サイズ
 
     // 1. HPの割合（0.0f 〜 1.0f）を計算
-    float hpRate = (float)m_hp / 100.0f; // ※m_max_hpがある場合は (float)m_max_hp
+    float hpRate = (float)m_hp / 100.0f;
     if (hpRate < 0.0f) hpRate = 0.0f;
     if (hpRate > 1.0f) hpRate = 1.0f;
 
-    // 2. ★ HPの残量によってバーの色を動的に変更する！
+    // 2. HP残量に応じたバーの色
     CVector4D barColor;
     if (hpRate > 0.5f) {
-        // HP 50% 超え：緑色
-        barColor = CVector4D(0.2f, 0.85f, 0.2f, 1.0f);
+        barColor = CVector4D(0.2f, 0.85f, 0.2f, 1.0f);  // 緑
     }
     else if (hpRate > 0.25f) {
-        // HP 25% 〜 50%：黄色
-        barColor = CVector4D(0.95f, 0.8f, 0.1f, 1.0f);
+        barColor = CVector4D(0.95f, 0.8f, 0.1f, 1.0f);  // 黄
     }
     else {
-        // HP 25% 以下（ピンチ！）：赤色
-        barColor = CVector4D(0.9f, 0.15f, 0.15f, 1.0f);
+        barColor = CVector4D(0.9f, 0.15f, 0.15f, 1.0f);  // 赤
     }
 
-    // 3. 外枠（黒背景）
-    Utility::DrawQuad(hpPos - CVector2D(3, 3), hpSize + CVector2D(6, 6), CVector4D(0.0f, 0.0f, 0.0f, 0.8f));
+    // ★ 3. 外枠（くっきり見える「白枠」＆太さを4pxに拡大！）
+    Utility::DrawQuad(hpPos - CVector2D(4, 4), hpSize + CVector2D(8, 8), CVector4D(1.0f, 1.0f, 1.0f, 1.0f));
 
-    // 4. 下地背景（ダークグレー）
-    Utility::DrawQuad(hpPos, hpSize, CVector4D(0.15f, 0.15f, 0.15f, 0.8f));
+    // ★ 4. 下地背景（黒壁と同化しないよう「濃いネイビー」か「ダークグレー」にする）
+    Utility::DrawQuad(hpPos, hpSize, CVector4D(0.15f, 0.15f, 0.25f, 1.0f));
 
-    // 5. 残りHPバー描画（判定した色の barColor を使用）
+    // 5. 残りHPバー描画
     if (hpRate > 0.0f) {
         CVector2D currentHpSize(hpSize.x * hpRate, hpSize.y);
         Utility::DrawQuad(hpPos, currentHpSize, barColor);
     }
 
-    // 6. HPバーの右隣に現在HPの数字を表示
+    // 6. テキスト描画
     if (FONT_T()) {
-        
-        int textX = (int)(hpPos.x + hpSize.x + 11.0f);
-        int textY = (int)hpPos.y + 20;
+        int textY = (int)hpPos.y + 6;
 
-        FONT_T()->Draw(textX, textY, 1.0f, 1.0f, 1.0f, "%d", m_hp);
+        // 左の「HP」
+        int leftTextX = (int)(hpPos.x - 35.0f);
+        FONT_T()->Draw(leftTextX, textY, 1.0f, 1.0f, 1.0f, "HP");
+
+        // 右の数字「100」
+        int rightTextX = (int)(hpPos.x + hpSize.x + 8.0f);
+        FONT_T()->Draw(rightTextX, textY, 1.0f, 1.0f, 1.0f, "%d", m_hp);
     }
 
 
