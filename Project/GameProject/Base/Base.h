@@ -17,6 +17,7 @@ enum {
     eType_Enemy_Attack,
     eType_Effect,
     eType_Fire,
+    eType_PSlash,
     eType_UI,
     eType_Scene,
 };

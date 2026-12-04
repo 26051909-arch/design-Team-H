@@ -1,5 +1,6 @@
 #include "Base/Base.h"
 #include"Game/Player.h"
+#include"Game/PSlash.h"
 #include"Game/GhostY.h"
 #include"Game/GhostT.h"
 #include"Game/Fire.h"
@@ -105,6 +106,7 @@ void Init(void)
 	ADD_RESOURCE("Ghost", CImage::CreateImage("Image/Ghost/BoureiSprite.png", GhostT::_anim_data, 128, 128));
 	ADD_RESOURCE("Fire", CImage::CreateImage("Image/Ghost/HinotamaSprite.png", Fire::_anim_data, 128, 128));
 	ADD_RESOURCE("Dorobou", CImage::CreateImage("Image/Player/HitoSprite.png", DorobouY::_anim_data, 128, 128));
+	ADD_RESOURCE("PSlash", CImage::CreateImage("Image/Player/PSlash.png", PSlash::_anim_data, 128, 128));
 
 
 

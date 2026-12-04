@@ -12,6 +12,7 @@
     <ClCompile Include="Game\DorobouY.cpp" />
     <ClCompile Include="Game\Geninn.cpp" />
     <ClCompile Include="Game\Fire.cpp" />
+    <ClCompile Include="Game\PSlash.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Base\Base.h" />
@@ -25,5 +26,6 @@
     <ClInclude Include="Game\DorobouY.h" />
     <ClInclude Include="Game\Geninn.h" />
     <ClInclude Include="Game\Fire.h" />
+    <ClInclude Include="Game\PSlash.h" />
   </ItemGroup>
 </Project>
