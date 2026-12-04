@@ -268,7 +268,7 @@ void DorobouY::StateDamage()
     //アニメーションが終了したら通常状態へ
     if (m_img.CheckAnimationEnd())
     {
-        m_state = eState_Idle;
+        m_state = eState_Chase;
     }
 
 }
