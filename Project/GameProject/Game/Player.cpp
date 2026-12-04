@@ -1,6 +1,7 @@
 ﻿#include "Player.h"
 #include "Field.h"
 #include "Trader.h"
+#include"PSlash.h"
 
 
 
@@ -174,6 +175,9 @@ void Player::StateIdle()
 
     //攻撃
     if (PUSH(CInput::eMouseL)) {
+        // 斬撃生成フラグをリセット
+        m_slash_created = false;
+
         //攻撃状態へ移行
         m_state = eState_Attack;
     }
@@ -214,6 +218,40 @@ void Player::StateAttack()
     {
         m_anim = anim;
         m_img.ChangeAnimation(anim, false);
+    }
+
+
+    // 真ん中のコマに到達したら斬撃を生成
+    if (!m_slash_created &&
+        m_img.GetIndex() == 1 &&
+        m_img.GetCount() == 0
+        )
+    {
+        int direction = PSlash::eDirection_Mae;
+
+
+        switch (m_direction)
+        {
+        case eDirection_Mae:
+            direction = PSlash::eDirection_Mae;
+            break;
+
+        case eDirection_Ushiro:
+            direction = PSlash::eDirection_Ushiro;
+            break;
+
+        case eDirection_Left:
+            direction = PSlash::eDirection_Left;
+            break;
+
+        case eDirection_Right:
+            direction = PSlash::eDirection_Right;
+            break;
+        }
+
+        new PSlash(m_pos, direction);
+
+        m_slash_created = true;
     }
 
     //アニメーションが終了したら通常状態へ
