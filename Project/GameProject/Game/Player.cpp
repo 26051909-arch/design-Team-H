@@ -648,6 +648,13 @@ void Player::Collision(Base* b) {
             m_pos = m_pos_old;
         }
         break;
+
+
+    case eType_DorobouY:
+        if (Base::CollisionRect(this, b)) {
+            m_pos = m_pos_old;
+        }
+        break;
     } // switch (b->m_type) の終わり
 }     // Player::Collision 関数の終わり
 
