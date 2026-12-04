@@ -1,5 +1,5 @@
 #include"PSlash.h"
-
+#include"DorobouY.h"
 
 PSlash::PSlash(const CVector2D& pos, int direction) : Base(eType_PSlash)
 {
@@ -27,20 +27,21 @@ PSlash::PSlash(const CVector2D& pos, int direction) : Base(eType_PSlash)
     switch (m_direction)
     {
     case eDirection_Mae:
-        m_pos.y += 50;
+        m_pos.y += 5;
         break;
 
     case eDirection_Ushiro:
-        m_pos.y -= 50;
+        m_pos.y -= 90;
         break;
 
     case eDirection_Left:
         m_pos.x -= 50;
+        m_pos.y -= 40;
         break;
 
     case eDirection_Right:
         m_pos.x += 40;
-        m_pos.y -= 30;
+        m_pos.y -= 40;
         break;
     }
 
@@ -101,6 +102,19 @@ void PSlash::Draw()
 void PSlash::Collision(Base* b)
 {
 
+    switch (b->m_type) {
+        //“G‚Æ‚Ì”»’è
+    case eType_Enemy:
+        if (m_type == eType_Player_Attack) {
+            //EnemyŒ^‚ÖƒLƒƒƒXƒgAŒ^•ÏŠ·‚Å‚«‚½‚ç
+            if (DorobouY* dy = dynamic_cast<DorobouY*>(b)) {
+                if (Base::CollisionRect(this, b)) {
+                    dy->TakeDamage(50);
+                }
+            }
+        }
+        break;
+    }
 
 }
 
@@ -122,8 +136,8 @@ void PSlash::SetSlashAnimation(int anim)
 
 static TexAnim _Mae[] =
 {
-    {0,2},
-    {1,2},
+   // {0,2},
+   // {1,2},
     {2,2},
     {3,2},
     {4,2},
