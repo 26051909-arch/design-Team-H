@@ -473,44 +473,53 @@ void Player::Draw()
 
     //DrawRect();
 
-
- // ★ もし HP が 0 以下なら強制的に 100 に補正（一時的なテスト用）
-    if (m_hp <= 0) {
-        m_hp = 100;
-    }
-
 // --------------------------------------------------
-    // ★ 画面左上のHPバー描画（画面内側に少し移動）
+    // ★ 画面左上のHPバー描画（HP量に応じて緑➔黄➔赤に変化）
     // --------------------------------------------------
-    // Y=20だと画面上端で見切れるため、(50, 50) に変更して画面内へ入れます
     CVector2D hpPos(50.0f, 50.0f);   // 位置（X:50px, Y:50px）
     CVector2D hpSize(200.0f, 24.0f); // バーのサイズ（幅200, 高さ24）
 
     // 1. HPの割合（0.0f 〜 1.0f）を計算
-    // ※最大HPが100の場合は m_max_hp を 100.0f に直接書き換えてOKです
-    float hpRate = (float)m_hp / 100.0f;
+    float hpRate = (float)m_hp / 100.0f; // ※m_max_hpがある場合は (float)m_max_hp
     if (hpRate < 0.0f) hpRate = 0.0f;
     if (hpRate > 1.0f) hpRate = 1.0f;
 
-    // 2. 外枠（黒背景）
-    Utility::DrawQuad(hpPos - CVector2D(3, 3), hpSize + CVector2D(6, 6), CVector4D(0.0f, 0.0f, 0.0f, 0.8f));
-
-    // 3. ダメージ部分の背景（暗い赤）
-    Utility::DrawQuad(hpPos, hpSize, CVector4D(0.2f, 0.05f, 0.05f, 0.8f));
-
-    // 4. 残りHPバー（赤色）
-    if (hpRate > 0.0f) {
-        CVector2D currentHpSize(hpSize.x * hpRate, hpSize.y);
-        Utility::DrawQuad(hpPos, currentHpSize, CVector4D(0.9f, 0.15f, 0.15f, 1.0f));
+    // 2. ★ HPの残量によってバーの色を動的に変更する！
+    CVector4D barColor;
+    if (hpRate > 0.5f) {
+        // HP 50% 超え：緑色
+        barColor = CVector4D(0.2f, 0.85f, 0.2f, 1.0f);
+    }
+    else if (hpRate > 0.25f) {
+        // HP 25% 〜 50%：黄色
+        barColor = CVector4D(0.95f, 0.8f, 0.1f, 1.0f);
+    }
+    else {
+        // HP 25% 以下（ピンチ！）：赤色
+        barColor = CVector4D(0.9f, 0.15f, 0.15f, 1.0f);
     }
 
-    // 5. HPバーの右隣に現在HPの数字を表示
+    // 3. 外枠（黒背景）
+    Utility::DrawQuad(hpPos - CVector2D(3, 3), hpSize + CVector2D(6, 6), CVector4D(0.0f, 0.0f, 0.0f, 0.8f));
+
+    // 4. 下地背景（ダークグレー）
+    Utility::DrawQuad(hpPos, hpSize, CVector4D(0.15f, 0.15f, 0.15f, 0.8f));
+
+    // 5. 残りHPバー描画（判定した色の barColor を使用）
+    if (hpRate > 0.0f) {
+        CVector2D currentHpSize(hpSize.x * hpRate, hpSize.y);
+        Utility::DrawQuad(hpPos, currentHpSize, barColor);
+    }
+
+    // 6. HPバーの右隣に現在HPの数字を表示
     if (FONT_T()) {
-        int textX = (int)(hpPos.x + hpSize.x + 15.0f);
-        int textY = (int)hpPos.y + 2;
+        
+        int textX = (int)(hpPos.x + hpSize.x + 11.0f);
+        int textY = (int)hpPos.y + 20;
 
         FONT_T()->Draw(textX, textY, 1.0f, 1.0f, 1.0f, "%d", m_hp);
     }
+
 
 
 }     // Player::Draw 関数の終わり
