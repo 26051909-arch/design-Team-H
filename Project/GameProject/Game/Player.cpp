@@ -472,6 +472,60 @@ void Player::Draw()
     m_img.Draw();
 
     //DrawRect();
+
+
+ // ★ もし HP が 0 以下なら強制的に 100 に補正（一時的なテスト用）
+    if (m_hp <= 0) {
+        m_hp = 100;
+    }
+
+// --------------------------------------------------
+    // ★ 画面左上のHPバー描画（画面内側に少し移動）
+    // --------------------------------------------------
+    // Y=20だと画面上端で見切れるため、(50, 50) に変更して画面内へ入れます
+    CVector2D hpPos(50.0f, 50.0f);   // 位置（X:50px, Y:50px）
+    CVector2D hpSize(200.0f, 24.0f); // バーのサイズ（幅200, 高さ24）
+
+    // 1. HPの割合（0.0f 〜 1.0f）を計算
+    // ※最大HPが100の場合は m_max_hp を 100.0f に直接書き換えてOKです
+    float hpRate = (float)m_hp / 100.0f;
+    if (hpRate < 0.0f) hpRate = 0.0f;
+    if (hpRate > 1.0f) hpRate = 1.0f;
+
+    // 2. 外枠（黒背景）
+    Utility::DrawQuad(hpPos - CVector2D(3, 3), hpSize + CVector2D(6, 6), CVector4D(0.0f, 0.0f, 0.0f, 0.8f));
+
+    // 3. ダメージ部分の背景（暗い赤）
+    Utility::DrawQuad(hpPos, hpSize, CVector4D(0.2f, 0.05f, 0.05f, 0.8f));
+
+    // 4. 残りHPバー（赤色）
+    if (hpRate > 0.0f) {
+        CVector2D currentHpSize(hpSize.x * hpRate, hpSize.y);
+        Utility::DrawQuad(hpPos, currentHpSize, CVector4D(0.9f, 0.15f, 0.15f, 1.0f));
+    }
+
+    // 5. HPバーの右隣に現在HPの数字を表示
+    if (FONT_T()) {
+        int textX = (int)(hpPos.x + hpSize.x + 15.0f);
+        int textY = (int)hpPos.y + 2;
+
+        FONT_T()->Draw(textX, textY, 1.0f, 1.0f, 1.0f, "%d", m_hp);
+    }
+
+
+}     // Player::Draw 関数の終わり
+
+
+void Player::TakeDamage(float damage)
+{
+    //HP減少
+    m_hp = max(m_hp - damage, 0);
+    if (m_hp <= 0) {
+        m_state = eState_Death;
+    }
+    else {
+        m_state = eState_Damage;
+    }
 }
 
 
@@ -698,52 +752,6 @@ void Player::Collision(Base* b) {
     } // switch (b->m_type) の終わり
 
 
-    // --------------------------------------------------
-    // ★ ここにHPバーのコードを貼り付けます！
-    // --------------------------------------------------
-    CVector2D hpPos(20.0f, 20.0f);   // HPバーの位置（左上 20, 20）
-    CVector2D hpSize(200.0f, 20.0f); // HPバーのサイズ（幅200, 高さ20）
-
-    // 1. HPの割合（0.0f 〜 1.0f）を計算
-    float hpRate = (float)m_hp / (float)m_max_hp;
-    if (hpRate < 0.0f) hpRate = 0.0f;
-    if (hpRate > 1.0f) hpRate = 1.0f;
-
-    // 2. 外枠（黒背景）
-    Utility::DrawQuad(hpPos - CVector2D(2, 2), hpSize + CVector2D(4, 4), CVector4D(0.0f, 0.0f, 0.0f, 0.8f));
-
-    // 3. ダメージ部分の背景（暗い赤）
-    Utility::DrawQuad(hpPos, hpSize, CVector4D(0.2f, 0.05f, 0.05f, 0.8f));
-
-    // 4. 残りHPバー（赤色）
-    if (hpRate > 0.0f) {
-        CVector2D currentHpSize(hpSize.x * hpRate, hpSize.y);
-        Utility::DrawQuad(hpPos, currentHpSize, CVector4D(0.85f, 0.15f, 0.15f, 1.0f));
-    }
-
-    // 5. HPバーの右隣に現在HPの数字を表示
-    if (FONT_T()) {
-        int textX = (int)(hpPos.x + hpSize.x + 15.0f);
-        int textY = (int)hpPos.y + 2;
-
-        FONT_T()->Draw(textX, textY, 1.0f, 1.0f, 1.0f, "%d", m_hp);
-    }
-
-
-
-}     // Player::Collision 関数の終わり
-
-
-void Player::TakeDamage(float damage)
-{
-    //HP減少
-    m_hp = max(m_hp - damage, 0);
-    if (m_hp <= 0) {
-        m_state = eState_Death;
-    }
-    else {
-        m_state = eState_Damage;
-    }
 
 }
 
