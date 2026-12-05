@@ -17,7 +17,7 @@ DorobouY::DorobouY(const CVector2D& pos, int direction) : Base(eType_DorobouY)
     m_img.SetSize(128, 128);
     //中心位置設定
     m_img.SetCenter(64, 123);
-    m_rect = CRect(-32, -108, 32, 0);
+    m_rect = CRect(-32, -90, 32, 0);
 
     //体力の初期化(最大60)
     m_hp = 60.0f;
@@ -158,7 +158,7 @@ void DorobouY::StateChase()
 
 
     //移動速度
-    const float chase_speed = 6.0f;
+    const float chase_speed = 5.4f;
 
 
     // 移動方向を決める
@@ -232,6 +232,23 @@ void DorobouY::StateChase()
 
 void DorobouY::StateAttack()
 {
+
+    // プレイヤーを取得
+    Player* player = dynamic_cast<Player*>(
+        Base::FindObject(eType_Player)
+        );
+
+    if (player == nullptr)
+    {
+        m_state = eState_Idle;
+        return;
+    }
+
+    // プレイヤーと接触していなければ追跡状態に戻す
+    if (!Base::CollisionRect(this, player))
+    {
+        m_state = eState_Chase;
+    }
 
 }
 
@@ -460,7 +477,7 @@ void DorobouY::Draw()
 
     m_img.Draw();
 
-    // DrawRect();
+     DrawRect();
 }
 
 
