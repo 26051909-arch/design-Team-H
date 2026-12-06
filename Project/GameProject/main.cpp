@@ -5,6 +5,7 @@
 #include"Game/GhostT.h"
 #include"Game/Fire.h"
 #include"Game/DorobouY.h"
+#include"Game/DorobouT.h"
 #include"Game/Trader.h"
 #include"Game/UI.h"
 
