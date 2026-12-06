@@ -30,6 +30,7 @@
     <ClInclude Include="Game\PlayerFinger.h" />
     <ClInclude Include="Game\PSlash.h" />
     <ClInclude Include="Game\Trader.h" />
+    <ClInclude Include="Game\UI.h" />
     <ClInclude Include="Global.h" />
   </ItemGroup>
   <ItemGroup>
@@ -44,6 +45,7 @@
     <ClCompile Include="Game\PlayerFinger.cpp" />
     <ClCompile Include="Game\PSlash.cpp" />
     <ClCompile Include="Game\Trader.cpp" />
+    <ClCompile Include="Game\UI.cpp" />
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">

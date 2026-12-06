@@ -6,6 +6,7 @@
 #include"Game/Fire.h"
 #include"Game/DorobouY.h"
 #include"Game/Trader.h"
+#include"Game/UI.h"
 
 
 #include"Game/Field.h"
@@ -107,15 +108,20 @@ void Init(void)
 	ADD_RESOURCE("Fire", CImage::CreateImage("Image/Ghost/HinotamaSprite.png", Fire::_anim_data, 128, 128));
 	ADD_RESOURCE("Dorobou", CImage::CreateImage("Image/Dorobou/DorobouSprite.png", DorobouY::_anim_data, 128, 128));
 	ADD_RESOURCE("PSlash", CImage::CreateImage("Image/Player/PSlash.png", PSlash::_anim_data, 128, 128));
-
-
+	ADD_RESOURCE("UI_Attack", CImage::CreateImage("Image/UI/çUåÇ.png"));
+	ADD_RESOURCE("UI_Guard", CImage::CreateImage("Image/UI/éÁÇÈ.png"));
+	ADD_RESOURCE("UI_Dash", CImage::CreateImage("Image/UI/É_ÉbÉVÉÖ1.png"));
+	ADD_RESOURCE("UI_Item", CImage::CreateImage("Image/UI/éùÇøï®.png"));
+	ADD_RESOURCE("UI_Return", CImage::CreateImage("Image/UI/ñﬂÇÈ.png"));
+	
+	ADD_RESOURCE("TitleFont", CFont::CreateInstance("TitleFont", "C:\\Windows\\Fonts\\msgothic.ttc", 32));
 
 
 
 	
 	new Player(CVector2D(2 * MAP_TIP_SIZE, 6 * MAP_TIP_SIZE), Player::eDirection_Ushiro);
 	//new GhostY(CVector2D(5 * MAP_TIP_SIZE, 6 * MAP_TIP_SIZE), GhostY::eDirection_Right);
-
+	new UI();
 
 
 
