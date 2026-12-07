@@ -1,5 +1,6 @@
 #include"Born.h"
 #include"Field.h"
+#include"Hair.h"
 
 
 
@@ -30,8 +31,36 @@ Born::Born(const CVector2D& pos) : Base(eType_Born)
 
 void Born::Cut()
 {
+	// すでに切られていたら何もしない
+	if (m_cut)
+		return;
 
 	m_cut = true;
+
+	// 調べる方向（上・下・右・左）
+	CVector2D directions[4] =
+	{
+		CVector2D(0, -MAP_TIP_SIZE),
+		CVector2D(0,  MAP_TIP_SIZE),
+		CVector2D(MAP_TIP_SIZE, 0),
+		CVector2D(-MAP_TIP_SIZE, 0)
+	};
+
+	for (int i = 0; i < 4; i++)
+	{
+		CVector2D checkPos = m_pos + directions[i];
+
+		int tile = GetMapTile(g_currentStage,
+			(int)(checkPos.y / MAP_TIP_SIZE),
+			(int)(checkPos.x / MAP_TIP_SIZE));
+
+		// 通行可能な場所ならHairを生成
+		if (tile == 1 || (tile >= 7 && tile <= 10))
+		{
+			new Hair(checkPos);
+			break;
+		}
+	}
 }
 
 

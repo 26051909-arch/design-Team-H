@@ -3,6 +3,7 @@
 #include "Trader.h"
 #include"PSlash.h"
 #include"Born.h"
+#include"Hair.h"
 
 
 
@@ -40,7 +41,7 @@ Player::Player(const CVector2D& pos, int direction) : Base(eType_Player)
     m_flip = (m_direction == eDirection_Right);
 
     //髪の数
-    m_hear_count = 0;
+    m_hair_count = 0;
 
     m_anim = -1;
 
@@ -847,11 +848,20 @@ void Player::Collision(Base* b) {
         break;
 
 
-    case eType_Born:
+   /* case eType_Born:
         if (Base::CollisionRect(this, b)) {
             m_pos = m_pos_old;
         }
+        break;*/
+
+    case eType_Hair:
+        if (Base::CollisionRect(this, b)) {
+            m_pos = m_pos_old;
+            m_hair_count += 1;
+            b->SetKill();
+        }
         break;
+
     } // switch (b->m_type) の終わり
 
 

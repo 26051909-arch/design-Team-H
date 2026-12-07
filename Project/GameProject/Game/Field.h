@@ -32,3 +32,5 @@ public:
 
 };
 extern int g_currentStage;
+
+int GetMapTile(int stage, int row, int col);	//‚±‚ê‚Í“®‚©‚³‚È‚¢

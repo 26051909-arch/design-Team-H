@@ -97,14 +97,14 @@ public:
 	}
 
 	int GetHear() {
-		return m_hear_count;
+		return m_hair_count;
 	}
 
 	//現在のアニメーション
 	int m_anim;
 
 	//ゲット髪
-	int m_hear_count;
+	int m_hair_count;
 
 	// 斬撃を生成したか
 	bool m_slash_created;
