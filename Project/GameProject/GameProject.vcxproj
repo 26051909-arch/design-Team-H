@@ -28,6 +28,7 @@
     <ClInclude Include="Game\Geninn.h" />
     <ClInclude Include="Game\GhostT.h" />
     <ClInclude Include="Game\GhostY.h" />
+    <ClInclude Include="Game\Hair.h" />
     <ClInclude Include="Game\Player.h" />
     <ClInclude Include="Game\PSlash.h" />
     <ClInclude Include="Game\Trader.h" />
@@ -44,6 +45,7 @@
     <ClCompile Include="Game\Geninn.cpp" />
     <ClCompile Include="Game\GhostT.cpp" />
     <ClCompile Include="Game\GhostY.cpp" />
+    <ClCompile Include="Game\Hair.cpp" />
     <ClCompile Include="Game\Player.cpp" />
     <ClCompile Include="Game\PSlash.cpp" />
     <ClCompile Include="Game\Trader.cpp" />

@@ -8,6 +8,7 @@
 #include"Game/DorobouT.h"
 #include"Game/Trader.h"
 #include"Game/Born.h"
+#include"Game/Hair.h"
 #include"Game/UI.h"
 
 
