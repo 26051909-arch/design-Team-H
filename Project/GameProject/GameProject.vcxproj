@@ -29,7 +29,6 @@
     <ClInclude Include="Game\GhostT.h" />
     <ClInclude Include="Game\GhostY.h" />
     <ClInclude Include="Game\Player.h" />
-    <ClInclude Include="Game\PlayerFinger.h" />
     <ClInclude Include="Game\PSlash.h" />
     <ClInclude Include="Game\Trader.h" />
     <ClInclude Include="Game\UI.h" />
@@ -46,7 +45,6 @@
     <ClCompile Include="Game\GhostT.cpp" />
     <ClCompile Include="Game\GhostY.cpp" />
     <ClCompile Include="Game\Player.cpp" />
-    <ClCompile Include="Game\PlayerFinger.cpp" />
     <ClCompile Include="Game\PSlash.cpp" />
     <ClCompile Include="Game\Trader.cpp" />
     <ClCompile Include="Game\UI.cpp" />

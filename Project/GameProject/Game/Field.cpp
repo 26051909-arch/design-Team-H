@@ -3,6 +3,7 @@
 #include"GhostY.h"
 #include"GhostT.h"
 #include"DorobouY.h"
+#include"Born.h"
 
 
 // ステージごとの幽霊生成フラグ
@@ -19,6 +20,16 @@ bool g_stage2DorobouCreated = false;
 bool g_stage3DorobouCreated = false;
 bool g_stage4DorobouCreated = false;
 bool g_stage5DorobouCreated = false;
+
+
+
+//ステージごとの骨生成フラグ
+bool g_stage1BornCreated = false;
+bool g_stage2BornCreated = false;
+bool g_stage3BornCreated = false;
+bool g_stage4BornCreated = false;
+bool g_stage5BornCreated = false;
+
 
 
 // 迷路のマップデータ（0:空, 1:床, 2~6:壁, 7~10:移動口）
@@ -276,16 +287,26 @@ Field::Field() : Base(eType_Field) {
 
 void Field::Update() {
 
-    // ステージ1の幽霊を生成
-    if (g_currentStage == 1 && !g_stage1GhostCreated && !g_stage1DorobouCreated)
+    // ステージ1のキャラクターなどの生成
+    if (g_currentStage == 1)
     {
-        new GhostY(CVector2D(640, 768), GhostY::eDirection_Right);
-        new DorobouY(CVector2D(640, 500), DorobouY::eDirection_Right);
+        if (!g_stage1GhostCreated)
+        {
+            new GhostY(CVector2D(640, 768), GhostY::eDirection_Right);
+            g_stage1GhostCreated = true;
+        }
 
-        // 生成済みにする
-        g_stage1GhostCreated = true;
-        g_stage1DorobouCreated = true;
+        if (!g_stage1DorobouCreated)
+        {
+            new DorobouY(CVector2D(640, 500), DorobouY::eDirection_Right);
+            g_stage1DorobouCreated = true;
+        }
 
+        if (!g_stage1BornCreated)
+        {
+            new Born(CVector2D(640, 300));
+            g_stage1BornCreated = true;
+        }
     }
    
 

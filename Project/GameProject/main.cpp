@@ -115,6 +115,7 @@ void Init(void)
 	ADD_RESOURCE("UI_Dash", CImage::CreateImage("Image/UI/ダッシュ1.png"));
 	ADD_RESOURCE("UI_Item", CImage::CreateImage("Image/UI/持ち物.png"));
 	ADD_RESOURCE("UI_Return", CImage::CreateImage("Image/UI/戻る.png"));
+
 	ADD_RESOURCE("HairBorn", CImage::CreateImage("Image/Born/髪有り骨.png"));
 	ADD_RESOURCE("Born", CImage::CreateImage("Image/Born/髪無し骨.png"));
 
