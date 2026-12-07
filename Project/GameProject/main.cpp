@@ -7,6 +7,7 @@
 #include"Game/DorobouY.h"
 #include"Game/DorobouT.h"
 #include"Game/Trader.h"
+#include"Game/Born.h"
 #include"Game/UI.h"
 
 
@@ -114,6 +115,24 @@ void Init(void)
 	ADD_RESOURCE("UI_Dash", CImage::CreateImage("Image/UI/ダッシュ1.png"));
 	ADD_RESOURCE("UI_Item", CImage::CreateImage("Image/UI/持ち物.png"));
 	ADD_RESOURCE("UI_Return", CImage::CreateImage("Image/UI/戻る.png"));
+	ADD_RESOURCE("HairBorn", CImage::CreateImage("Image/Born/髪有り骨.png"));
+	ADD_RESOURCE("Born", CImage::CreateImage("Image/Born/髪無し骨.png"));
+
+	//アイテム
+	ADD_RESOURCE("Hasami", CImage::CreateImage("Image/Item/Hasami.png"));
+	ADD_RESOURCE("Yumiya", CImage::CreateImage("Image/Item/Yumiya.png"));
+	ADD_RESOURCE("Water", CImage::CreateImage("Image/Item/Mizu.png"));
+	ADD_RESOURCE("Medicine", CImage::CreateImage("Image/Item/Kusuri.png"));
+	ADD_RESOURCE("Suisyou", CImage::CreateImage("Image/Item/Menou.png"));
+	ADD_RESOURCE("Hair", CImage::CreateImage("Image/Item/KamiSiro.png"));
+
+
+
+
+
+
+
+
 	
 	ADD_RESOURCE("TitleFont", CFont::CreateInstance("TitleFont", "C:\\Windows\\Fonts\\msgothic.ttc", 32));
 	ADD_RESOURCE("MyFont", CFont::CreateInstance("MyFont", "Font/x12y16pxMaruMonica.ttf", 36));

@@ -12,6 +12,7 @@ enum {
     eType_DorobouY,
     eType_Geninn,
     eType_Trader,
+    eType_Born,
     eType_Goal,
     eType_Player_Attack,
     eType_Enemy_Attack,
