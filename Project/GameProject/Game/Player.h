@@ -80,6 +80,13 @@ public:
 	};
 
 
+	enum eDamageType
+	{
+		eDamageType_Slash,
+		eDamageType_Fire,
+	};
+	eDamageType m_damageType;
+
 
 	Player(const CVector2D& pos, int direction);
 	void Update();
@@ -90,14 +97,18 @@ public:
 
 
 	//ダメージ処理
-	void TakeDamage(float damage);
+	void TakeDamage(float damage, int type);
 
 	float GetHP() {
 		return m_hp;
 	}
 
-	int GetHear() {
+	int GetHair() {
 		return m_hair_count;
+	}
+
+	int GetMenou() {
+		return m_menou_count;
 	}
 
 	//現在のアニメーション
@@ -105,6 +116,8 @@ public:
 
 	//ゲット髪
 	int m_hair_count;
+	//ゲットメノウ
+	int m_menou_count;
 
 	// 斬撃を生成したか
 	bool m_slash_created;

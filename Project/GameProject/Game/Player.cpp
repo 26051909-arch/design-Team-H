@@ -4,6 +4,7 @@
 #include"PSlash.h"
 #include"Born.h"
 #include"Hair.h"
+#include"Blood.h"
 
 
 
@@ -42,6 +43,8 @@ Player::Player(const CVector2D& pos, int direction) : Base(eType_Player)
 
     //髪の数
     m_hair_count = 0;
+    //メノウの数
+    m_menou_count = 0;
 
     m_anim = -1;
 
@@ -336,6 +339,12 @@ void Player::StateDamage()
     {
         m_anim = anim;
         m_img.ChangeAnimation(anim, false);
+
+        // Slashから受けたダメージならBloodを生成
+        if (m_damageType == eDamageType_Slash)
+        {
+            new Blood(m_pos, m_direction);
+        }
     }
 
     //アニメーションが終了したら通常状態へ
@@ -597,10 +606,14 @@ void Player::Draw()
 }     // Player::Draw 関数の終わり
 
 
-void Player::TakeDamage(float damage)
+void Player::TakeDamage(float damage, int type)
 {
     //HP減少
     m_hp = max(m_hp - damage, 0);
+
+    // ダメージの種類を保存
+    m_damageType = (eDamageType)type;
+
     if (m_hp <= 0) {
         m_state = eState_Death;
     }
@@ -842,6 +855,15 @@ void Player::Collision(Base* b) {
         if (Base::CollisionRect(this, b)) {
             m_pos = m_pos_old;
             m_hair_count += 1;
+            b->SetKill();
+        }
+        break;
+
+
+    case eType_Menou:
+        if (Base::CollisionRect(this, b)) {
+            m_pos = m_pos_old;
+            m_menou_count += 1;
             b->SetKill();
         }
         break;

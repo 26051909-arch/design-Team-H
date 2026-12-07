@@ -10,7 +10,9 @@
 #include"Game/Trader.h"
 #include"Game/Born.h"
 #include"Game/Hair.h"
+#include"Game/Menou.h"
 #include"Game/UI.h"
+#include"Game/Blood.h"
 
 
 #include"Game/Field.h"
@@ -113,6 +115,8 @@ void Init(void)
 	ADD_RESOURCE("Dorobou", CImage::CreateImage("Image/Dorobou/DorobouSprite.png", DorobouY::_anim_data, 128, 128));
 	ADD_RESOURCE("PSlash", CImage::CreateImage("Image/Player/PSlash.png", PSlash::_anim_data, 128, 128));
 	ADD_RESOURCE("DSlash", CImage::CreateImage("Image/Dorobou/DSlash.png", DSlash::_anim_data, 128, 128));
+	ADD_RESOURCE("Blood", CImage::CreateImage("Image/Effect/BloodSprite.png", DSlash::_anim_data, 128, 48));
+
 
 	ADD_RESOURCE("UI_Attack", CImage::CreateImage("Image/UI/çUåÇ.png"));
 	ADD_RESOURCE("UI_Guard", CImage::CreateImage("Image/UI/éÁÇÈ.png"));
@@ -128,7 +132,7 @@ void Init(void)
 	ADD_RESOURCE("Yumiya", CImage::CreateImage("Image/Item/Yumiya.png"));
 	ADD_RESOURCE("Water", CImage::CreateImage("Image/Item/Mizu.png"));
 	ADD_RESOURCE("Medicine", CImage::CreateImage("Image/Item/Kusuri.png"));
-	ADD_RESOURCE("Suisyou", CImage::CreateImage("Image/Item/Menou.png"));
+	ADD_RESOURCE("Menou", CImage::CreateImage("Image/Item/Menou.png"));
 	ADD_RESOURCE("Hair", CImage::CreateImage("Image/Item/KamiSiro.png"));
 
 

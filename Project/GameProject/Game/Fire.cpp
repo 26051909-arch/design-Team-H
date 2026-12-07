@@ -156,7 +156,7 @@ void Fire::Collision(Base* b)
         //Player型へキャスト、型変換できたら
         if (Player* p = dynamic_cast<Player*>(b)) {
             if (Base::CollisionRect(this, b)) {
-                p->TakeDamage(10);
+                p->TakeDamage(10, Player::eDamageType_Fire);
                 SetKill();
 
             }

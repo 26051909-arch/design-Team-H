@@ -21,6 +21,8 @@ enum {
     eType_PSlash,
     eType_DSlash,
     eType_Hair,
+    eType_Menou,
+    eType_Blood,
     eType_UI,
     eType_Scene,
 };

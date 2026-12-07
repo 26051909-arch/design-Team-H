@@ -4,6 +4,7 @@
 #include"GhostT.h"
 #include"DorobouY.h"
 #include"Born.h"
+#include"Menou.h"
 
 
 // ステージごとの幽霊生成フラグ
@@ -29,6 +30,16 @@ bool g_stage2BornCreated = false;
 bool g_stage3BornCreated = false;
 bool g_stage4BornCreated = false;
 bool g_stage5BornCreated = false;
+
+
+
+
+//ステージごとのメノウ生成フラグ
+bool g_stage1MenouCreated = false;
+bool g_stage2MenouCreated = false;
+bool g_stage3MenouCreated = false;
+bool g_stage4MenouCreated = false;
+bool g_stage5MenouCreated = false;
 
 
 
@@ -306,6 +317,12 @@ void Field::Update() {
         {
             new Born(CVector2D(640, 300));
             g_stage1BornCreated = true;
+        }
+
+        if (!g_stage1MenouCreated)
+        {
+            new Menou(CVector2D(300, 300));
+            g_stage1MenouCreated = true;
         }
     }
    

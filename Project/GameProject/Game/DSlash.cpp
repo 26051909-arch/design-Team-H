@@ -69,6 +69,8 @@ DSlash::DSlash(const CVector2D& pos, int direction) : Base(eType_DSlash)
         SetSlashAnimation(eAnimYoko);
         break;
     }
+
+
 }
 
 
@@ -120,7 +122,7 @@ void DSlash::Collision(Base* b)
         //Player型へキャスト、型変換できたら
         if (Player* p = dynamic_cast<Player*>(b)) {
             if (Base::CollisionRect(this, b)) {
-                p->TakeDamage(3);
+                p->TakeDamage(3, Player::eDamageType_Slash);
                 m_attack = false;
 
             }
