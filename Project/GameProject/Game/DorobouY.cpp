@@ -1,6 +1,7 @@
 #include"Game/DorobouY.h"
 #include"Game/Field.h"
 #include"Game/Player.h"
+#include"DSlash.h"
 
 
 DorobouY::DorobouY(const CVector2D& pos, int direction) : Base(eType_DorobouY)
@@ -32,10 +33,11 @@ DorobouY::DorobouY(const CVector2D& pos, int direction) : Base(eType_DorobouY)
 
 
     m_attack_started = false;
+    m_attack_created = false;
     m_attack_cooldown = 0;
 
     //視界の設定
-    m_sight_len = 250.0f;
+    m_sight_len = 190.0f;
     m_sight_height = 80.0f;
 
     //反転フラグの初期化
@@ -135,18 +137,31 @@ void DorobouY::StateChase()
     if (player == nullptr)
         return;
 
-    //プレイヤーとの距離を計算
+  
+    // プレイヤーとの距離を計算
     float dx = player->m_pos.x - m_pos.x;
     float dy = player->m_pos.y - m_pos.y;
 
     float distance = sqrt(dx * dx + dy * dy);
 
+    // 攻撃を開始する距離
+    const float attack_distance = 140.0f;
+
+    // 一定距離まで近づいたら攻撃状態へ
+    if (distance <= attack_distance)
+    {
+        m_state = eState_Attack;
+        m_attack_started = false;
+        return;
+    }
+
+
 
     // 攻撃後の待機時間を減らす
-    if (m_attack_cooldown > 0)
+  /*  if (m_attack_cooldown > 0)
     {
         m_attack_cooldown -= 1.0f / 60.0f;
-    }
+    }*/
 
 
     // 距離がほぼ0なら移動しない
@@ -154,11 +169,11 @@ void DorobouY::StateChase()
         return;
 
     // プレイヤーと保ちたい距離（ここを調整）
-    const float keep_distance = 0.0f;
+    const float keep_distance = 140.0f;
 
 
     //移動速度
-    const float chase_speed = 5.4f;
+    const float chase_speed = 4.8f;
 
 
     // 移動方向を決める
@@ -232,7 +247,6 @@ void DorobouY::StateChase()
 
 void DorobouY::StateAttack()
 {
-
     // プレイヤーを取得
     Player* player = dynamic_cast<Player*>(
         Base::FindObject(eType_Player)
@@ -241,17 +255,113 @@ void DorobouY::StateAttack()
     if (player == nullptr)
     {
         m_state = eState_Idle;
+        m_attack_started = false;
         return;
     }
 
-    // プレイヤーと接触していなければ追跡状態に戻す
-    if (!Base::CollisionRect(this, player))
+    // プレイヤーとの距離を計算
+    float dx = player->m_pos.x - m_pos.x;
+    float dy = player->m_pos.y - m_pos.y;
+
+    float distance = sqrt(dx * dx + dy * dy);
+
+    // 攻撃を続ける距離
+    const float attack_distance = 141.0f;
+
+    // 距離が離れたら追跡状態へ
+    if (distance > attack_distance)
     {
         m_state = eState_Chase;
+        m_attack_started = false;
+        m_attack_cooldown = 0;
+        return;
     }
 
-}
+    // プレイヤーの方向を向く
+    if (fabs(dx) > fabs(dy))
+    {
+        m_direction = (dx < 0) ? eDirection_Left : eDirection_Right;
+    }
+    else
+    {
+        m_direction = (dy < 0) ? eDirection_Ushiro : eDirection_Mae;
+    }
 
+    // 向きに応じて反転
+    m_flip = (m_direction == eDirection_Right);
+
+    // 攻撃中でなければ待機時間を減らす
+    if (!m_attack_started)
+    {
+        if (m_attack_cooldown > 0)
+        {
+            m_attack_cooldown -= 1.0f / 60.0f;
+            return;
+        }
+    }
+
+    int anim = -1;
+
+    // 向きに応じた攻撃アニメーション
+    switch (m_direction)
+    {
+    case eDirection_Mae:
+        anim = eAnimAttackMae;
+        break;
+
+    case eDirection_Ushiro:
+        anim = eAnimAttackUshiro;
+        break;
+
+    case eDirection_Left:
+    case eDirection_Right:
+        anim = eAnimAttackYoko;
+        break;
+    }
+
+    // 攻撃アニメーションの開始
+    if (!m_attack_started && anim != -1)
+    {
+        m_anim = anim;
+        m_img.ChangeAnimation(anim, false);
+
+        m_attack_started = true;
+        m_attack_created = false; // Slashをまだ生成していない
+    }
+
+    // 攻撃アニメーションの終了
+    if (m_attack_started && m_img.CheckAnimationEnd())
+    {
+        // Slashをまだ生成していなければ生成
+        if (!m_attack_created)
+        {
+            new DSlash(m_pos, m_direction);
+            m_attack_created = true;
+        }
+
+
+        m_attack_started = false;
+       //次の攻撃までの時間
+       m_attack_cooldown = 0.4f;
+
+        // 追跡アニメーションに戻す
+        switch (m_direction)
+        {
+        case eDirection_Mae:
+            SetPlayerAnimation(eAnimChaseMae);
+            break;
+
+        case eDirection_Ushiro:
+            SetPlayerAnimation(eAnimChaseUshiro);
+            break;
+
+        case eDirection_Left:
+        case eDirection_Right:
+            SetPlayerAnimation(eAnimChaseYoko);
+            break;
+        }
+    }
+}
 
 void DorobouY::StateDamage()
 {
@@ -533,7 +643,7 @@ void DorobouY::Collision(Base* b)
     case eType_Player:
         if (Base::CollisionRect(this, b)) {
             m_pos = m_pos_old;
-            m_state = eState_Attack;
+            
         }
         break;
     }
@@ -633,25 +743,25 @@ static TexAnim _chaseYoko[] =
 
 static TexAnim _attackMae[] =
 {
-    {18,3},
-    {19,3},
-    {20,3},
+    {18,6},
+    {19,6},
+    {20,6},
 
 };
 
 static TexAnim _attackUshiro[] =
 {
-    {24,3},
-    {25,3},
-    {26,3},
+    {24,6},
+    {25,6},
+    {26,6},
     
 };
 
 static TexAnim _attackYoko[] =
 {
-    {30,3},
-    {31,3},
-    {32,3},
+    {30,6},
+    {31,6},
+    {32,6},
    
 };
 

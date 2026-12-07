@@ -19,6 +19,7 @@ enum {
     eType_Effect,
     eType_Fire,
     eType_PSlash,
+    eType_DSlash,
     eType_Hair,
     eType_UI,
     eType_Scene,

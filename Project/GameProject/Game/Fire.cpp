@@ -151,6 +151,18 @@ void Fire::Draw()
 
 void Fire::Collision(Base* b)
 {
+    switch (b->m_type) {
+    case eType_Player:
+        //Player型へキャスト、型変換できたら
+        if (Player* p = dynamic_cast<Player*>(b)) {
+            if (Base::CollisionRect(this, b)) {
+                p->TakeDamage(10);
+                SetKill();
+
+            }
+        }
+        break;
+    }
 
 
 }

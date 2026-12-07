@@ -38,7 +38,7 @@ GhostY::GhostY(const CVector2D& pos, int direction) : Base(eType_GhostT)
     m_attack_cooldown = 0;
 
     //‹ŠE‚Ìİ’è
-    m_sight_len = 250.0f;
+    m_sight_len = 260.0f;
     m_sight_height = 80.0f;
 
 

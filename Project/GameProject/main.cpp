@@ -6,6 +6,7 @@
 #include"Game/Fire.h"
 #include"Game/DorobouY.h"
 #include"Game/DorobouT.h"
+#include"Game/DSlash.h"
 #include"Game/Trader.h"
 #include"Game/Born.h"
 #include"Game/Hair.h"
@@ -111,6 +112,8 @@ void Init(void)
 	ADD_RESOURCE("Fire", CImage::CreateImage("Image/Ghost/HinotamaSprite.png", Fire::_anim_data, 128, 128));
 	ADD_RESOURCE("Dorobou", CImage::CreateImage("Image/Dorobou/DorobouSprite.png", DorobouY::_anim_data, 128, 128));
 	ADD_RESOURCE("PSlash", CImage::CreateImage("Image/Player/PSlash.png", PSlash::_anim_data, 128, 128));
+	ADD_RESOURCE("DSlash", CImage::CreateImage("Image/Dorobou/DSlash.png", DSlash::_anim_data, 128, 128));
+
 	ADD_RESOURCE("UI_Attack", CImage::CreateImage("Image/UI/çUåÇ.png"));
 	ADD_RESOURCE("UI_Guard", CImage::CreateImage("Image/UI/éÁÇÈ.png"));
 	ADD_RESOURCE("UI_Dash", CImage::CreateImage("Image/UI/É_ÉbÉVÉÖ1.png"));

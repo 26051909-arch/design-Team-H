@@ -67,7 +67,7 @@ Player::Player(const CVector2D& pos, int direction) : Base(eType_Player)
 void Player::StateIdle()
 {
     //歩き・走りの移動速度
-    float walk_speed = 4.0f;
+    float walk_speed = 4.5f;
     const float run_speed = 7.0f;
 
     //Shiftを押している間は走る（★「&& !m_is_tired」を追加！古いほうは消す）
@@ -395,7 +395,7 @@ void Player::Update()
         return; // ショップが開いていたらここで更新処理を抜ける（動けない）
     }
 
-    if (PUSH(CInput::eButton2)) // Xキーが押された瞬間
+   /* if (PUSH(CInput::eButton2)) // Xキーが押された瞬間
     {
         m_hp -= 5; // 5ダメージ引く
 
@@ -403,7 +403,7 @@ void Player::Update()
         if (m_hp < 0) {
             m_hp = 0;
         }
-    }
+    }*/
 
 
     // --------------------------------------------------
@@ -457,23 +457,7 @@ void Player::Update()
         m_pos_old = m_pos;
 
     }
-        //ダメージアニメーション確認用
-        // 5秒につき5ずつ体力を減らす（60FPSの場合）
-       /* if (m_state != eState_Death)
-        {
-            m_damage_timer += 1.0f / 60.0f;
-
-            if (m_damage_timer >= 5.0f)
-            {
-                TakeDamage(5.0f);
-                m_damage_timer = 0.0f;
-            }
-
-            if (m_hp <= 0)
-            {
-                m_state = eState_Death;
-            }
-        }*/
+       
     m_pos_old = m_pos;
 
     switch (m_state)
@@ -1009,31 +993,31 @@ static TexAnim _gardYoko[] = {
 };
 
 static TexAnim _damageMae[] = {
-    {72,5},
-    {61,5},
-    {72,5},
-    {61,5},
-    {72,5},
-    {61,5},
+    {0,4},
+    {2,4},
+    {1,4},
+    {2,4},
+    {0,4},
+    {2,4},
 
 };
 
 static TexAnim _damageUshiro[] = {
-    {78,5},
-    {61,5},
-    {78,5},
-    {61,5},
-    {78,5},
-    {61,5},
+    {6,4},
+    {2,4},
+    {7,4},
+    {2,4},
+    {6,4},
+    {2,4},
    
 };
 
 static TexAnim _damageYoko[] = {
-    {84,6},
-    {85,6},
-    {86,6},
-    {87,6},
-    {88,6},
+    {12,4},
+    {2,4},
+    {13,4},
+    {2,4},
+    {12,4},
 };
 
 static TexAnim _deathMae[] = {

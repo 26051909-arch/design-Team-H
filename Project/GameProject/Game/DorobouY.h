@@ -91,6 +91,7 @@ public:
 	int m_stage;
 
 	bool m_attack_started;
+	bool m_attack_created = false;
 
 	// UŒ‚Œã‚Ì‘Ò‹@ŠÔ
 	float m_attack_cooldown;
