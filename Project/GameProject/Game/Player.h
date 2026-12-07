@@ -61,6 +61,10 @@ private:
 	int m_hp;
 	int m_max_hp;
 
+	float m_stamina;
+	float m_max_stamina;
+	bool m_is_tired;
+
 	CImage m_img;
 	bool m_is_ground;
 

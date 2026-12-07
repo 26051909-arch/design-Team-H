@@ -10,6 +10,11 @@ Player::Player(const CVector2D& pos, int direction) : Base(eType_Player)
 {
     m_max_hp = 100; // ★ 最大HPを100に設定
     m_hp = m_max_hp; // 初期HPを最大値に
+
+    m_max_stamina = 100.0f;      // 最大スタミナを100に設定
+    m_stamina = m_max_stamina;   // 最初は満タン
+
+    m_is_tired = false;
     m_pos_old = m_pos;
     m_is_ground = true;
     m_rect = CRect(-32, -108, 32, 0);
@@ -57,21 +62,20 @@ Player::Player(const CVector2D& pos, int direction) : Base(eType_Player)
 
 }
 
-
 void Player::StateIdle()
 {
     //歩き・走りの移動速度
     float walk_speed = 4.0f;
     const float run_speed = 7.0f;
 
-
-    //Shiftを押している間は走る
-    bool run_flag = HOLD(CInput::eShift);
+    //Shiftを押している間は走る（★「&& !m_is_tired」を追加！古いほうは消す）
+    bool run_flag = HOLD(CInput::eShift) && !m_is_tired;
 
     if (HOLD(CInput::eButton6)) { //　Pキーでめっちゃ早くダッシュ
         walk_speed = 13.0f;      // これDebug用だからあとで消しといて
     }
 
+    // ★ この行を残す！（run_flag によって移動速度を決める）
     float move_speed = run_flag ? run_speed : walk_speed;
 
     //移動量
@@ -400,12 +404,43 @@ void Player::Update()
     }
 
 
+    // --------------------------------------------------
+   // ★ スタミナの消費と回復処理（立ち止まり時は回復スピードUP）
+   // --------------------------------------------------
+   // 1. まず「移動キーのどれかを押しているか」を判定
+    bool isMoving = (HOLD(CInput::eLeft) || HOLD(CInput::eRight) || HOLD(CInput::eUp) || HOLD(CInput::eDown));
 
+    // 2. Shiftを押しながら移動していて、息切れ中でなければ「走り」
+    bool isRunning = (HOLD(CInput::eShift) && isMoving && !m_is_tired);
 
+    if (isRunning) {
+        // 走っているときはスタミナを減らす
+        m_stamina -= 0.22f;
+        if (m_stamina <= 0.0f) {
+            m_stamina = 0.0f;
+            m_is_tired = true; // 息切れ状態にする
+        }
+    }
+    else {
+        // ★ 走っていないときの回復量を変える！
+        if (!isMoving) {
+            // 立ち止まっているときは「早く」回復（例：0.4f）
+            m_stamina += 0.4f;
+        }
+        else {
+            // 歩いているときは「ゆっくり」回復（今まで通り 0.15f）
+            m_stamina += 0.15f;
+        }
 
+        if (m_stamina >= m_max_stamina) {
+            m_stamina = m_max_stamina;
+        }
 
-
-
+        // 30以上回復したら息切れ解除
+        if (m_is_tired && m_stamina >= 30.0f) {
+            m_is_tired = false;
+        }
+    }
 
 
 
@@ -484,7 +519,7 @@ void Player::Draw()
     // ★ 黒い壁の上でもくっきり見えるHPバー設定
     // --------------------------------------------------
     CVector2D hpPos(50.0f, 50.0f);   // 位置
-    CVector2D hpSize(200.0f, 24.0f); // サイズ
+    CVector2D hpSize(400.0f, 11.0f); // サイズ
 
     // 1. HPの割合（0.0f 〜 1.0f）を計算
     float hpRate = (float)m_hp / 100.0f;
@@ -517,7 +552,7 @@ void Player::Draw()
 
     // 6. テキスト描画
     if (FONT_T()) {
-        int textY = (int)hpPos.y + 6;
+        int textY = (int)hpPos.y + 13;
 
         // 左の「HP」
         int leftTextX = (int)(hpPos.x - 35.0f);
@@ -528,7 +563,50 @@ void Player::Draw()
         FONT_T()->Draw(rightTextX, textY, 1.0f, 1.0f, 1.0f, "%d", m_hp);
     }
 
+    // --------------------------------------------------
+  // ★ 画面左上のスタミナゲージ描画（HPバーのサイズ感に揃えた版）
+  // --------------------------------------------------
+    CVector2D stPos(50.0f, 80.0f);   // HPバー(Y:50)のすぐ下 (Y:80)
+    CVector2D stSize(400.0f, 11.0f); // HPバーと同じ幅400・高さ11
 
+    // 1. スタミナの割合（0.0f 〜 1.0f）を計算
+    float stRate = m_stamina / m_max_stamina;
+    if (stRate < 0.0f) stRate = 0.0f;
+    if (stRate > 1.0f) stRate = 1.0f;
+
+    // 2. バーの色（水色／ピンチ時はオレンジ）
+    CVector4D stColor;
+    if (stRate > 0.25f) {
+        stColor = CVector4D(0.1f, 0.75f, 0.95f, 1.0f); // 水色
+    }
+    else {
+        stColor = CVector4D(0.95f, 0.5f, 0.1f, 1.0f);  // オレンジ
+    }
+
+    // 3. 外枠（白枠）
+    Utility::DrawQuad(stPos - CVector2D(4, 4), stSize + CVector2D(8, 8), CVector4D(1.0f, 1.0f, 1.0f, 1.0f));
+
+    // 4. 下地背景（濃いネイビー）
+    Utility::DrawQuad(stPos, stSize, CVector4D(0.15f, 0.15f, 0.25f, 1.0f));
+
+    // 5. 残りスタミナバー描画
+    if (stRate > 0.0f) {
+        CVector2D currentStSize(stSize.x * stRate, stSize.y);
+        Utility::DrawQuad(stPos, currentStSize, stColor);
+    }
+
+    // 6. テキスト描画（左に「ST」、右に数値）
+    if (FONT_T()) {
+        int textY = (int)stPos.y + 13; // HPバーと同じ高さ調整 (+13)
+
+        // 左の「ST」
+        int leftTextX = (int)(stPos.x - 35.0f);
+        FONT_T()->Draw(leftTextX, textY, 1.0f, 1.0f, 1.0f, "ST");
+
+        // 右の数値
+        int rightTextX = (int)(stPos.x + stSize.x + 8.0f);
+        FONT_T()->Draw(rightTextX, textY, 1.0f, 1.0f, 1.0f, "%d", (int)m_stamina);
+    }
 
 }     // Player::Draw 関数の終わり
 
