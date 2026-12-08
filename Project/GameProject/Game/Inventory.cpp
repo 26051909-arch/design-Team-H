@@ -1,0 +1,153 @@
+#include "Inventory.h"
+
+Inventory::Inventory() : Base(eType_UI)
+{
+
+    m_is_open = false;
+    m_select = -1;
+
+    // 所持数をすべて0で初期化
+    for (int i = 0; i < eItem_Max; i++) {
+        m_item_count[i] = 0;
+    }
+
+    // main.cpp の ADD_RESOURCE で登録したアイテム画像を複製
+    m_item_img[eItem_Water] = COPY_RESOURCE("Water", CImage);
+    m_item_img[eItem_Medicine] = COPY_RESOURCE("Medicine", CImage);
+    m_item_img[eItem_Yumiya] = COPY_RESOURCE("Yumiya", CImage);
+    m_item_img[eItem_Hasami] = COPY_RESOURCE("Hasami", CImage);
+    m_item_img[eItem_Menou] = COPY_RESOURCE("Menou", CImage);
+    m_item_img[eItem_Hair] = COPY_RESOURCE("Hair", CImage);
+
+    // 画像サイズを統一
+    for (int i = 0; i < eItem_Max; i++) {
+        m_item_img[i].SetSize(64, 64);
+    }
+}
+void Inventory::Update()
+{
+    // ★ Tabキー（割り当てたボタン番号）を押したら開閉を切り替え
+    if (PUSH(CInput::eButton7)) {
+        m_is_open = !m_is_open;
+    }
+
+    // 閉じているときは選択・使用操作をしない
+    if (!m_is_open) return;
+
+    // --------------------------------------------------
+    // 1. マウス座標を取得する
+    // --------------------------------------------------
+    // ※ もし Trader.cpp で別の書き方をしている場合はそちらに合わせてください
+    CVector2D mousePos = CInput::GetMousePoint();
+
+    // --------------------------------------------------
+    // 2. マウスが乗っているアイテム枠を探す
+    // --------------------------------------------------
+    CVector2D winPos(460.0f, 180.0f);
+    m_select = -1; // 一旦リセット
+
+    for (int i = 0; i < eItem_Max; i++) {
+        int col = i % 2;
+        int row = i / 2;
+
+        float x = winPos.x + 70.0f + col * 460.0f;
+        float y = winPos.y + 120.0f + row * 170.0f;
+
+        // Draw() で描いているスロット枠と同じ矩形（左, 上, 右, 下）を作る
+        CRect slotRect(x - 10.0f, y - 10.0f, (x - 10.0f) + 400.0f, (y - 10.0f) + 120.0f);
+
+        // 矩形とマウス座標が重なっているか判定
+        if (CCollision::CollisionRectPoint(slotRect, mousePos)) {
+            m_select = i;
+            break;
+        }
+    }
+
+    // --------------------------------------------------
+    // 3. 左クリックで選択中のアイテムを1つ減らす
+    // --------------------------------------------------
+    if (m_select >= 0 && PUSH(CInput::eMouseL)) {
+        if (m_item_count[m_select] > 0) {
+            AddItem(m_select, -1);
+
+            // ★ 必要ならここに「使用時の効果（回復など）」を書く
+        }
+    }
+}
+
+void Inventory::Draw()
+{
+    // 閉じているときは描画しない
+    if (!m_is_open) return;
+
+    // --------------------------------------------------
+    // 1. 背景ウィンドウ
+    // --------------------------------------------------
+    CVector2D winPos(460.0f, 180.0f);
+    CVector2D winSize(1000.0f, 700.0f);
+
+    // 外枠（白）と内側背景（濃いネイビー）
+    Utility::DrawQuad(winPos - CVector2D(4, 4), winSize + CVector2D(8, 8), CVector4D(1.0f, 1.0f, 1.0f, 1.0f));
+    Utility::DrawQuad(winPos, winSize, CVector4D(0.1f, 0.1f, 0.2f, 0.9f));
+
+    // タイトル文字
+    if (FONT_T()) {
+        FONT_T()->Draw((int)winPos.x + 40, (int)winPos.y + 50, 1.0f, 1.0f, 1.0f, "【 持ち物一覧 】  (Tabで閉じる / 矢印で選択 / 左クリックで使用)");
+    }
+
+    // --------------------------------------------------
+    // 2. アイテム一覧の表示（2列 × 3行）
+    // --------------------------------------------------
+    const char* item_names[eItem_Max] = {
+        "清めた水",
+        "薬",
+        "弓矢",
+        "ハサミ",
+        "瑪瑙",
+        "髪"
+    };
+
+    for (int i = 0; i < eItem_Max; i++) {
+        int col = i % 2; // 列（0 か 1）
+        int row = i / 2; // 行（0, 1, 2）
+
+        float x = winPos.x + 70.0f + col * 460.0f;
+        float y = winPos.y + 120.0f + row * 170.0f;
+
+        // 選択中のスロットは明るい黄色、それ以外は薄いグレー
+        CVector4D slot_color = (i == m_select)
+            ? CVector4D(0.55f, 0.5f, 0.2f, 0.9f)
+            : CVector4D(0.25f, 0.25f, 0.35f, 0.8f);
+
+        Utility::DrawQuad(CVector2D(x - 10, y - 10), CVector2D(400, 120), slot_color);
+
+        // アイテム画像
+        m_item_img[i].SetPos(x + 10, y + 18);
+        m_item_img[i].Draw();
+
+        // アイテム名と所持数
+        if (FONT_T()) {
+            FONT_T()->Draw((int)x + 100, (int)y + 45, 1.0f, 1.0f, 1.0f, "%s", item_names[i]);
+            FONT_T()->Draw((int)x + 100, (int)y + 90, 0.9f, 0.9f, 0.5f, "所持数 : %d", m_item_count[i]);
+        }
+    }
+}
+
+void Inventory::AddItem(int item_id, int count)
+{
+    if (item_id >= 0 && item_id < eItem_Max) {
+        m_item_count[item_id] += count;
+        // 常に必ず0以上を保証
+        if (m_item_count[item_id] < 0) {
+            m_item_count[item_id] = 0;
+        }
+    }
+}
+
+int Inventory::GetItemCount(int item_id) const
+{
+    if (item_id >= 0 && item_id < eItem_Max) {
+        return m_item_count[item_id];
+    }
+    return 0;
+}
