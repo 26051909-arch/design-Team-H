@@ -11,6 +11,7 @@ private:
 	};
 
 	CImage m_img;
+	CImage m_item_img[10];
 	bool m_is_near;	//プレイヤーが近くにいるかどうかのフラグ
 	bool m_is_shop_open;	//売買画面が開いているかどうかのフラグ
 	int  m_selected_item;   // ★追加：マウスで選択中のアイテム番号

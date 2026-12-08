@@ -13,7 +13,7 @@
 #include"Game/Menou.h"
 #include"Game/UI.h"
 #include"Game/Blood.h"
-
+#include"Game/Inventory.h"
 
 #include"Game/Field.h"
 
@@ -56,6 +56,7 @@ void Init(void)
 	CInput::SetButton(0, CInput::eButton4, 'V');
 	CInput::SetButton(0, CInput::eButton5, VK_SPACE);
 	CInput::SetButton(0, CInput::eButton6, 'P');
+	CInput::SetButton(0, CInput::eButton7, VK_TAB);
 	CInput::SetButton(0, CInput::eButton10, VK_RETURN);
 	CInput::SetButton(0, CInput::eUp,'W');
 	CInput::SetButton(0, CInput::eDown, 'S');
@@ -165,7 +166,7 @@ void Init(void)
 	// ② フィールドの生成（これが ① より下に書かれているかチェック！）
 	new Field();
 
-
+	new Inventory();
 
 
 

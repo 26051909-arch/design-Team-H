@@ -1,4 +1,6 @@
 #include "Trader.h"
+#include "../Base/Base.h"
+#include "Inventory.h"
 
 // 他のファイル（Field.cppなど）で定義されているステージ番号を参照
 extern int g_currentStage;
@@ -39,8 +41,7 @@ TexAnimData Trader::_anim_data[] = {
 // ==========================================
 // コンストラクタ
 // ==========================================
-Trader::Trader(const CVector2D& pos) : Base(eType_Trader)
-{
+Trader::Trader(const CVector2D& pos):Base(eType_Trader){
     m_img = COPY_RESOURCE("Trader", CImage);
     m_img.ChangeAnimation(eAnimIdleMae, true);
 
@@ -48,6 +49,10 @@ Trader::Trader(const CVector2D& pos) : Base(eType_Trader)
     m_img.SetSize(128, 128);
     m_img.SetCenter(64, 123);
     m_rect = CRect(-32, -108, 32, 0);
+
+    m_item_img[5] = COPY_RESOURCE("Water", CImage);
+    m_item_img[6] = COPY_RESOURCE("Medicine", CImage);
+    m_item_img[7] = COPY_RESOURCE("Yumiya", CImage);
 
     m_is_near = false;
     m_is_shop_open = false;
@@ -120,20 +125,25 @@ void Trader::Update()
                     if (g_playerGold >= g_shopItems[i].price) {
                         g_playerGold -= g_shopItems[i].price; // ゴールド消費
 
-                        //  購入したアイテムの付与処理（所持数を増やすなど）
-                        switch (i) {
-                        case 0: // 清めた水
-                            // g_itemWater++; 追加処理
-                            break;
-                        case 1: // 薬
-                            // g_itemPotion++; 追加処理
-                            break;
-                        case 2: // 弓矢
-                            // g_arrowCount += 10; 追加処理
-                            break;
-                        }
+                        // ★ Inventory を探して購入したアイテムの所持数を増やす
+                        for (auto& b : Base::FindObjects(eType_UI)) {
+                            if (Inventory* inv = dynamic_cast<Inventory*>(b)) {
+                                switch (i) {
+                                case 0: // 清めた水
+                                    inv->AddItem(Inventory::eItem_Water, 1);
+                                    break;
+                                case 1: // 薬
+                                    inv->AddItem(Inventory::eItem_Medicine, 1);
+                                    break;
+                                case 2: // 弓矢
+                                    inv->AddItem(Inventory::eItem_Yumiya, 1); // ※10本ずつ増やすなら 10 に変更
+                                    break;
+                                }
+                                break;
+                            }
 
-                        // ※ g_isSoldOut[i] = true; の処理を消すことで、何度でも買えるようになります！
+                            // ※ g_isSoldOut[i] = true; の処理を消すことで、何度でも買えるようになります！
+                        }
                     }
                 }
             }
@@ -248,6 +258,29 @@ void Trader::Draw()
                 FONT_T()->Draw((int)boxX + 10, (int)boxY + 36, 0.85f, 0.85f, 0.2f, "%d G", g_shopItems[i].price);
             }
         } 
+    }
+
+    // ショップのアイテム表示
+    if (m_is_shop_open) {
+        for (int i = 5;i < 8;i++) {
+            if (i == 5) { //Water
+                m_item_img[i].SetSize(64, 64);
+                m_item_img[i].SetPos(555, 220);
+                m_item_img[i].Draw();
+            }
+
+            if (i == 6) { //薬
+                m_item_img[i].SetSize(64, 64);
+                m_item_img[i].SetPos(760, 220);
+                m_item_img[i].Draw();
+            }
+
+            if (i == 7) { //弓矢
+                m_item_img[i].SetSize(64, 64);
+                m_item_img[i].SetPos(555, 300);
+                m_item_img[i].Draw();
+            }
+        }
     }
 }
 

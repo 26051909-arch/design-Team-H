@@ -5,6 +5,8 @@
 #include"Born.h"
 #include"Hair.h"
 #include"Blood.h"
+#include"Inventory.h"
+
 
 
 
@@ -404,15 +406,15 @@ void Player::Update()
         return; // ショップが開いていたらここで更新処理を抜ける（動けない）
     }
 
-   /* if (PUSH(CInput::eButton2)) // Xキーが押された瞬間
+    if (HOLD(CInput::eButton2)) // Xキーが押された瞬間
     {
-        m_hp -= 5; // 5ダメージ引く
+        m_hp += 1; // 5ダメージ引く
 
         // HPが 0 未満にならないようにガード
-        if (m_hp < 0) {
-            m_hp = 0;
+        if (m_hp >= 100) {
+            m_hp = 100;
         }
-    }*/
+    }
 
 
     // --------------------------------------------------
@@ -453,15 +455,20 @@ void Player::Update()
         }
     }
 
-
+    // 持ち物一覧が開いている間は操作をストップする
+    for (auto& b : Base::FindObjects(eType_UI)) {
+        if (Inventory* inv = dynamic_cast<Inventory*>(b)) {
+            if (inv->IsOpen()) return;
+        }
+    }
 
 
     m_pos_old = m_pos;
 
     // (Debug用)
     if (PUSH(CInput::eButton5)) { // eButton5 ＝ Spaceキー
-        g_currentStage = 150;
-        // ステージ5のプレイヤー出現位置に移動
+        g_currentStage = 4;
+        // ステージ4のプレイヤー出現位置に移動
         m_pos = CVector2D(7.5 * MAP_TIP_SIZE, 4 * MAP_TIP_SIZE);
         m_pos_old = m_pos;
 

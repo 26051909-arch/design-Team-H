@@ -1,4 +1,6 @@
 #include "Base.h"
+#include "Game/Inventory.h"
+
 std::list<Base*> Base::m_list;
 //スクロール値の定義
 CVector2D Base::m_scroll(0, 0);
@@ -94,9 +96,7 @@ void Base::CollisionAll()
     }
 }
 
-
-void Base::UpdateAll()
-{
+void Base::UpdateAll() {
     //リスト内全ての要素の更新
     for (auto& b : m_list) {
         b->Update();

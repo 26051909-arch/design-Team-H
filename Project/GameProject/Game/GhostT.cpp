@@ -2,6 +2,7 @@
 #include "Field.h"
 #include "Player.h"
 #include"Fire.h"
+#include"Game/Inventory.h"
 #include <cmath>
 #include <algorithm>
 
@@ -392,6 +393,12 @@ void GhostT::Update()
         m_vec.y = 0;
 
         return;
+    }
+
+    for (auto& b : Base::FindObjects(eType_UI)) {
+        if (Inventory* inv = dynamic_cast<Inventory*>(b)) {
+            if (inv->IsOpen()) return;
+        }
     }
 
     m_pos_old = m_pos;

@@ -1,6 +1,7 @@
 #include"Game/DorobouY.h"
 #include"Game/Field.h"
 #include"Game/Player.h"
+#include"Game/Inventory.h"
 #include"DSlash.h"
 
 
@@ -533,6 +534,13 @@ void DorobouY::Update()
         m_vec.y = 0;
 
         return;
+    }
+
+
+    for (auto& b : Base::FindObjects(eType_UI)) {
+        if (Inventory* inv = dynamic_cast<Inventory*>(b)) {
+            if (inv->IsOpen()) return;
+        }
     }
 
     m_pos_old = m_pos;
