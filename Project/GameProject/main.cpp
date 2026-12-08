@@ -15,6 +15,7 @@
 #include"Game/Blood.h"
 #include"Game/Inventory.h"
 #include"Game/Arow.h"
+#include"Game/Splash.h"
 
 #include"Game/Field.h"
 

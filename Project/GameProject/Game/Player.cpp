@@ -207,19 +207,24 @@ void Player::StateIdle()
 
 }
 
+
+
 void Player::StateAttack()
 {
-
     // Inventoryを取得
-    Inventory* inventory =
-        dynamic_cast<Inventory*>(Base::FindObject(eType_UI));
+    Inventory* inventory = nullptr;
 
-    if (inventory == nullptr) {
-        m_state = eState_Idle;
-        return;
+    for (auto& b : Base::FindObjects(eType_UI))
+    {
+        inventory = dynamic_cast<Inventory*>(b);
+
+        if (inventory != nullptr)
+            break;
     }
 
-    if (inventory == nullptr) {
+    // Inventoryが見つからない場合
+    if (inventory == nullptr)
+    {
         m_state = eState_Idle;
         return;
     }
@@ -227,19 +232,24 @@ void Player::StateAttack()
     // 現在装備しているアイテム
     int equippedItem = inventory->GetEquippedItem();
 
+    // --------------------------------
     // 弓矢の場合
+    // --------------------------------
     if (equippedItem == Inventory::eItem_Yumiya)
     {
-        // ここで矢を発射する処理を行う
+        // ここに矢を発射する処理を入れる
 
         m_state = eState_Idle;
         return;
     }
 
+    // --------------------------------
+    // ハサミ・清めた水の場合
+    // --------------------------------
+
     int anim = -1;
 
-
-    //向きに応じた攻撃アニメーション
+    // 向きに応じた攻撃アニメーション
     switch (m_direction)
     {
     case eDirection_Mae:
@@ -256,22 +266,19 @@ void Player::StateAttack()
         break;
     }
 
-    //攻撃アニメーションの開始
+    // 攻撃アニメーションの開始
     if (m_anim != anim && anim != -1)
     {
         m_anim = anim;
         m_img.ChangeAnimation(anim, false);
     }
 
-
     // 真ん中のコマに到達したら斬撃を生成
     if (!m_slash_created &&
         m_img.GetIndex() == 1 &&
-        m_img.GetCount() == 0
-        )
+        m_img.GetCount() == 0)
     {
         int direction = PSlash::eDirection_Mae;
-
 
         switch (m_direction)
         {
@@ -292,18 +299,19 @@ void Player::StateAttack()
             break;
         }
 
+        // 斬撃を生成
         new PSlash(m_pos, direction);
 
         m_slash_created = true;
     }
 
-    //アニメーションが終了したら通常状態へ
+    // アニメーションが終了したら通常状態へ
     if (m_img.CheckAnimationEnd())
     {
         m_state = eState_Idle;
     }
-
 }
+
 
 
 

@@ -3,6 +3,7 @@
 #include"GhostY.h"
 #include"GhostT.h"
 #include"DorobouY.h"
+#include"DorobouT.h"
 #include"Born.h"
 #include"Menou.h"
 
@@ -15,12 +16,22 @@ bool g_stage4GhostCreated = false;
 bool g_stage5GhostCreated = false;
 
 
-// ステージごとの盗人生成フラグ
-bool g_stage1DorobouCreated = false;
-bool g_stage2DorobouCreated = false;
-bool g_stage3DorobouCreated = false;
-bool g_stage4DorobouCreated = false;
-bool g_stage5DorobouCreated = false;
+// ステージごとの盗人Y生成フラグ
+bool g_stage1DorobouYCreated = false;
+bool g_stage2DorobouYCreated = false;
+bool g_stage3DorobouYCreated = false;
+bool g_stage4DorobouYCreated = false;
+bool g_stage5DorobouYCreated = false;
+
+
+
+// ステージごとの盗人T生成フラグ
+bool g_stage1DorobouTCreated = false;
+bool g_stage2DorobouTCreated = false;
+bool g_stage3DorobouTCreated = false;
+bool g_stage4DorobouTCreated = false;
+bool g_stage5DorobouTCreated = false;
+
 
 
 
@@ -307,11 +318,19 @@ void Field::Update() {
             g_stage1GhostCreated = true;
         }
 
-        if (!g_stage1DorobouCreated)
+        if (!g_stage1DorobouYCreated)
         {
             new DorobouY(CVector2D(640, 500), DorobouY::eDirection_Right);
-            g_stage1DorobouCreated = true;
+            g_stage1DorobouYCreated = true;
         }
+
+
+        if (!g_stage1DorobouTCreated)
+        {
+            new DorobouT(CVector2D(1600, 300), DorobouT::eDirection_Ushiro);
+            g_stage1DorobouTCreated = true;
+        }
+
 
         if (!g_stage1BornCreated)
         {
