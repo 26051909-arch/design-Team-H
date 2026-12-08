@@ -28,7 +28,11 @@ public:
     // 開閉状態を取得する（プレイヤーの移動停止などに使う）
     bool IsOpen() const { return m_is_open; }
 
+    //１度でも入手したことがあるかカウント
+    bool m_item_discovered[eItem_Max];
+
     // アイテムを増減する（Shopで買ったときなどに呼ぶ用）
     void AddItem(int item_id, int count = 1);
     int GetItemCount(int item_id) const;
+    void SetDiscovered(int item_id);
 };

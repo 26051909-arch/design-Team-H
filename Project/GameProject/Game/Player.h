@@ -103,12 +103,24 @@ public:
 		return m_hp;
 	}
 
+	//髪の数を取得
 	int GetHair() {
 		return m_hair_count;
 	}
 
+	//メノウの数を取得
 	int GetMenou() {
 		return m_menou_count;
+	}
+
+	//メノウを消費する
+	bool UseMenou(int amount) {
+		if (m_menou_count < amount) {
+			return false;
+		}
+
+		m_menou_count -= amount;
+		return true;
 	}
 
 	//現在のアニメーション

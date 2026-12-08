@@ -1,12 +1,11 @@
 #include "Trader.h"
 #include "../Base/Base.h"
 #include "Inventory.h"
+#include"Player.h"
 
 // 他のファイル（Field.cppなど）で定義されているステージ番号を参照
 extern int g_currentStage;
 
-// プレイヤーの所持ゴールド（初期値 1500G）
-int g_playerGold = 1600;
 
 // ==========================================
 // 商品データ定義（6種類・縦3×横2）
@@ -16,11 +15,14 @@ struct ShopItem {
     int price;        // 価格
 };
 
+
+//ショップアイテム値段
 static ShopItem g_shopItems[] = {
-    { "清めた水", 100 }, // 何度でも購入可能
-    { "薬",       120 }, // 何度でも購入可能
-    { "弓矢",     250 }, // 何度でも購入可能
+    { "清めた水", 2 },
+    { "薬",       3 },
+    { "弓矢",     5 },
 };
+
 
 static const int ITEM_COUNT = sizeof(g_shopItems) / sizeof(g_shopItems[0]);
 
@@ -119,30 +121,40 @@ void Trader::Update()
             {
                 m_selected_item = i;
 
-                // 左クリックで購入！
+               
                 if (PUSH(CInput::eMouseL)) {
-                    // ★ ゴールドが足りている場合（すべて何度でも購入可能！）
-                    if (g_playerGold >= g_shopItems[i].price) {
-                        g_playerGold -= g_shopItems[i].price; // ゴールド消費
 
-                        // ★ Inventory を探して購入したアイテムの所持数を増やす
-                        for (auto& b : Base::FindObjects(eType_UI)) {
-                            if (Inventory* inv = dynamic_cast<Inventory*>(b)) {
-                                switch (i) {
-                                case 0: // 清めた水
-                                    inv->AddItem(Inventory::eItem_Water, 1);
-                                    break;
-                                case 1: // 薬
-                                    inv->AddItem(Inventory::eItem_Medicine, 1);
-                                    break;
-                                case 2: // 弓矢
-                                    inv->AddItem(Inventory::eItem_Yumiya, 1); // ※10本ずつ増やすなら 10 に変更
+                    // プレイヤーを取得
+                    Player* player = dynamic_cast<Player*>(Base::FindObject(eType_Player));
+
+                    if (player) {
+
+                        // 瑪瑙が足りているか確認して消費
+                        if (player->UseMenou(g_shopItems[i].price)) {
+
+                            // Inventoryを探して購入したアイテムを追加
+                            for (auto& b : Base::FindObjects(eType_UI)) {
+
+                                if (Inventory* inv = dynamic_cast<Inventory*>(b)) {
+
+                                    switch (i) {
+
+                                    case 0: // 清めた水
+                                        inv->AddItem(Inventory::eItem_Water, 1);
+                                        break;
+
+                                    case 1: // 薬
+                                        inv->AddItem(Inventory::eItem_Medicine, 1);
+                                        break;
+
+                                    case 2: // 弓矢
+                                        inv->AddItem(Inventory::eItem_Yumiya, 1);
+                                        break;
+                                    }
+
                                     break;
                                 }
-                                break;
                             }
-
-                            // ※ g_isSoldOut[i] = true; の処理を消すことで、何度でも買えるようになります！
                         }
                     }
                 }
@@ -201,7 +213,17 @@ void Trader::Draw()
         if (FONT_T()) {
             FONT_T()->Draw((int)pBoxPos.x + 35, (int)pBoxPos.y + 20, 0.7f, 0.9f, 1.0f, "[ PLAYER ]");
             FONT_T()->Draw((int)pBoxPos.x + 55, (int)pBoxPos.y + 120, 1.0f, 1.0f, 1.0f, "( Hero )");
-            FONT_T()->Draw((int)pBoxPos.x + 20, (int)pBoxPos.y + 280, 1.0f, 0.9f, 0.3f, "GOLD: %d G", g_playerGold);
+           
+            Player* player = dynamic_cast<Player*>(Base::FindObject(eType_Player));
+
+            if (player) {
+                FONT_T()->Draw(
+                    (int)pBoxPos.x + 20,
+                    (int)pBoxPos.y + 280,
+                    1.0f, 0.9f, 0.3f,
+                    "MENOU: %d", player->GetMenou()
+                );
+            }
         }
 
         // TRADER枠
@@ -255,7 +277,9 @@ void Trader::Draw()
             // テキストを描画（全アイテム通常表示）
             if (FONT_T()) {
                 FONT_T()->Draw((int)boxX + 10, (int)boxY + 12, 0.85f, 1.0f, 1.0f, g_shopItems[i].name);
-                FONT_T()->Draw((int)boxX + 10, (int)boxY + 36, 0.85f, 0.85f, 0.2f, "%d G", g_shopItems[i].price);
+                FONT_T()->Draw((int)boxX + 10, (int)boxY + 36,
+                    0.85f, 0.85f, 0.2f,
+                    "瑪瑙 %d コ", g_shopItems[i].price);
             }
         } 
     }

@@ -325,6 +325,19 @@ void Field::Update() {
             g_stage1MenouCreated = true;
         }
     }
+
+
+    // ステージ2のキャラクターなどの生成
+    if (g_currentStage == 2)
+    {
+        
+
+        if (!g_stage2MenouCreated)
+        {
+            new Menou(CVector2D(960, 540));
+            g_stage2MenouCreated = true;
+        }
+    }
    
 
 

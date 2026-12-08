@@ -867,6 +867,14 @@ void Player::Collision(Base* b) {
         if (Base::CollisionRect(this, b)) {
             m_pos = m_pos_old;
             m_hair_count += 1;
+
+            Inventory* inventory =
+                dynamic_cast<Inventory*>(Base::FindObject(eType_UI));
+
+            if (inventory != nullptr) {
+                inventory->SetDiscovered(Inventory::eItem_Hair);
+            }
+
             b->SetKill();
         }
         break;
@@ -876,6 +884,16 @@ void Player::Collision(Base* b) {
         if (Base::CollisionRect(this, b)) {
             m_pos = m_pos_old;
             m_menou_count += 1;
+
+            // 瑪瑙を入手済みにする
+            Inventory* inventory =
+                dynamic_cast<Inventory*>(Base::FindObject(eType_UI));
+
+            if (inventory != nullptr) {
+                inventory->SetDiscovered(Inventory::eItem_Menou);
+            }
+           
+
             b->SetKill();
         }
         break;

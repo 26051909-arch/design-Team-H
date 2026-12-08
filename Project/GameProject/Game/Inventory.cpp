@@ -1,4 +1,5 @@
 #include "Inventory.h"
+#include"Player.h"
 
 Inventory::Inventory() : Base(eType_UI)
 {
@@ -8,7 +9,10 @@ Inventory::Inventory() : Base(eType_UI)
 
     // 所持数をすべて0で初期化
     for (int i = 0; i < eItem_Max; i++) {
+       
         m_item_count[i] = 0;
+        m_item_discovered[i] = false;
+
     }
 
     // main.cpp の ADD_RESOURCE で登録したアイテム画像を複製
@@ -30,6 +34,25 @@ void Inventory::Update()
     if (PUSH(CInput::eButton7)) {
         m_is_open = !m_is_open;
     }
+
+
+    // Playerの所持数を確認
+    Player* player =
+        dynamic_cast<Player*>(Base::FindObject(eType_Player));
+
+    if (player != nullptr) {
+
+        // 瑪瑙を一度でも入手していたら記録
+        if (player->GetMenou() > 0) {
+            m_item_discovered[eItem_Menou] = true;
+        }
+
+        // 髪を一度でも入手していたら記録
+        if (player->GetHair() > 0) {
+            m_item_discovered[eItem_Hair] = true;
+        }
+    }
+
 
     // 閉じているときは選択・使用操作をしない
     if (!m_is_open) return;
@@ -107,7 +130,51 @@ void Inventory::Draw()
         "髪"
     };
 
+    // Playerを取得
+    Player* player = dynamic_cast<Player*>(Base::FindObject(eType_Player));
+
+
     for (int i = 0; i < eItem_Max; i++) {
+
+
+        // 基本的にはInventory側の所持数を使う
+        int itemCount = m_item_count[i];
+
+        // 髪の毛と瑪瑙だけPlayer側から取得する
+        if (player != nullptr) {
+
+            if (i == eItem_Menou) {
+                itemCount = player->GetMenou();
+            }
+            else if (i == eItem_Hair) {
+                itemCount = player->GetHair();
+            }
+        }
+
+
+        // 一度も入手していないアイテムは表示しない
+        /*if (i != eItem_Hasami) {
+           
+            // 瑪瑙と髪はPlayer側の所持数で判定
+            if (i == eItem_Menou || i == eItem_Hair) {
+                if (itemCount <= 0 && !m_item_discovered[i]) {
+                    continue;
+                }
+            }
+            else {
+                if (!m_item_discovered[i]) {
+                    continue;
+                }
+            }
+        }*/
+
+
+        // 一度も入手していないアイテムは表示しない
+        if (i != eItem_Hasami && !m_item_discovered[i]) {
+            continue;
+        }
+
+
         int col = i % 2; // 列（0 か 1）
         int row = i / 2; // 行（0, 1, 2）
 
@@ -128,7 +195,41 @@ void Inventory::Draw()
         // アイテム名と所持数
         if (FONT_T()) {
             FONT_T()->Draw((int)x + 100, (int)y + 45, 1.0f, 1.0f, 1.0f, "%s", item_names[i]);
-            FONT_T()->Draw((int)x + 100, (int)y + 90, 0.9f, 0.9f, 0.5f, "所持数 : %d", m_item_count[i]);
+
+            if (i == eItem_Hasami) {
+                // ハサミは装備中と表示
+                FONT_T()->Draw((int)x + 300, (int)y + 90,
+                    0.9f, 0.9f, 0.3f, "装備中");
+            }
+            else {
+
+
+                // 瑪瑙専用の表示
+                if (i == eItem_Menou) {
+
+                    if (itemCount <= 0) {
+                        FONT_T()->Draw((int)x + 100, (int)y + 90,
+                            1.0f, 0.2f, 0.2f, "所持数 : 0");
+                    }
+                    else {
+                        FONT_T()->Draw((int)x + 100, (int)y + 90,
+                            0.9f, 0.9f, 0.5f, "所持数 : %d", itemCount);
+                    }
+                }
+                // 所持数が0なら赤色、それ以外は黄色
+                else if (itemCount <= 0) {
+
+                    FONT_T()->Draw((int)x + 100, (int)y + 90,
+                        1.0f, 0.2f, 0.2f, "所持数 : 0");
+
+                }
+                else {
+
+                    FONT_T()->Draw((int)x + 100, (int)y + 90,
+                        0.9f, 0.9f, 0.5f, "所持数 : %d", itemCount);
+
+                }
+            }
         }
     }
 }
@@ -141,6 +242,11 @@ void Inventory::AddItem(int item_id, int count)
         if (m_item_count[item_id] < 0) {
             m_item_count[item_id] = 0;
         }
+
+        // 1個以上入手したことがあれば記録
+        if (count > 0) {
+            m_item_discovered[item_id] = true;
+        }
     }
 }
 
@@ -150,4 +256,11 @@ int Inventory::GetItemCount(int item_id) const
         return m_item_count[item_id];
     }
     return 0;
+}
+
+void Inventory::SetDiscovered(int item_id)
+{
+    if (item_id >= 0 && item_id < eItem_Max) {
+        m_item_discovered[item_id] = true;
+    }
 }
