@@ -48,6 +48,9 @@ Player::Player(const CVector2D& pos, int direction) : Base(eType_Player)
     //メノウの数
     m_menou_count = 0;
 
+    //ガードフラグ
+    gird_flag = false;
+
     m_anim = -1;
 
     //向きに応じたアニメーション設定
@@ -309,6 +312,8 @@ void Player::StateGard()
     //アニメーション変更
     if (anim != -1)
         SetPlayerAnimation(anim);
+
+    gird_flag = true;
 
 }
 

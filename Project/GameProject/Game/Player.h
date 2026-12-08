@@ -122,6 +122,9 @@ public:
 	// aŒ‚‚ğ¶¬‚µ‚½‚©
 	bool m_slash_created;
 
+	//ƒK[ƒh‚µ‚Ä‚¢‚é‚©
+	bool gird_flag;
+
 	float m_damage_timer = 0.0f;
 
 	//‰ß‹‚ÌˆÊ’u
