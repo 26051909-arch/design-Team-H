@@ -209,6 +209,33 @@ void Player::StateIdle()
 
 void Player::StateAttack()
 {
+
+    // Inventoryを取得
+    Inventory* inventory =
+        dynamic_cast<Inventory*>(Base::FindObject(eType_UI));
+
+    if (inventory == nullptr) {
+        m_state = eState_Idle;
+        return;
+    }
+
+    if (inventory == nullptr) {
+        m_state = eState_Idle;
+        return;
+    }
+
+    // 現在装備しているアイテム
+    int equippedItem = inventory->GetEquippedItem();
+
+    // 弓矢の場合
+    if (equippedItem == Inventory::eItem_Yumiya)
+    {
+        // ここで矢を発射する処理を行う
+
+        m_state = eState_Idle;
+        return;
+    }
+
     int anim = -1;
 
 

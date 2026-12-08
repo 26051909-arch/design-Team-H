@@ -20,6 +20,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Base\Base.h" />
+    <ClInclude Include="Game\Arow.h" />
     <ClInclude Include="Game\Blood.h" />
     <ClInclude Include="Game\Born.h" />
     <ClInclude Include="Game\DorobouT.h" />
@@ -41,6 +42,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Base\Base.cpp" />
+    <ClCompile Include="Game\Arow.cpp" />
     <ClCompile Include="Game\Blood.cpp" />
     <ClCompile Include="Game\Born.cpp" />
     <ClCompile Include="Game\DorobouT.cpp" />

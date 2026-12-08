@@ -28,5 +28,7 @@ public:
 		return m_is_shop_open;
 	}
 
+	bool m_yumiya_sold; // ‹|–î‚ğw“üÏ‚İ‚©
+
 	static TexAnimData _anim_data[];
 };

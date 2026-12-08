@@ -7,6 +7,9 @@ Inventory::Inventory() : Base(eType_UI)
     m_is_open = false;
     m_select = -1;
 
+    // 最初からハサミを装備
+    m_equipped_item = eItem_Hasami;
+
     // 所持数をすべて0で初期化
     for (int i = 0; i < eItem_Max; i++) {
        
@@ -90,10 +93,20 @@ void Inventory::Update()
     // 3. 左クリックで選択中のアイテムを1つ減らす
     // --------------------------------------------------
     if (m_select >= 0 && PUSH(CInput::eMouseL)) {
-        if (m_item_count[m_select] > 0) {
-            AddItem(m_select, -1);
 
-            // ★ 必要ならここに「使用時の効果（回復など）」を書く
+        // 清めた水・弓矢・ハサミだけ装備可能
+        if (m_select == eItem_Water ||
+            m_select == eItem_Yumiya ||
+            m_select == eItem_Hasami) {
+
+            // ハサミは初期装備なので常に装備可能
+            if (m_select == eItem_Hasami) {
+                m_equipped_item = eItem_Hasami;
+            }
+            // 清めた水と弓矢は所持数が1以上なら装備可能
+            else if (m_item_count[m_select] > 0) {
+                m_equipped_item = m_select;
+            }
         }
     }
 }
@@ -196,39 +209,61 @@ void Inventory::Draw()
         if (FONT_T()) {
             FONT_T()->Draw((int)x + 100, (int)y + 45, 1.0f, 1.0f, 1.0f, "%s", item_names[i]);
 
-            if (i == eItem_Hasami) {
-                // ハサミは装備中と表示
-                FONT_T()->Draw((int)x + 300, (int)y + 90,
-                    0.9f, 0.9f, 0.3f, "装備中");
+            
+            // ハサミ・弓矢は装備中のときだけ表示
+            if (i == eItem_Hasami || i == eItem_Yumiya) {
+
+                if (i == m_equipped_item) {
+                    FONT_T()->Draw((int)x + 300, (int)y + 90,
+                        0.9f, 0.9f, 0.3f, "装備中");
+                }
+
+            }
+            // 清めた水は装備中でも所持数を表示
+            else if (i == eItem_Water) {
+
+                // 装備中の表示
+                if (i == m_equipped_item) {
+                    FONT_T()->Draw((int)x + 300, (int)y + 90,
+                        0.9f, 0.9f, 0.3f, "装備中");
+                }
+
+                // 所持数の表示
+                if (itemCount <= 0) {
+                    FONT_T()->Draw((int)x + 100, (int)y + 90,
+                        1.0f, 0.2f, 0.2f, "所持数 : 0");
+                }
+                else {
+                    FONT_T()->Draw((int)x + 100, (int)y + 90,
+                        1.0f, 1.0f, 0.0f, "所持数 : %d", itemCount);
+                }
+
+            }
+            // 瑪瑙専用の表示
+            else if (i == eItem_Menou) {
+
+                if (itemCount <= 0) {
+                    FONT_T()->Draw((int)x + 100, (int)y + 90,
+                        1.0f, 0.2f, 0.2f, "所持数 : 0");
+                }
+                else {
+                    FONT_T()->Draw((int)x + 100, (int)y + 90,
+                        1.0f, 1.0f, 0.0f, "所持数 : %d", itemCount);
+                }
+
+            }
+            // その他のアイテム
+            else if (itemCount <= 0) {
+
+                FONT_T()->Draw((int)x + 100, (int)y + 90,
+                    1.0f, 0.2f, 0.2f, "所持数 : 0");
+
             }
             else {
 
+                FONT_T()->Draw((int)x + 100, (int)y + 90,
+                    1.0f, 1.0f, 0.0f, "所持数 : %d", itemCount);
 
-                // 瑪瑙専用の表示
-                if (i == eItem_Menou) {
-
-                    if (itemCount <= 0) {
-                        FONT_T()->Draw((int)x + 100, (int)y + 90,
-                            1.0f, 0.2f, 0.2f, "所持数 : 0");
-                    }
-                    else {
-                        FONT_T()->Draw((int)x + 100, (int)y + 90,
-                            0.9f, 0.9f, 0.5f, "所持数 : %d", itemCount);
-                    }
-                }
-                // 所持数が0なら赤色、それ以外は黄色
-                else if (itemCount <= 0) {
-
-                    FONT_T()->Draw((int)x + 100, (int)y + 90,
-                        1.0f, 0.2f, 0.2f, "所持数 : 0");
-
-                }
-                else {
-
-                    FONT_T()->Draw((int)x + 100, (int)y + 90,
-                        0.9f, 0.9f, 0.5f, "所持数 : %d", itemCount);
-
-                }
             }
         }
     }

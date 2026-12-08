@@ -31,6 +31,13 @@ public:
     //１度でも入手したことがあるかカウント
     bool m_item_discovered[eItem_Max];
 
+    //現在装備しているアイテム
+    int m_equipped_item;
+
+    int GetEquippedItem() const {
+        return m_equipped_item;
+    }
+
     // アイテムを増減する（Shopで買ったときなどに呼ぶ用）
     void AddItem(int item_id, int count = 1);
     int GetItemCount(int item_id) const;

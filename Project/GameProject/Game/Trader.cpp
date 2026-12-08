@@ -59,6 +59,7 @@ Trader::Trader(const CVector2D& pos):Base(eType_Trader){
     m_is_near = false;
     m_is_shop_open = false;
     m_selected_item = -1;
+    m_yumiya_sold = false;
 }
 
 // ==========================================
@@ -110,6 +111,12 @@ void Trader::Update()
         float spacingY = 80.0f;
 
         for (int i = 0; i < ITEM_COUNT; ++i) {
+
+            // ‹|–î‚ðw“üÏ‚Ý‚È‚ç‘I‘ð‚Å‚«‚È‚¢
+            if (i == 2 && m_yumiya_sold) {
+                continue;
+            }
+
             int col = i % 2;
             int row = i / 2;
 
@@ -149,6 +156,7 @@ void Trader::Update()
 
                                     case 2: // ‹|–î
                                         inv->AddItem(Inventory::eItem_Yumiya, 1);
+                                        m_yumiya_sold = true;
                                         break;
                                     }
 
@@ -246,6 +254,12 @@ void Trader::Draw()
         float spacingY = 80.0f;
 
         for (int i = 0; i < ITEM_COUNT; ++i) {
+
+            // w“üÏ‚Ý‚Ì‹|–î‚Í¤•i˜g‚²‚Æ•`‰æ‚µ‚È‚¢
+            if (i == 2 && m_yumiya_sold) {
+                continue;
+            }
+
             int col = i % 2;
             int row = i / 2;
 
@@ -299,7 +313,7 @@ void Trader::Draw()
                 m_item_img[i].Draw();
             }
 
-            if (i == 7) { //‹|–î
+            if (i == 7 && !m_yumiya_sold) { //‹|–î
                 m_item_img[i].SetSize(64, 64);
                 m_item_img[i].SetPos(555, 300);
                 m_item_img[i].Draw();

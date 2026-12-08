@@ -334,7 +334,12 @@ void Field::Update() {
 
         if (!g_stage2MenouCreated)
         {
-            new Menou(CVector2D(960, 540));
+            new Menou(CVector2D(960, 600));
+            new Menou(CVector2D(960, 500));
+            new Menou(CVector2D(960, 650));
+            new Menou(CVector2D(960, 530));
+            new Menou(CVector2D(960, 570));
+
             g_stage2MenouCreated = true;
         }
     }

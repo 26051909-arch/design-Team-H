@@ -23,6 +23,7 @@ enum {
     eType_Hair,
     eType_Menou,
     eType_Blood,
+    eType_Arow,
     eType_UI,
     eType_Scene,
 };
