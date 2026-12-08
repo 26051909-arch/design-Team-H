@@ -23,7 +23,7 @@ Fire::Fire(const CVector2D& pos, int direction) : Base(eType_Fire)
 
 
     // ˆÚ“®‘¬“x
-    m_speed = 5.0f;
+    m_speed = 7.0f;
 
     // ¶¬ŠÔ
     m_time = 0;

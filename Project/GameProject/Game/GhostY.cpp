@@ -330,7 +330,7 @@ void GhostY::StateAttack()
         m_attack_started = false;
 
         // Ÿ‚ÌUŒ‚‚Ü‚Å5•b‘Ò‚Â
-        m_attack_cooldown = 5.0f;
+        m_attack_cooldown = 2.5f;
 
         // ’ÇÕó‘Ô‚É–ß‚·
         m_state = eState_Chase;
