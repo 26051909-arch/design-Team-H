@@ -1,5 +1,6 @@
 #include"PSlash.h"
 #include"DorobouY.h"
+#include"DorobouT.h"
 #include"Born.h"
 
 PSlash::PSlash(const CVector2D& pos, int direction) : Base(eType_PSlash)
@@ -119,12 +120,26 @@ void PSlash::Collision(Base* b)
         //Enemy型へキャスト、型変換できたら
         if (DorobouY* dy = dynamic_cast<DorobouY*>(b)) {
             if (Base::CollisionRect(this, b)) {
-                dy->TakeDamage(10);
+                dy->TakeDamage(10 ,DorobouY::eDamageType_PSlash);
                 m_attack = false;
 
             }
         }
         break;
+
+
+    case eType_DorobouT:
+        //Enemy型へキャスト、型変換できたら
+        if (DorobouT* dt = dynamic_cast<DorobouT*>(b)) {
+            if (Base::CollisionRect(this, b)) {
+                dt->TakeDamage(10, DorobouT::eDamageType_PSlash);
+                m_attack = false;
+
+            }
+        }
+        break;
+
+
     case eType_Born:
         if (Born* bo = dynamic_cast<Born*>(b)) {
             if (Base::CollisionRect(this, b)) {

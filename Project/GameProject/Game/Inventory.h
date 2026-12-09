@@ -38,6 +38,11 @@ public:
         return m_equipped_item;
     }
 
+    void SetEquippedItem(int item)
+    {
+        m_equipped_item = item;
+    }
+
     // アイテムを増減する（Shopで買ったときなどに呼ぶ用）
     void AddItem(int item_id, int count = 1);
     int GetItemCount(int item_id) const;

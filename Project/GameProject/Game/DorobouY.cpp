@@ -3,7 +3,7 @@
 #include"Game/Player.h"
 #include"Game/Inventory.h"
 #include"DSlash.h"
-
+#include"Blood.h"
 
 DorobouY::DorobouY(const CVector2D& pos, int direction) : Base(eType_DorobouY)
 {
@@ -391,6 +391,12 @@ void DorobouY::StateDamage()
     {
         m_anim = anim;
         m_img.ChangeAnimation(anim, false);
+
+        // Slashから受けたダメージならBloodを生成
+        if (m_damageType == eDamageType_PSlash)
+        {
+            new Blood(m_pos, m_direction);
+        }
     }
 
     //アニメーションが終了したら通常状態へ
@@ -659,10 +665,14 @@ void DorobouY::Collision(Base* b)
 
 
 
-void DorobouY::TakeDamage(int damage)
+void DorobouY::TakeDamage(int damage, int type)
 {
     //HP減少
     m_hp = max(m_hp - damage, 0);
+
+    // ダメージの種類を保存
+    m_damageType = (eDamageType)type;
+
     if (m_hp <= 0) {
         m_state = eState_Death;
     }

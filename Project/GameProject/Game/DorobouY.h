@@ -68,6 +68,12 @@ public:
 		eDirection_Right,
 	};
 
+	enum eDamageType
+	{
+		eDamageType_PSlash,
+	};
+	eDamageType m_damageType;
+
 
 	DorobouY(const CVector2D& pos, int direction);
 	//視界の判定
@@ -82,7 +88,7 @@ public:
 
 
 	//ダメージ処理
-	void TakeDamage(int damage);
+	void TakeDamage(int damage, int type);
 
 	//現在のアニメーション
 	int m_anim;

@@ -4,6 +4,7 @@
 #include "Game/Player.h"
 #include "Game/Inventory.h"
 #include "DSlash.h"
+#include"Blood.h"
 
 
 DorobouT::DorobouT(const CVector2D& pos, int direction) : Base(eType_DorobouT)
@@ -376,6 +377,13 @@ void DorobouT::StateDamage()
     {
         m_anim = anim;
         m_img.ChangeAnimation(anim, false);
+
+
+        // Slashから受けたダメージならBloodを生成
+        if (m_damageType == eDamageType_PSlash)
+        {
+            new Blood(m_pos, m_direction);
+        }
     }
 
     // アニメーションが終了したら追跡状態へ
@@ -657,10 +665,13 @@ void DorobouT::Collision(Base* b)
 // --------------------------------------------------
 // ダメージ処理
 // --------------------------------------------------
-void DorobouT::TakeDamage(int damage)
+void DorobouT::TakeDamage(int damage, int type)
 {
     // HP減少
     m_hp = max(m_hp - damage, 0);
+
+    // ダメージの種類を保存
+    m_damageType = (eDamageType)type;
 
     if (m_hp <= 0)
     {

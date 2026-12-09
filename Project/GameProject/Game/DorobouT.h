@@ -69,6 +69,13 @@ public:
 	};
 
 
+	enum eDamageType
+	{
+		eDamageType_PSlash,
+	};
+	eDamageType m_damageType;
+
+
 	DorobouT(const CVector2D& pos, int direction);
 	//視界の判定
 	bool CheckSight();
@@ -82,7 +89,7 @@ public:
 
 
 	//ダメージ処理
-	void TakeDamage(int damage);
+	void TakeDamage(int damage, int type);
 
 	//現在のアニメーション
 	int m_anim;

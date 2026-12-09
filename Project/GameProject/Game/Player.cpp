@@ -284,7 +284,26 @@ void Player::StateAttack()
         // 清めた水の場合
         if (equippedItem == Inventory::eItem_Water)
         {
-            new Splash(m_pos, m_direction);
+            // 所持数がある場合だけ攻撃
+            if (inventory->GetItemCount(Inventory::eItem_Water) > 0)
+            {
+                // Splashを生成
+                new Splash(m_pos, m_direction);
+
+                // 清めた水を1個消費
+                inventory->AddItem(Inventory::eItem_Water, -1);
+
+                // 0個になったらハサミに戻す
+                if (inventory->GetItemCount(Inventory::eItem_Water) <= 0)
+                {
+                    inventory->SetEquippedItem(Inventory::eItem_Hasami);
+                }
+            }
+            else
+            {
+                // 水がなければハサミに戻す
+                inventory->SetEquippedItem(Inventory::eItem_Hasami);
+            }
         }
         // ハサミの場合
         else if (equippedItem == Inventory::eItem_Hasami)
@@ -394,7 +413,7 @@ void Player::StateDamage()
         m_img.ChangeAnimation(anim, false);
 
         // Slashから受けたダメージならBloodを生成
-        if (m_damageType == eDamageType_Slash)
+        if (m_damageType == eDamageType_DSlash)
         {
             new Blood(m_pos, m_direction);
         }

@@ -122,7 +122,7 @@ void DSlash::Collision(Base* b)
         //Player型へキャスト、型変換できたら
         if (Player* p = dynamic_cast<Player*>(b)) {
             if (Base::CollisionRect(this, b)) {
-                p->TakeDamage(3, Player::eDamageType_Slash);
+                p->TakeDamage(3, Player::eDamageType_DSlash);
                 m_attack = false;
 
             }

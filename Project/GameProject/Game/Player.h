@@ -82,7 +82,7 @@ public:
 
 	enum eDamageType
 	{
-		eDamageType_Slash,
+		eDamageType_DSlash,
 		eDamageType_Fire,
 	};
 	eDamageType m_damageType;
