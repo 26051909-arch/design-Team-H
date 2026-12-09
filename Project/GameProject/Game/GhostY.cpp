@@ -6,7 +6,7 @@
 #include<cmath>
 
 
-GhostY::GhostY(const CVector2D& pos, int direction) : Base(eType_GhostT)
+GhostY::GhostY(const CVector2D& pos, int direction) : Base(eType_GhostY)
 {
     m_img = COPY_RESOURCE("Ghost", CImage);
     //座標設定
@@ -341,9 +341,55 @@ void GhostY::StateAttack()
 
 void GhostY::StateDeath()
 {
-
+    // 死亡アニメーションが終了したら削除
+    if (m_img.CheckAnimationEnd())
+    {
+        SetKill();
+    }
 }
 
+
+
+void GhostY::SetDeath()
+{
+    // すでに死亡していたら何もしない
+    if (m_state == eState_Death)
+        return;
+
+    // 被弾したときにチェイス状態だったか記録
+    bool wasChasing = (m_state == eState_Chase);
+
+    // 死亡状態に変更
+    m_state = eState_Death;
+
+    // 移動を停止
+    m_vec.x = 0;
+    m_vec.y = 0;
+
+    // 向きとチェイス状態に応じて死亡アニメーションを設定
+    switch (m_direction)
+    {
+    case eDirection_Mae:
+        SetPlayerAnimation(wasChasing ? eAnimDeathMaeC : eAnimDeathMae);
+        m_flip = false;
+        break;
+
+    case eDirection_Ushiro:
+        SetPlayerAnimation(wasChasing ? eAnimDeathUshiroC : eAnimDeathUshiro);
+        m_flip = false;
+        break;
+
+    case eDirection_Left:
+        SetPlayerAnimation(wasChasing ? eAnimDeathYokoC : eAnimDeathYoko);
+        m_flip = true;
+        break;
+
+    case eDirection_Right:
+        SetPlayerAnimation(wasChasing ? eAnimDeathYokoC : eAnimDeathYoko);
+        m_flip = false;
+        break;
+    }
+}
 
 
 bool GhostY::CheckSight()
@@ -550,7 +596,7 @@ void GhostY::Collision(Base* b)
 
 
 
-void GhostY::TakeDamage(float damage)
+/*void GhostY::TakeDamage(float damage)
 {
 
     if (m_state == eState_Death)
@@ -562,33 +608,37 @@ void GhostY::TakeDamage(float damage)
         m_state = eState_Death;
     }
 
-}
+}*/
 
 
 
 void GhostY::SetPlayerAnimation(int anim)
 {
-
-    //現在と同じアニメーションなら何もしない
+    // 現在と同じアニメーションなら何もしない
     if (m_anim == anim)
         return;
 
     m_anim = anim;
 
-    // 攻撃アニメーションかどうか
+    // 攻撃・死亡アニメーションかどうか
     if (anim == eAnimAttackMae ||
         anim == eAnimAttackUshiro ||
-        anim == eAnimAttackYoko)
+        anim == eAnimAttackYoko ||
+        anim == eAnimDeathMae ||
+        anim == eAnimDeathMaeC ||
+        anim == eAnimDeathUshiro ||
+        anim == eAnimDeathUshiroC ||
+        anim == eAnimDeathYoko ||
+        anim == eAnimDeathYokoC)
     {
-        // 攻撃アニメーションはループさせない
+        // 一度だけ再生
         m_img.ChangeAnimation(anim, false);
     }
     else
     {
-        // それ以外はループさせる
+        // それ以外はループ再生
         m_img.ChangeAnimation(anim, true);
     }
-
 }
 
 

@@ -138,36 +138,30 @@ void Splash::Draw()
 
 void Splash::Collision(Base* b)
 {
-    switch (b->m_type) {
+    switch (b->m_type)
+    {
     case eType_GhostY:
-        //GhostY型へキャスト、型変換できたら
-        if (GhostY* gy = dynamic_cast<GhostY*>(b)) {
-            if (Base::CollisionRect(this, b)) {
-                gy->TakeDamage(10);
-
-                //当たったら削除
+        if (GhostY* gy = dynamic_cast<GhostY*>(b))
+        {
+            if (Base::CollisionRect(this, b))
+            {
+                gy->SetDeath();
                 SetKill();
-
             }
         }
         break;
 
-
-
     case eType_GhostT:
-        //GhsotT型へキャスト、型変換できたら
-        if (GhostT* gt = dynamic_cast<GhostT*>(b)) {
-            if (Base::CollisionRect(this, b)) {
-                gt->TakeDamage(10);
-
-                //当たったら削除
+        if (GhostT* gt = dynamic_cast<GhostT*>(b))
+        {
+            if (Base::CollisionRect(this, b))
+            {
+                gt->SetDeath();
                 SetKill();
-
             }
         }
         break;
     }
-
 }
 
 
@@ -204,21 +198,21 @@ static TexAnim _Ushiro[] =
 static TexAnim _Yoko[] =
 {
     
-    {8,2},
-    {9,2},
-    {10,2},
-    {11,2},
-    {12,2},
-    {13,2},
-    {14,2},
-    {15,2},
-    {16,2},
-    {17,2},
-    {18,2},
-    {19,2},
-    {20,2},
-    {21,2},
-    {22,2},
+    {8,3},
+    {9,3},
+    {10,3},
+    {11,3},
+    {12,3},
+    {13,3},
+    {14,3},
+    {15,3},
+    {16,3},
+    {17,3},
+    {18,3},
+    {19,3},
+    {20,3},
+    {21,3},
+    {22,3},
 
 };
 

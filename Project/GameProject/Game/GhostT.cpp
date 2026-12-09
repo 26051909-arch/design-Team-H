@@ -296,6 +296,53 @@ void GhostT::StateAttack()
 
 void GhostT::StateDeath()
 {
+    // 死亡アニメーションが終了したら削除
+    if (m_img.CheckAnimationEnd())
+    {
+        SetKill();
+    }
+}
+
+
+void GhostT::SetDeath()
+{
+    // すでに死亡していたら何もしない
+    if (m_state == eState_Death)
+        return;
+
+    // チェイス状態だったか記録
+    bool wasChasing = (m_state == eState_Chase);
+
+    // 死亡状態に変更
+    m_state = eState_Death;
+
+    // 移動を停止
+    m_vec.x = 0;
+    m_vec.y = 0;
+
+    // 向きとチェイス状態に応じて死亡アニメーションを設定
+    switch (m_direction)
+    {
+    case eDirection_Mae:
+        SetPlayerAnimation(wasChasing ? eAnimDeathMaeC : eAnimDeathMae);
+        m_flip = false;
+        break;
+
+    case eDirection_Ushiro:
+        SetPlayerAnimation(wasChasing ? eAnimDeathUshiroC : eAnimDeathUshiro);
+        m_flip = false;
+        break;
+
+    case eDirection_Left:
+        SetPlayerAnimation(wasChasing ? eAnimDeathYokoC : eAnimDeathYoko);
+        m_flip = true;
+        break;
+
+    case eDirection_Right:
+        SetPlayerAnimation(wasChasing ? eAnimDeathYokoC : eAnimDeathYoko);
+        m_flip = false;
+        break;
+    }
 }
 
 
@@ -500,7 +547,7 @@ void GhostT::Collision(Base* b)
 
 
 // ダメージ処理
-void GhostT::TakeDamage(float damage)
+/*void GhostT::TakeDamage(float damage)
 {
     if (m_state == eState_Death)
         return;
@@ -511,29 +558,32 @@ void GhostT::TakeDamage(float damage)
     {
         m_state = eState_Death;
     }
-}
+}*/
 
 
-// アニメーション変更
 void GhostT::SetPlayerAnimation(int anim)
 {
-    //現在と同じアニメーションなら何もしない
+    // 現在と同じアニメーションなら何もしない
     if (m_anim == anim)
         return;
 
     m_anim = anim;
-    
-    // 攻撃アニメーションかどうか
+
+    // 攻撃・死亡アニメーションかどうか
     if (anim == eAnimAttackMae ||
         anim == eAnimAttackUshiro ||
-        anim == eAnimAttackYoko)
+        anim == eAnimAttackYoko ||
+        anim == eAnimDeathMae ||
+        anim == eAnimDeathMaeC ||
+        anim == eAnimDeathUshiro ||
+        anim == eAnimDeathUshiroC ||
+        anim == eAnimDeathYoko ||
+        anim == eAnimDeathYokoC)
     {
-        // 攻撃アニメーションはループさせない
         m_img.ChangeAnimation(anim, false);
     }
     else
     {
-        // それ以外はループさせる
         m_img.ChangeAnimation(anim, true);
     }
 }

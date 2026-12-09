@@ -13,15 +13,9 @@ private:
 		eAnimChaseUshiro,
 		eAnimWarkYoko,
 		eAnimChaseYoko,
-		//eAnimRunMae,
-		//eAnimRunUshiro,
-		//eAnimRunYoko,
 		eAnimAttackMae,
 		eAnimAttackUshiro,
 		eAnimAttackYoko,
-		/*eAnimDamageMae,
-		eAnimDamageUshiro,
-		eAnimDamageYoko,*/
 		eAnimDeathMae,
 		eAnimDeathMaeC,
 		eAnimDeathUshiro,
@@ -84,12 +78,16 @@ public:
 	void Update();
 	void Draw();
 	void Collision(Base* b);
+
+	// 死亡処理
+	void SetDeath();
+
 	//アニメーション変更
 	void SetPlayerAnimation(int anim);
 
 
 	//ダメージ処理
-	void TakeDamage(float damage);
+	//void TakeDamage(float damage);
 
 	//現在のアニメーション
 	int m_anim;

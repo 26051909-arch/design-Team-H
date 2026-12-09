@@ -233,25 +233,6 @@ void Player::StateAttack()
     // 現在装備しているアイテム
     int equippedItem = inventory->GetEquippedItem();
 
-
-    // --------------------------------
-    // 清めた水の場合
-     // --------------------------------
-
-    if (equippedItem == Inventory::eItem_Water)
-    {
-        // Splashを一度だけ生成
-        if (!m_slash_created)
-        {
-            new Splash(m_pos, m_direction);
-            m_slash_created = true;
-        }
-
-        m_state = eState_Idle;
-        return;
-    }
-
-
     // --------------------------------
     // 弓矢の場合
     // --------------------------------
@@ -264,7 +245,7 @@ void Player::StateAttack()
     }
 
     // --------------------------------
-    // ハサミの場合
+    // ハサミ・清めた水の攻撃
     // --------------------------------
 
     int anim = -1;
@@ -293,34 +274,44 @@ void Player::StateAttack()
         m_img.ChangeAnimation(anim, false);
     }
 
-    // 真ん中のコマに到達したら斬撃を生成
+    // --------------------------------
+    // 真ん中のコマで攻撃を生成
+    // --------------------------------
     if (!m_slash_created &&
         m_img.GetIndex() == 1 &&
         m_img.GetCount() == 0)
     {
-        int direction = PSlash::eDirection_Mae;
-
-        switch (m_direction)
+        // 清めた水の場合
+        if (equippedItem == Inventory::eItem_Water)
         {
-        case eDirection_Mae:
-            direction = PSlash::eDirection_Mae;
-            break;
-
-        case eDirection_Ushiro:
-            direction = PSlash::eDirection_Ushiro;
-            break;
-
-        case eDirection_Left:
-            direction = PSlash::eDirection_Left;
-            break;
-
-        case eDirection_Right:
-            direction = PSlash::eDirection_Right;
-            break;
+            new Splash(m_pos, m_direction);
         }
+        // ハサミの場合
+        else if (equippedItem == Inventory::eItem_Hasami)
+        {
+            int direction = PSlash::eDirection_Mae;
 
-        // 斬撃を生成
-        new PSlash(m_pos, direction);
+            switch (m_direction)
+            {
+            case eDirection_Mae:
+                direction = PSlash::eDirection_Mae;
+                break;
+
+            case eDirection_Ushiro:
+                direction = PSlash::eDirection_Ushiro;
+                break;
+
+            case eDirection_Left:
+                direction = PSlash::eDirection_Left;
+                break;
+
+            case eDirection_Right:
+                direction = PSlash::eDirection_Right;
+                break;
+            }
+
+            new PSlash(m_pos, direction);
+        }
 
         m_slash_created = true;
     }

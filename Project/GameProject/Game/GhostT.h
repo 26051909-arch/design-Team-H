@@ -66,8 +66,11 @@ public:
     void Draw();
     void Collision(Base* b);
 
+    // €–Sˆ—
+    void SetDeath();
+
     void SetPlayerAnimation(int anim);
-    void TakeDamage(float damage);
+    //void TakeDamage(float damage);
 
     int m_anim;
     int m_stage;
