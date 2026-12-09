@@ -914,14 +914,14 @@ void Player::Collision(Base* b) {
         }
         break;
 
-
+/*
     case eType_DorobouY:
         if (Base::CollisionRect(this, b)) {
             m_pos = m_pos_old;
         }
         break;
 
-
+*/
    /* case eType_Born:
         if (Base::CollisionRect(this, b)) {
             m_pos = m_pos_old;

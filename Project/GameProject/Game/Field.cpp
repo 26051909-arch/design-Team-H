@@ -372,6 +372,8 @@ void Field::Update() {
 
         // ê∂ê¨çœÇ›Ç…Ç∑ÇÈ
         g_stage3GhostCreated = true;
+
+        new Menou(CVector2D(960, 530));
     }
 
 

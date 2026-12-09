@@ -580,30 +580,27 @@ void DorobouY::Update()
 }
 
 
-
 // 描画処理
 void DorobouY::Draw()
 {
-
     // 自分の所属ステージではない場合は描画しない
     if (g_currentStage != m_stage)
         return;
 
-
-    //通常状態の時だけ視界を描画
+    // 通常状態の時だけ視界を描画
     if (m_state == eState_Idle)
     {
         DrawSight();
     }
 
-    m_img.SetPos(m_pos);
+    // ★ スクロールを反映した画面座標をセットする
+    m_img.SetPos(GetScreenPos(m_pos));
     m_img.SetFlipH(m_flip);
 
     m_img.Draw();
 
-    // DrawRect();
+    //DrawRect(); // 確認できたらコメントアウトに戻してOK
 }
-
 
 
 // 当たり判定処理
