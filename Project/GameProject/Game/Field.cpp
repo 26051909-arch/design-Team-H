@@ -366,14 +366,19 @@ void Field::Update() {
 
 
     // ステージ3の幽霊を生成
-    if (g_currentStage == 3 && !g_stage3GhostCreated)
-    {
-        new GhostT(CVector2D(300, 300), GhostT::eDirection_Mae);
+    if (g_currentStage == 3){
+        if (!g_stage3GhostCreated)
+        {
+            new GhostT(CVector2D(300, 300), GhostT::eDirection_Mae);
 
-        // 生成済みにする
-        g_stage3GhostCreated = true;
+            // 生成済みにする
+            g_stage3GhostCreated = true;
+        }
+        if (!g_stage3MenouCreated) {
 
-        new Menou(CVector2D(960, 530));
+            new Menou(CVector2D(960, 530));
+            g_stage3MenouCreated = true;
+        }
     }
 
 

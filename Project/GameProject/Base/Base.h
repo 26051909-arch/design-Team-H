@@ -25,6 +25,7 @@ enum {
     eType_Blood,
     eType_Arow,
     eType_Splash,
+    eType_Heal,
     eType_UI,
     eType_Scene,
 };
