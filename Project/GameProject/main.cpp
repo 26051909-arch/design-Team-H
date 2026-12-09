@@ -119,6 +119,8 @@ void Init(void)
 	ADD_RESOURCE("PSlash", CImage::CreateImage("Image/Player/PSlash.png", PSlash::_anim_data, 128, 128));
 	ADD_RESOURCE("DSlash", CImage::CreateImage("Image/Dorobou/DSlash.png", DSlash::_anim_data, 128, 128));
 	ADD_RESOURCE("Blood", CImage::CreateImage("Image/Effect/BloodSprite.png", DSlash::_anim_data, 128, 48));
+	ADD_RESOURCE("Splash", CImage::CreateImage("Image/Player/Splash.png", Splash::_anim_data, 128, 128));
+
 
 
 	ADD_RESOURCE("UI_Attack", CImage::CreateImage("Image/UI/çUåÇ.png"));

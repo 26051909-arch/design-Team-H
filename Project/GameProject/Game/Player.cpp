@@ -6,6 +6,7 @@
 #include"Hair.h"
 #include"Blood.h"
 #include"Inventory.h"
+#include"Splash.h"
 
 
 
@@ -232,6 +233,25 @@ void Player::StateAttack()
     // 現在装備しているアイテム
     int equippedItem = inventory->GetEquippedItem();
 
+
+    // --------------------------------
+    // 清めた水の場合
+     // --------------------------------
+
+    if (equippedItem == Inventory::eItem_Water)
+    {
+        // Splashを一度だけ生成
+        if (!m_slash_created)
+        {
+            new Splash(m_pos, m_direction);
+            m_slash_created = true;
+        }
+
+        m_state = eState_Idle;
+        return;
+    }
+
+
     // --------------------------------
     // 弓矢の場合
     // --------------------------------
@@ -244,7 +264,7 @@ void Player::StateAttack()
     }
 
     // --------------------------------
-    // ハサミ・清めた水の場合
+    // ハサミの場合
     // --------------------------------
 
     int anim = -1;
