@@ -470,21 +470,15 @@ void Player::StateDown()
 void Player::Update()
 {
 
+
     // ショップが開いている間は操作・移動をストップする
     Trader* trader = dynamic_cast<Trader*>(Base::FindObject(eType_Trader));
     if (trader && trader->IsShopOpen()) {
         return; // ショップが開いていたらここで更新処理を抜ける（動けない）
     }
 
-    if (HOLD(CInput::eButton2)) // Xキーが押された瞬間
-    {
-        m_hp += 1; // 5ダメージ引く
 
-        // HPが 0 未満にならないようにガード
-        if (m_hp >= 100) {
-            m_hp = 100;
-        }
-    }
+
 
 
     // --------------------------------------------------

@@ -31,12 +31,15 @@ Inventory::Inventory() : Base(eType_UI)
         m_item_img[i].SetSize(64, 64);
     }
 }
+
+
 void Inventory::Update()
 {
     // ★ Tabキー（割り当てたボタン番号）を押したら開閉を切り替え
     if (PUSH(CInput::eButton7)) {
         m_is_open = !m_is_open;
     }
+
 
 
     // Playerの所持数を確認

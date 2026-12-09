@@ -309,6 +309,8 @@ Field::Field() : Base(eType_Field) {
 
 void Field::Update() {
 
+
+
     // ステージ1のキャラクターなどの生成
     if (g_currentStage == 1)
     {
@@ -376,8 +378,9 @@ void Field::Update() {
         }
         if (!g_stage3MenouCreated) {
 
-            new Menou(CVector2D(960, 530));
-            g_stage3MenouCreated = true;
+            /*new Menou(CVector2D(960, 530));
+            new Menou(CVector2D(960, 630));
+            g_stage3MenouCreated = true;*/
         }
     }
 
@@ -394,6 +397,8 @@ void Field::Update() {
         // ★ ステージ5を出たらフラグをリセット（次にステージ5へ戻った時再作成できるようにする）
         m_stage5CharacterCreated = false;
     }
+
+    
 }
 
 int Field::GetTip(const CVector2D& pos) {
