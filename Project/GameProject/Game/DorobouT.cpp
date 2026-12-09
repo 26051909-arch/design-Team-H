@@ -379,8 +379,8 @@ void DorobouT::StateDamage()
         m_img.ChangeAnimation(anim, false);
 
 
-        // Slashから受けたダメージならBloodを生成
-        if (m_damageType == eDamageType_PSlash)
+        // Slashもしくは矢から受けたダメージならBloodを生成
+        if (m_damageType == eDamageType_PSlash || m_damageType == eDamageType_Arow)
         {
             new Blood(m_pos, m_direction);
         }

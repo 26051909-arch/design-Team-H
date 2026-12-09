@@ -7,6 +7,7 @@
 #include"Blood.h"
 #include"Inventory.h"
 #include"Splash.h"
+#include"Arow.h"
 
 
 
@@ -48,6 +49,9 @@ Player::Player(const CVector2D& pos, int direction) : Base(eType_Player)
     m_hair_count = 0;
     //メノウの数
     m_menou_count = 0;
+
+    m_arrow_cooldown = 0;
+
 
     //ガードフラグ
     gird_flag = false;
@@ -233,14 +237,64 @@ void Player::StateAttack()
     // 現在装備しているアイテム
     int equippedItem = inventory->GetEquippedItem();
 
+   
     // --------------------------------
-    // 弓矢の場合
-    // --------------------------------
+// 弓矢の場合
+// --------------------------------
     if (equippedItem == Inventory::eItem_Yumiya)
     {
-        // ここに矢を発射する処理を入れる
 
+        // クールタイム中なら矢を撃たずに戻る
+        if (m_arrow_cooldown > 0)
+        {
+            m_state = eState_Idle;
+            return;
+        }
+
+
+        // プレイヤーの向きに合わせた矢の生成方向
+        int direction = Arow::eDirection_Mae;
+
+        // 矢の生成位置
+        CVector2D arrowPos = m_pos;
+
+        switch (m_direction)
+        {
+        case eDirection_Mae:
+            direction = Arow::eDirection_Mae;
+            arrowPos.y += 40.0f;
+            break;
+
+        case eDirection_Ushiro:
+            direction = Arow::eDirection_Ushiro;
+            arrowPos.y -= 80.0f;
+            break;
+
+        case eDirection_Left:
+            direction = Arow::eDirection_Left;
+            arrowPos.x -= 40.0f;
+            arrowPos.y -= 20.0f;
+
+            break;
+
+        case eDirection_Right:
+            direction = Arow::eDirection_Right;
+            arrowPos.x += 40.0f;
+            arrowPos.y -= 20.0f;
+
+            break;
+        }
+
+        // 矢を生成
+        new Arow(arrowPos, direction);
+
+        // 1.5秒のクールタイムを設定（60FPS × 1.5秒）
+        m_arrow_cooldown = 90;
+
+
+        // 通常状態へ戻す
         m_state = eState_Idle;
+
         return;
     }
 
@@ -537,6 +591,14 @@ void Player::Update()
         m_pos_old = m_pos;
 
     }
+
+
+    // 弓矢のクールタイムを減らす
+    if (m_arrow_cooldown > 0)
+    {
+        m_arrow_cooldown--;
+    }
+
        
     m_pos_old = m_pos;
 
@@ -691,6 +753,26 @@ void Player::TakeDamage(float damage, int type)
     else {
         m_state = eState_Damage;
     }
+}
+
+
+// HP回復処理
+bool Player::Heal(float amount)
+{
+    // HPが0以下、または満タンなら回復しない
+    if (m_hp <= 0 || m_hp >= m_max_hp) {
+        return false;
+    }
+
+    // HPを回復
+    m_hp += amount;
+
+    // 最大HPを超えないようにする
+    if (m_hp > m_max_hp) {
+        m_hp = m_max_hp;
+    }
+
+    return true;
 }
 
 

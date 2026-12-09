@@ -123,6 +123,10 @@ public:
 		return true;
 	}
 
+
+	//HP回復処理
+	bool Heal(float amount);
+
 	//現在のアニメーション
 	int m_anim;
 
@@ -130,6 +134,8 @@ public:
 	int m_hair_count;
 	//ゲットメノウ
 	int m_menou_count;
+
+	int m_arrow_cooldown; // 弓矢の再発射までの時間
 
 	// 斬撃を生成したか
 	bool m_slash_created;

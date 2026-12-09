@@ -392,8 +392,8 @@ void DorobouY::StateDamage()
         m_anim = anim;
         m_img.ChangeAnimation(anim, false);
 
-        // Slashから受けたダメージならBloodを生成
-        if (m_damageType == eDamageType_PSlash)
+        // SlashもしくはArowから受けたダメージならBloodを生成
+        if (m_damageType == eDamageType_PSlash || m_damageType == eDamageType_Arow)
         {
             new Blood(m_pos, m_direction);
         }
@@ -669,6 +669,7 @@ void DorobouY::TakeDamage(int damage, int type)
 
     // ダメージの種類を保存
     m_damageType = (eDamageType)type;
+
 
     if (m_hp <= 0) {
         m_state = eState_Death;

@@ -34,6 +34,9 @@ public:
     //現在装備しているアイテム
     int m_equipped_item;
 
+    int m_max_hair_count;  // 髪の最大所持数
+
+
     int GetEquippedItem() const {
         return m_equipped_item;
     }
@@ -41,6 +44,10 @@ public:
     void SetEquippedItem(int item)
     {
         m_equipped_item = item;
+    }
+
+    void SetMaxHairCount(int count) {
+        m_max_hair_count = count;
     }
 
     // アイテムを増減する（Shopで買ったときなどに呼ぶ用）

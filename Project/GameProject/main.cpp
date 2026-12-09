@@ -142,6 +142,10 @@ void Init(void)
 	ADD_RESOURCE("Medicine", CImage::CreateImage("Image/Item/Kusuri.png"));
 	ADD_RESOURCE("Menou", CImage::CreateImage("Image/Item/Menou.png"));
 	ADD_RESOURCE("Hair", CImage::CreateImage("Image/Item/KamiSiro.png"));
+	ADD_RESOURCE("Arow", CImage::CreateImage("Image/Item/Ya.png"));
+	ADD_RESOURCE("Arow2", CImage::CreateImage("Image/Item/YaU.png"));
+
+
 
 
 

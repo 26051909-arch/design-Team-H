@@ -10,6 +10,12 @@ Inventory::Inventory() : Base(eType_UI)
     // 最初からハサミを装備
     m_equipped_item = eItem_Hasami;
 
+
+    // 髪の最大所持数
+    m_max_hair_count = 10;
+
+
+
     // 所持数をすべて0で初期化
     for (int i = 0; i < eItem_Max; i++) {
        
@@ -92,13 +98,29 @@ void Inventory::Update()
         }
     }
 
-    // --------------------------------------------------
-    // 3. 左クリックで選択中のアイテムを1つ減らす
-    // --------------------------------------------------
+    // 3. 左クリックでアイテムを使用・装備する
     if (m_select >= 0 && PUSH(CInput::eMouseL)) {
 
-        // 清めた水・弓矢・ハサミだけ装備可能
-        if (m_select == eItem_Water ||
+        // --------------------------------
+        // 薬を使用する
+        // --------------------------------
+        if (m_select == eItem_Medicine) {
+
+            // 薬を持っているか確認
+            if (player != nullptr &&
+                m_item_count[eItem_Medicine] > 0) {
+
+                // HPを20回復できた場合だけ薬を1個消費   <-ここで薬の回復量も調整
+                if (player->Heal(20.0f)) {
+                    AddItem(eItem_Medicine, -1);
+                }
+            }
+        }
+
+        // --------------------------------
+        // 清めた水・弓矢・ハサミを装備する
+        // --------------------------------
+        else if (m_select == eItem_Water ||
             m_select == eItem_Yumiya ||
             m_select == eItem_Hasami) {
 
@@ -253,6 +275,14 @@ void Inventory::Draw()
                     FONT_T()->Draw((int)x + 100, (int)y + 90,
                         1.0f, 1.0f, 0.0f, "所持数 : %d", itemCount);
                 }
+
+            }
+            // 髪専用の表示
+            else if (i == eItem_Hair) {
+
+                FONT_T()->Draw((int)x + 100, (int)y + 90,
+                    1.0f, 1.0f, 0.0f,
+                    "所持数 : %d / %d", itemCount, m_max_hair_count);
 
             }
             // その他のアイテム

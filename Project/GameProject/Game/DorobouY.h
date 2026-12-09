@@ -71,6 +71,7 @@ public:
 	enum eDamageType
 	{
 		eDamageType_PSlash,
+		eDamageType_Arow,
 	};
 	eDamageType m_damageType;
 
