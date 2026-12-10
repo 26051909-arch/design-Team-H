@@ -27,6 +27,7 @@ enum {
     eType_Splash,
     eType_Heal,
     eType_UI,
+    eType_Talk,
     eType_Scene,
 };
 

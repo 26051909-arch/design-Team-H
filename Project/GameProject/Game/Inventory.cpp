@@ -147,9 +147,11 @@ void Inventory::Draw()
     CVector2D winPos(460.0f, 180.0f);
     CVector2D winSize(1000.0f, 700.0f);
 
-    // 外枠（白）と内側背景（濃いネイビー）
-    Utility::DrawQuad(winPos - CVector2D(4, 4), winSize + CVector2D(8, 8), CVector4D(1.0f, 1.0f, 1.0f, 1.0f));
-    Utility::DrawQuad(winPos, winSize, CVector4D(0.1f, 0.1f, 0.2f, 0.9f));
+    // 外枠（茜色）と内側背景（朱色）
+    Utility::DrawQuad(winPos - CVector2D(4, 4),
+        winSize + CVector2D(8, 8),
+        CVector4D(0.35f, 0.07f, 0.08f, 1.0f));
+    Utility::DrawQuad(winPos, winSize, CVector4D(0.65f, 0.16f, 0.12f, 0.95f));
 
     // タイトル文字
     if (FONT_T()) {
