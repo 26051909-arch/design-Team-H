@@ -35,6 +35,7 @@ void MainLoop(void) {
 
 void Init(void)
 {
+	GL::ChangeFullScreen(true);
 	glClearColor(1.0, 1.0, 1.0, 1.0);
 
 	glEnable(GL_DEPTH_TEST);
