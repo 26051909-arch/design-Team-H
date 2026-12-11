@@ -36,12 +36,12 @@ void UI::Draw()
     // ★ 画面左下の基準位置
     // 例: 画面幅1920x1080の場合、Y=880あたりから下に並べる
     int startX = 75;                     // 左端からの距離
-    int startY = SCREEN_HEIGHT - 150;    // 下端からの距離
+    int startY = SCREEN_HEIGHT - 55;    // 下端からの距離
     int lineSpacing = 340;                // 1コ目の先頭から２コ目の先頭の距離
     int labelWidth = 100;                // 「マウス左」テキストの横幅分の余白
 
     int font_x = 20;                    //フォントのX座標
-    int font_y = 20;                    //フォントのY座標
+    int font_y = 30;                    //フォントのY座標
 
 
 
