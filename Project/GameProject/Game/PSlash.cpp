@@ -11,13 +11,13 @@ PSlash::PSlash(const CVector2D& pos, int direction) : Base(eType_PSlash)
      m_pos = pos;
 
     // サイズ設定
-    m_img.SetSize(128, 128);
+    m_img.SetSize(96, 96);
 
     // 中心位置設定
-    m_img.SetCenter(64, 64);
+    m_img.SetCenter(48, 48);
 
     //当たり判定用短形
-    m_rect = CRect(-64, -64, 64, 64);
+    m_rect = CRect(-48, -48, 48, 48);
 
     // 向きの初期化
     m_direction = direction;

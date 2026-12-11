@@ -24,7 +24,7 @@ Player::Player(const CVector2D& pos, int direction) : Base(eType_Player)
     m_is_tired = false;
     m_pos_old = m_pos;
     m_is_ground = true;
-    m_rect = CRect(-40, -88, 40, 0);
+    m_rect = CRect(-40, -80, 40, 0);
     m_img = COPY_RESOURCE("Player", CImage);
     //座標設定
     m_pos_old = m_pos = pos;
