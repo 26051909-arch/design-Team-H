@@ -35,7 +35,7 @@ Arow::Arow(const CVector2D& pos, int direction) : Base(eType_Arow)
     m_img2.SetFlipV(m_direction == eDirection_Mae);
 
     // 移動速度
-    m_speed = 6.5f;
+    m_speed = 6.8f;
 
     // 生存時間カウント
     m_life_count = 0;

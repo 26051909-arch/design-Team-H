@@ -12,12 +12,12 @@ Born::Born(const CVector2D& pos) : Base(eType_Born)
 
 
 	//サイズ設定
-	m_img_hairborn.SetSize(128, 128);
-	m_img_born.SetSize(128, 128);
+	m_img_hairborn.SetSize(112, 112);
+	m_img_born.SetSize(112, 112);
 	//中心位置設定
-	m_img_hairborn.SetCenter(64, 64);
-	m_img_born.SetCenter(64, 64);
-	m_rect = CRect(-32, -32, 32, 32);
+	m_img_hairborn.SetCenter(56, 56);
+	m_img_born.SetCenter(56, 56);
+	m_rect = CRect(-35, -35, 35, 35);
 
 	m_pos_old = m_pos = pos;
 

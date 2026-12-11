@@ -48,8 +48,8 @@ Trader::Trader(const CVector2D& pos):Base(eType_Trader){
     m_img.ChangeAnimation(eAnimIdleMae, true);
 
     m_pos_old = m_pos = pos;
-    m_img.SetSize(128, 128);
-    m_img.SetCenter(64, 123);
+    m_img.SetSize(96, 96);
+    m_img.SetCenter(48, 94);
     m_rect = CRect(-32, -108, 32, 0);
 
     m_item_img[5] = COPY_RESOURCE("Water", CImage);
@@ -82,7 +82,7 @@ void Trader::Update()
     if (player) {
         float diffX = fabsf(player->m_pos.x - m_pos.x);
         float diffY = fabsf(player->m_pos.y - m_pos.y);
-        m_is_near = (diffX <= 150.0f && diffY <= 250.0f);
+        m_is_near = (diffX <= 150.0f && diffY <= 110.0f);
     }
     else {
         m_is_near = false;
@@ -192,7 +192,7 @@ void Trader::Draw()
         if (FONT_T()) {
             FONT_T()->Draw(
                 (int)(screenPos.x - 48),
-                (int)(screenPos.y - 144),
+                (int)(screenPos.y - 124),
                 1.0f, 1.0f, 1.0f, "[Z] SHOP"
             );
         }

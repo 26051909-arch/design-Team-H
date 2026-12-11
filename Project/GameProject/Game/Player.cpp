@@ -288,8 +288,8 @@ void Player::StateAttack()
         // 矢を生成
         new Arow(arrowPos, direction);
 
-        // 1.5秒のクールタイムを設定（60FPS × 1.5秒）
-        m_arrow_cooldown = 90;
+        // 0.6秒のクールタイムを設定（60FPS × 0.6秒）
+        m_arrow_cooldown = 36;
 
 
         // 通常状態へ戻す
