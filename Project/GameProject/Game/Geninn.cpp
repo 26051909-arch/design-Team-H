@@ -1,0 +1,873 @@
+#include"Geninn.h"
+#include"Field.h"
+#include"Player.h"
+
+#include<cmath>
+#include<cstdlib>
+#include<algorithm>
+
+// 攻撃アニメーションのコマ番号
+// 後で実際のコマ番号に変更する
+static const int ATTACK_FRAME = 2;
+static const int ROTATE_ATTACK_FRAME = 2;
+
+
+Geninn::Geninn(const CVector2D& pos) :Base(eType_Geninn)
+{
+    m_img = COPY_RESOURCE("Geninn", CImage);
+
+    m_pos_old = m_pos = pos;
+
+    m_img.SetSize(96, 96);
+    m_img.SetCenter(48, 94);
+
+    m_rect = CRect(-24, -79, 24, 0);
+
+    //HPの初期化
+    m_max_hp = 500.0f;
+    m_hp = m_max_hp;
+
+    // 初期状態
+    m_state = eState_BeforeBattle;
+    m_direction = eDirection_Mae;
+    m_anim = -1;
+
+    //現在のステージ
+    m_stage = g_currentStage;
+
+    //戦闘開始前
+    m_battle_started = false;
+
+    //攻撃関連
+    m_attack_created = false;
+    m_attack_frame = ATTACK_FRAME;
+
+    //時間の初期化
+    m_action_timer = 2.0f;
+    m_dash_timer = 0.0f;
+    m_guard_timer = 0.0f;
+
+    // 移動速度
+    m_speed = 9.0f;
+
+    // 通常攻撃の距離
+    m_attack_distance = 100.0f;
+
+    SetGeninnAnimation(eAnimIdleMae);
+
+    // テスト用：生成時に戦闘開始
+    StartBattle();
+}
+
+
+// 戦闘開始
+void Geninn::StartBattle()
+{
+    if (m_battle_started)
+        return;
+
+    m_battle_started = true;
+
+    m_state = eState_Idle;
+    m_action_timer = 1.5f;
+
+    m_attack_created = false;
+}
+
+
+// アニメーション変更
+void Geninn::SetGeninnAnimation(int anim, bool loop)
+{
+    if (m_anim == anim)
+        return;
+
+    m_anim = anim;
+    m_img.ChangeAnimation(anim, loop);
+}
+
+
+// プレイヤーの方向を向く
+void Geninn::SetDirectionToPlayer()
+{
+    Player* player = dynamic_cast<Player*>(
+        Base::FindObject(eType_Player)
+        );
+
+    if (player == nullptr)
+        return;
+
+    float dx = player->m_pos.x - m_pos.x;
+    float dy = player->m_pos.y - m_pos.y;
+
+    if (fabs(dx) > fabs(dy))
+    {
+        if (dx < 0)
+            m_direction = eDirection_Left;
+        else
+            m_direction = eDirection_Right;
+    }
+    else
+    {
+        if (dy < 0)
+            m_direction = eDirection_Ushiro;
+        else
+            m_direction = eDirection_Mae;
+    }
+}
+
+
+// 待機アニメーション取得
+int Geninn::GetIdleAnimation()
+{
+    switch (m_direction)
+    {
+    case eDirection_Mae:
+        return eAnimIdleMae;
+
+    case eDirection_Ushiro:
+        return eAnimIdleUshiro;
+
+    case eDirection_Left:
+        return eAnimIdleLeft;
+
+    case eDirection_Right:
+        return eAnimIdleRight;
+    }
+
+    return eAnimIdleMae;
+}
+
+
+// 移動アニメーション取得
+int Geninn::GetMoveAnimation()
+{
+    switch (m_direction)
+    {
+    case eDirection_Mae:
+        return eAnimMoveMae;
+
+    case eDirection_Ushiro:
+        return eAnimMoveUshiro;
+
+    case eDirection_Left:
+        return eAnimMoveLeft;
+
+    case eDirection_Right:
+        return eAnimMoveRight;
+    }
+
+    return eAnimMoveMae;
+}
+
+
+// 攻撃アニメーション取得
+int Geninn::GetAttackAnimation()
+{
+    switch (m_direction)
+    {
+    case eDirection_Mae:
+        return eAnimAttackMae;
+
+    case eDirection_Ushiro:
+        return eAnimAttackUshiro;
+
+    case eDirection_Left:
+        return eAnimAttackLeft;
+
+    case eDirection_Right:
+        return eAnimAttackRight;
+    }
+
+    return eAnimAttackMae;
+}
+
+
+// 防御アニメーション取得
+int Geninn::GetGuardAnimation()
+{
+    switch (m_direction)
+    {
+    case eDirection_Mae:
+        return eAnimGuardMae;
+
+    case eDirection_Ushiro:
+        return eAnimGuardUshiro;
+
+    case eDirection_Left:
+        return eAnimGuardLeft;
+
+    case eDirection_Right:
+        return eAnimGuardRight;
+    }
+
+    return eAnimGuardMae;
+}
+
+
+// ダメージアニメーション取得
+int Geninn::GetDamageAnimation()
+{
+    switch (m_direction)
+    {
+    case eDirection_Mae:
+        return eAnimDamageMae;
+
+    case eDirection_Ushiro:
+        return eAnimDamageUshiro;
+
+    case eDirection_Left:
+        return eAnimDamageLeft;
+
+    case eDirection_Right:
+        return eAnimDamageRight;
+    }
+
+    return eAnimDamageMae;
+}
+
+
+// 死亡アニメーション取得
+int Geninn::GetDeathAnimation()
+{
+    switch (m_direction)
+    {
+    case eDirection_Mae:
+        return eAnimDeathMae;
+
+    case eDirection_Ushiro:
+        return eAnimDeathUshiro;
+
+    case eDirection_Left:
+        return eAnimDeathLeft;
+
+    case eDirection_Right:
+        return eAnimDeathRight;
+    }
+
+    return eAnimDeathMae;
+}
+
+
+// 戦闘開始前
+void Geninn::StateBeforeBattle()
+{
+    SetGeninnAnimation(GetIdleAnimation());
+}
+
+
+// 待機
+void Geninn::StateIdle()
+{
+    const float delta_time = 1.0f / 60.0f;
+
+    m_vec.x = 0;
+    m_vec.y = 0;
+
+    SetDirectionToPlayer();
+    SetGeninnAnimation(GetIdleAnimation());
+
+    m_action_timer -= delta_time;
+
+    if (m_action_timer <= 0.0f)
+    {
+        SelectNextAction();
+    }
+}
+
+
+// 次の行動をランダムに決める
+void Geninn::SelectNextAction()
+{
+    // 0～99のランダム値
+    int random = rand() % 100;
+
+    m_attack_created = false;
+
+    // 行動後の待機時間
+    m_action_timer = 1.5f + (rand() % 150) / 100.0f;
+
+    if (random < 25)
+    {
+        // 飛ぶ斬撃
+        m_attack_type = eAttack_Slash;
+        m_state = eState_Attack;
+    }
+    else if (random < 45)
+    {
+        // 回転攻撃
+        m_state = eState_RotateAttack;
+    }
+    else if (random < 65)
+    {
+        // 通常攻撃
+        m_attack_type = eAttack_Normal;
+        m_state = eState_Attack;
+    }
+    else if (random < 80)
+    {
+        // ダッシュ攻撃
+        m_state = eState_Move;
+        m_dash_timer = 1.0f;
+    }
+    else if (random < 90)
+    {
+        // 防御
+        m_state = eState_Guard;
+        m_guard_timer = 1.0f;
+    }
+    else
+    {
+        // 何もしないで待機
+        m_state = eState_Idle;
+        m_action_timer = 1.5f;
+    }
+
+    SetDirectionToPlayer();
+}
+
+
+// ダッシュ移動
+void Geninn::StateMove()
+{
+    const float delta_time = 1.0f / 60.0f;
+
+    Player* player = dynamic_cast<Player*>(
+        Base::FindObject(eType_Player)
+        );
+
+    if (player == nullptr)
+        return;
+
+    SetDirectionToPlayer();
+
+    SetGeninnAnimation(GetMoveAnimation());
+
+    float dx = player->m_pos.x - m_pos.x;
+    float dy = player->m_pos.y - m_pos.y;
+
+    float distance = sqrt(dx * dx + dy * dy);
+
+    if (distance <= m_attack_distance || m_dash_timer <= 0.0f)
+    {
+        m_vec.x = 0;
+        m_vec.y = 0;
+
+        m_attack_type = eAttack_Normal;
+        m_attack_created = false;
+
+        m_state = eState_Attack;
+
+        return;
+    }
+
+    if (distance > 0.001f)
+    {
+        m_vec.x = dx / distance;
+        m_vec.y = dy / distance;
+
+        m_pos.x += m_vec.x * m_speed;
+        m_pos.y += m_vec.y * m_speed;
+    }
+
+    m_dash_timer -= delta_time;
+}
+
+
+// 飛ぶ斬撃を生成する
+void Geninn::CreateSlash()
+{
+    // TODO:
+    // ここで飛ぶ斬撃専用の弾クラスを生成する。
+    //
+    // 例：
+    // new GeninnSlash(m_pos, m_direction);
+    //
+    // GeninnSlashクラスを作成したら、ここに追加する。
+}
+
+
+// プレイヤーに攻撃する
+void Geninn::AttackPlayer(float damage, float distance_limit)
+{
+    Player* player = dynamic_cast<Player*>(
+        Base::FindObject(eType_Player)
+        );
+
+    if (player == nullptr)
+        return;
+
+    float dx = player->m_pos.x - m_pos.x;
+    float dy = player->m_pos.y - m_pos.y;
+
+    float distance = sqrt(dx * dx + dy * dy);
+
+    if (distance <= distance_limit)
+    {
+        player->TakeDamage(damage, Player::eDamageType_GSlash);
+    }
+}
+
+
+// 通常攻撃・飛ぶ斬撃
+void Geninn::StateAttack()
+{
+    SetDirectionToPlayer();
+
+    // 同じ攻撃アニメーションを使用
+    SetGeninnAnimation(GetAttackAnimation(), false);
+
+    // 攻撃が発生するコマ
+    if (!m_attack_created &&
+        m_img.GetIndex() == m_attack_frame &&
+        m_img.GetCount() == 0)
+    {
+        if (m_attack_type == eAttack_Slash)
+        {
+            // 飛ぶ斬撃
+            CreateSlash();
+        }
+        else
+        {
+            // 通常攻撃
+            AttackPlayer(25.0f, m_attack_distance);
+        }
+
+        m_attack_created = true;
+    }
+
+    // アニメーション終了
+    if (m_img.CheckAnimationEnd())
+    {
+        m_state = eState_Idle;
+        m_action_timer = 0.8f;
+    }
+}
+
+
+// 回転攻撃
+void Geninn::StateRotateAttack()
+{
+    const float delta_time = 1.0f / 60.0f;
+
+    Player* player = dynamic_cast<Player*>(
+        Base::FindObject(eType_Player)
+        );
+
+    if (player == nullptr)
+        return;
+
+    SetDirectionToPlayer();
+
+    // 回転攻撃は前後のアニメーションのみ
+    int anim = eAnimRotateMae;
+
+    if (m_direction == eDirection_Ushiro)
+        anim = eAnimRotateUshiro;
+    else
+        m_direction = eDirection_Mae;
+
+    SetGeninnAnimation(anim, false);
+
+    // 攻撃が発生するコマ
+    if (!m_attack_created &&
+        m_img.GetIndex() == ROTATE_ATTACK_FRAME &&
+        m_img.GetCount() == 0)
+    {
+        // 周囲にいるプレイヤーを攻撃
+        AttackPlayer(35.0f, 160.0f);
+
+        m_attack_created = true;
+    }
+
+    if (m_img.CheckAnimationEnd())
+    {
+        m_state = eState_Idle;
+        m_action_timer = 1.0f;
+    }
+}
+
+
+// 防御
+void Geninn::StateGuard()
+{
+    const float delta_time = 1.0f / 60.0f;
+
+    SetDirectionToPlayer();
+    SetGeninnAnimation(GetGuardAnimation());
+
+    m_guard_timer -= delta_time;
+
+    if (m_guard_timer <= 0.0f)
+    {
+        m_state = eState_Idle;
+        m_action_timer = 0.8f;
+    }
+}
+
+
+// ダメージ
+void Geninn::StateDamage()
+{
+    SetGeninnAnimation(GetDamageAnimation(), false);
+
+    if (m_img.CheckAnimationEnd())
+    {
+        m_state = eState_Idle;
+        m_action_timer = 0.5f;
+    }
+}
+
+
+// 死亡
+void Geninn::StateDeath()
+{
+    SetGeninnAnimation(GetDeathAnimation(), false);
+
+    if (m_img.CheckAnimationEnd())
+    {
+        SetKill();
+    }
+}
+
+
+// 更新
+void Geninn::Update()
+{
+    // 自分のステージ以外では動かさない
+    if (g_currentStage != m_stage)
+        return;
+
+    m_pos_old = m_pos;
+
+    switch (m_state)
+    {
+    case eState_BeforeBattle:
+        StateBeforeBattle();
+        break;
+
+    case eState_Idle:
+        if (m_battle_started)
+            StateIdle();
+        break;
+
+    case eState_Move:
+        StateMove();
+        break;
+
+    case eState_Attack:
+        StateAttack();
+        break;
+
+    case eState_RotateAttack:
+        StateRotateAttack();
+        break;
+
+    case eState_Guard:
+        StateGuard();
+        break;
+
+    case eState_Damage:
+        StateDamage();
+        break;
+
+    case eState_Death:
+        StateDeath();
+        break;
+    }
+
+    m_img.UpdateAnimation();
+}
+
+
+// 描画
+void Geninn::Draw()
+{
+    if (g_currentStage != m_stage)
+        return;
+
+    m_img.SetPos(m_pos);
+    m_img.Draw();
+}
+
+
+// 当たり判定
+void Geninn::Collision(Base* b)
+{
+    if (g_currentStage != m_stage)
+        return;
+
+    switch (b->m_type)
+    {
+    case eType_Field:
+    {
+        Field* field = dynamic_cast<Field*>(b);
+
+        if (field == nullptr)
+            break;
+
+        // X方向の壁判定
+        int t = field->CollisionRect(
+            CVector2D(m_pos.x, m_pos_old.y),
+            m_rect
+        );
+
+        if (t != 0)
+        {
+            m_pos.x = m_pos_old.x;
+        }
+
+        // Y方向の壁判定
+        t = field->CollisionRect(
+            CVector2D(m_pos_old.x, m_pos.y),
+            m_rect
+        );
+
+        if (t != 0)
+        {
+            m_pos.y = m_pos_old.y;
+            m_vec.y = 0;
+        }
+
+        break;
+    }
+
+    case eType_Player:
+        // プレイヤーと重なった場合は押し戻す
+        if (Base::CollisionRect(this, b))
+        {
+            m_pos = m_pos_old;
+        }
+        break;
+    }
+}
+
+
+// ダメージを受ける
+void Geninn::TakeDamage(float damage)
+{
+    if (m_state == eState_Death)
+        return;
+
+    if (m_state == eState_Guard)
+        damage *= 0.2f;
+
+    m_hp = (std::max)(0.0f, m_hp - damage);
+
+    if (m_hp <= 0.0f)
+    {
+        m_hp = 0.0f;
+        m_state = eState_Death;
+    }
+    else
+    {
+        m_state = eState_Damage;
+    }
+
+    m_attack_created = false;
+}
+
+
+// ----------------------------------------
+// アニメーションデータ
+// ----------------------------------------
+// 下の {0, 1} は仮の値。
+// 1つ目がコマ番号、2つ目がそのコマの再生時間。
+// 自分のスプライトシートに合わせて変更すること。
+
+static TexAnim _idleMae[] =
+{
+    {0,3},
+    {1,3},
+};
+
+static TexAnim _idleUshiro[] =
+{
+    {12,3},
+    {13,3},
+};
+
+static TexAnim _idleRight[] =
+{
+    {24,3},
+    {25,3},
+};
+
+static TexAnim _idleLeft[] =
+{
+    {36,3},
+    {37,3},
+};
+
+
+static TexAnim _moveMae[] =
+{
+    {48,3},
+    {49,3},
+};
+
+static TexAnim _moveUshiro[] =
+{
+    {60,4},
+    {61,4},
+};
+
+static TexAnim _moveRight[] =
+{
+    {72,4},
+    {73,4},
+};
+
+static TexAnim _moveLeft[] =
+{
+    {84,4},
+    {85,4},
+};
+
+
+static TexAnim _attackMae[] =
+{
+    {96,3},
+    {97,3},
+    {98,3},
+    {99,3},
+};
+
+static TexAnim _attackUshiro[] =
+{
+    {108,3},
+    {109,3},
+    {110,3},
+    {111,3},
+};
+
+static TexAnim _attackRight[] =
+{
+    {0, 1},
+};
+
+static TexAnim _attackLeft[] =
+{
+    {132,3},
+    {133,3},
+    {134,3},
+    {135,3},
+};
+
+
+static TexAnim _rotateMae[] =
+{
+    {144,5},
+    {145,5},
+    {146,5},
+    {147,5},
+
+};
+
+static TexAnim _rotateUshiro[] =
+{
+    {156,5},
+    {157,5},
+    {158,5},
+    {159,5},
+};
+
+
+static TexAnim _guardMae[] =
+{
+    {168,1},
+};
+
+static TexAnim _guardUshiro[] =
+{
+    {180,1},
+};
+
+static TexAnim _guardRight[] =
+{
+    {0, 1},
+};
+
+static TexAnim _guardLeft[] =
+{
+    {0, 1},
+};
+
+
+static TexAnim _damageMae[] =
+{
+    {0, 1},
+};
+
+static TexAnim _damageUshiro[] =
+{
+    {0, 1},
+};
+
+static TexAnim _damageRight[] =
+{
+    {0, 1},
+};
+
+static TexAnim _damageLeft[] =
+{
+    {0, 1},
+};
+
+
+static TexAnim _deathMae[] =
+{
+    {0, 1},
+};
+
+static TexAnim _deathUshiro[] =
+{
+    {0, 1},
+};
+
+static TexAnim _deathRight[] =
+{
+    {0, 1},
+};
+
+static TexAnim _deathLeft[] =
+{
+    {0, 1},
+};
+
+
+// アニメーションの登録順はGeninn.hのenumと合わせる
+TexAnimData Geninn::_anim_data[] =
+{
+    ANIMDATA(_idleMae),
+    ANIMDATA(_idleUshiro),
+    ANIMDATA(_idleRight),
+    ANIMDATA(_idleLeft),
+
+    ANIMDATA(_moveMae),
+    ANIMDATA(_moveUshiro),
+    ANIMDATA(_moveRight),
+    ANIMDATA(_moveLeft),
+
+    ANIMDATA(_attackMae),
+    ANIMDATA(_attackUshiro),
+    ANIMDATA(_attackRight),
+    ANIMDATA(_attackLeft),
+
+    ANIMDATA(_rotateMae),
+    ANIMDATA(_rotateUshiro),
+
+    ANIMDATA(_guardMae),
+    ANIMDATA(_guardUshiro),
+    ANIMDATA(_guardRight),
+    ANIMDATA(_guardLeft),
+
+    ANIMDATA(_damageMae),
+    ANIMDATA(_damageUshiro),
+    ANIMDATA(_damageRight),
+    ANIMDATA(_damageLeft),
+
+    ANIMDATA(_deathMae),
+    ANIMDATA(_deathUshiro),
+    ANIMDATA(_deathRight),
+    ANIMDATA(_deathLeft),
+};

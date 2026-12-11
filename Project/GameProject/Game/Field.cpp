@@ -6,6 +6,7 @@
 #include"DorobouT.h"
 #include"Born.h"
 #include"Menou.h"
+#include"Geninn.h"
 
 
 // ステージごとの幽霊生成フラグ
@@ -52,6 +53,10 @@ bool g_stage3MenouCreated = false;
 bool g_stage4MenouCreated = false;
 bool g_stage5MenouCreated = false;
 
+
+//下人の生成フラグ
+bool g_stage1GeninnCreated = false;
+bool g_stage999GeninnCreated = false;
 
 
 // 迷路のマップデータ（0:空, 1:床, 2~6:壁, 7~10:移動口）
@@ -416,6 +421,12 @@ void Field::Update() {
         {
             new Menou(CVector2D(300, 300));
             g_stage1MenouCreated = true;
+        }
+
+        if (!g_stage1GeninnCreated)
+        {
+            new Geninn(CVector2D(300, 300));
+            g_stage1GeninnCreated = true;
         }
     }
 

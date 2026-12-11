@@ -8,6 +8,7 @@
 #include"Inventory.h"
 #include"Splash.h"
 #include"Arow.h"
+#include"Geninn.h"
 
 
 
