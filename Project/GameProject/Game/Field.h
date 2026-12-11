@@ -1,10 +1,10 @@
 #pragma once
 #include "Base/Base.h"
 
-// マップのサイズ設定（横15マス、縦8マス、1マス128px）
-#define MAP_WIDTH    15
-#define MAP_HEIGHT   8
-#define MAP_TIP_SIZE 128
+// マップのサイズ設定（横21マス、縦12マス、1マス92px）
+#define MAP_WIDTH    21
+#define MAP_HEIGHT   12
+#define MAP_TIP_SIZE 92
 extern int g_currentStage;
 class Field : public Base {
 private:

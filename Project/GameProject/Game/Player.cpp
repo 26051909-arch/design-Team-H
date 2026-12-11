@@ -24,14 +24,14 @@ Player::Player(const CVector2D& pos, int direction) : Base(eType_Player)
     m_is_tired = false;
     m_pos_old = m_pos;
     m_is_ground = true;
-    m_rect = CRect(-32, -108, 32, 0);
+    m_rect = CRect(-48, -94, 48, 0);
     m_img = COPY_RESOURCE("Player", CImage);
     //座標設定
     m_pos_old = m_pos = pos;
     //サイズ設定
-    m_img.SetSize(128, 128);
+    m_img.SetSize(96, 96);
     //中心位置設定
-    m_img.SetCenter(64, 123);
+    m_img.SetCenter(48, 94);
 
 
 
