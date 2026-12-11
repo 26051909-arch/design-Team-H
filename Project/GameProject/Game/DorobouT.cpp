@@ -26,12 +26,12 @@ DorobouT::DorobouT(const CVector2D& pos, int direction) : Base(eType_DorobouT)
     m_startDirection = direction;
 
     // サイズ設定
-    m_img.SetSize(128, 128);
+    m_img.SetSize(96, 96);
 
     // 中心位置設定
-    m_img.SetCenter(64, 123);
+    m_img.SetCenter(48, 94);
 
-    m_rect = CRect(-32, -90, 32, 0);
+    m_rect = CRect(-48, -94, 48, 0);
 
     // 体力の初期化
     m_hp = 60.0f;
