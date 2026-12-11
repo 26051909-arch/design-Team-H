@@ -8,9 +8,9 @@ Blood::Blood(const CVector2D& pos, int direction) : Base(eType_Blood)
     //座標設定
     m_pos_old = m_pos = pos;
     //サイズ設定
-    m_img.SetSize(128, 48);
+    m_img.SetSize(96, 16);
     //中心位置設定
-    m_img.SetCenter(64, 45);
+    m_img.SetCenter(48, 14);
 
 
     //向きの初期化
