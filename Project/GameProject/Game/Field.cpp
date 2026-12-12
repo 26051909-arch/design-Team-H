@@ -9,12 +9,39 @@
 #include"Geninn.h"
 
 
-// ステージごとの幽霊生成フラグ
-bool g_stage1GhostCreated = false;
-bool g_stage2GhostCreated = false;
-bool g_stage3GhostCreated = false;
-bool g_stage4GhostCreated = false;
-bool g_stage5GhostCreated = false;
+// ステージごとの幽霊Y生成フラグ
+bool g_stage1GhostYCreated = false;
+bool g_stage2GhostYCreated = false;
+bool g_stage3GhostYCreated = false;
+bool g_stage4GhostYCreated = false;
+bool g_stage16GhostYCreated = false;
+bool g_stage17GhostYCreated = false;
+bool g_stage18GhostYCreated = false;
+bool g_stage19GhostYCreated = false;
+bool g_stage110GhostYCreated = false;
+bool g_stage111GhostYCreated = false;
+bool g_stage26GhostYCreated = false;
+bool g_stage27GhostYCreated = false;
+bool g_stage28GhostYCreated = false;
+bool g_stage29GhostYCreated = false;
+bool g_stage210GhostYCreated = false;
+bool g_stage211GhostYCreated = false;
+
+
+// ステージごとの幽霊T生成フラグ
+bool g_stage16GhostTCreated = false;
+bool g_stage17GhostTCreated = false;
+bool g_stage18GhostTCreated = false;
+bool g_stage19GhostTCreated = false;
+bool g_stage110GhostTCreated = false;
+bool g_stage111GhostTCreated = false;
+bool g_stage26GhostTCreated = false;
+bool g_stage27GhostTCreated = false;
+bool g_stage28GhostTCreated = false;
+bool g_stage29GhostTCreated = false;
+bool g_stage210GhostTCreated = false;
+bool g_stage211GhostTCreated = false;
+
 
 
 // ステージごとの盗人Y生成フラグ
@@ -23,6 +50,21 @@ bool g_stage2DorobouYCreated = false;
 bool g_stage3DorobouYCreated = false;
 bool g_stage4DorobouYCreated = false;
 bool g_stage5DorobouYCreated = false;
+bool g_stage16DorobouYCreated = false;
+bool g_stage17DorobouYCreated = false;
+bool g_stage18DorobouYCreated = false;
+bool g_stage19DorobouYCreated = false;
+bool g_stage110DorobouYCreated = false;
+bool g_stage111DorobouYCreated = false;
+bool g_stage26DorobouYCreated = false;
+bool g_stage27DorobouYCreated = false;
+bool g_stage28DorobouYCreated = false;
+bool g_stage29DorobouYCreated = false;
+bool g_stage210DorobouYCreated = false;
+bool g_stage211DorobouYCreated = false;
+
+
+
 
 
 
@@ -32,6 +74,19 @@ bool g_stage2DorobouTCreated = false;
 bool g_stage3DorobouTCreated = false;
 bool g_stage4DorobouTCreated = false;
 bool g_stage5DorobouTCreated = false;
+bool g_stage16DorobouTCreated = false;
+bool g_stage17DorobouTCreated = false;
+bool g_stage18DorobouTCreated = false;
+bool g_stage19DorobouTCreated = false;
+bool g_stage110DorobouTCreated = false;
+bool g_stage111DorobouTCreated = false;
+bool g_stage26DorobouTCreated = false;
+bool g_stage27DorobouTCreated = false;
+bool g_stage28DorobouTCreated = false;
+bool g_stage29DorobouTCreated = false;
+bool g_stage210DorobouTCreated = false;
+bool g_stage211DorobouTCreated = false;
+
 
 
 
@@ -42,6 +97,19 @@ bool g_stage2BornCreated = false;
 bool g_stage3BornCreated = false;
 bool g_stage4BornCreated = false;
 bool g_stage5BornCreated = false;
+bool g_stage16BornCreated = false;
+bool g_stage17BornCreated = false;
+bool g_stage18BornCreated = false;
+bool g_stage19BornCreated = false;
+bool g_stage110BornCreated = false;
+bool g_stage111BornCreated = false;
+bool g_stage26BornCreated = false;
+bool g_stage27BornCreated = false;
+bool g_stage28BornCreated = false;
+bool g_stage29BornCreated = false;
+bool g_stage210BornCreated = false;
+bool g_stage211BornCreated = false;
+
 
 
 
@@ -52,6 +120,19 @@ bool g_stage2MenouCreated = false;
 bool g_stage3MenouCreated = false;
 bool g_stage4MenouCreated = false;
 bool g_stage5MenouCreated = false;
+bool g_stage16MenouCreated = false;
+bool g_stage17MenouCreated = false;
+bool g_stage18MenouCreated = false;
+bool g_stage19MenouCreated = false;
+bool g_stage110MenouCreated = false;
+bool g_stage111MenouCreated = false;
+bool g_stage26MenouCreated = false;
+bool g_stage27MenouCreated = false;
+bool g_stage28MenouCreated = false;
+bool g_stage29MenouCreated = false;
+bool g_stage210MenouCreated = false;
+bool g_stage211MenouCreated = false;
+
 
 
 //下人の生成フラグ
@@ -61,7 +142,7 @@ bool g_stage999GeninnCreated = false;
 
 // 迷路のマップデータ（0:空, 1:床, 2~6:壁, 7~10:移動口）
 static int mazeData1[MAP_HEIGHT][MAP_WIDTH] = {
-    {2 ,2 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,7 ,4 ,4 ,4 ,4, 4 ,4 ,15,4 ,4,2},
+    {2 ,2 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,7 ,4 ,4 ,4 ,4 , 4 ,4 ,15,4 ,4,2},
     {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 , 1 ,1 ,1 ,1 ,1,6 },
     {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 , 1 ,1 ,1 ,1 ,1,6 },
     {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 , 1 ,1 ,1 ,1 ,1,6 },
@@ -135,18 +216,18 @@ static int mazeData5[MAP_HEIGHT][MAP_WIDTH] = {
 };
 
 static int mazeData16[MAP_HEIGHT][MAP_WIDTH] = {
-    {2 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,7 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,20,4 ,4 ,2 },
-    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 },
-    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 },
-    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 },
-    {10,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 },
-    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 },
-    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 },
-    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 },
-    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 },
-    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,9 },
-    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 },
-    {2 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,2 },
+    {2 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,2 ,7 ,4 ,2 ,2 ,2 ,4 ,4 ,4 ,20,4 ,4 ,2 },
+    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,29,1 ,1 ,6 ,2 ,5 ,1 ,1 ,1 ,1 ,1 ,1 ,6 },
+    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 ,2 ,5 ,1 ,1 ,12,11,1 ,1 ,6 },
+    {2 ,27,27,27,27,27,27,27,25,1 ,1 ,6 ,2 ,5 ,1 ,1 ,13,4 ,3 ,3 ,2 },
+    {10,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 ,2 ,5 ,1 ,1 ,1 ,1 ,6 ,2 ,2 },
+    {2 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,11,1 ,1 ,6 ,2 ,2 ,3 ,3 ,11,1 ,6 ,2 ,2 },
+    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,13,4 ,4 ,4 ,4 ,14,1 ,6 ,2 ,2 },
+    {5 ,1 ,12,11,1 ,12,11,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 ,2 ,2 },
+    {5 ,1 ,6 ,2 ,3 ,2 ,5 ,1 ,1 ,12,3 ,3 ,11,1 ,12,3 ,11,1 ,13,4 ,2 },
+    {5 ,1 ,13,4 ,4 ,4 ,14,1 ,1 ,6 ,2 ,2 ,5 ,1 ,6 ,2 ,5 ,1 ,1 ,1 ,9 },
+    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 ,2 ,2 ,5 ,1 ,6 ,2 ,2 ,3 ,3 ,3 ,2 },
+    {2 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,2 ,2 ,2 ,2 ,3 ,2 ,2 ,2 ,2 ,2 ,2 ,2 },
 };
 
 static int mazeData26[MAP_HEIGHT][MAP_WIDTH] = {
@@ -391,10 +472,10 @@ void Field::Update() {
     // ステージ1のキャラクターなどの生成
     if (g_currentStage == 1)
     {
-        if (!g_stage1GhostCreated)
+        if (!g_stage1GhostYCreated)
         {
             new GhostY(CVector2D(640, 768), GhostY::eDirection_Right);
-            g_stage1GhostCreated = true;
+            g_stage1GhostYCreated = true;
         }
 
         if (!g_stage1DorobouYCreated)
@@ -452,13 +533,13 @@ void Field::Update() {
 
     // ステージ3の幽霊を生成
     if (g_currentStage == 3){
-        if (!g_stage3GhostCreated)
+        /*if (!g_stage3GhostTCreated)
         {
             new GhostT(CVector2D(300, 300), GhostT::eDirection_Mae);
 
             // 生成済みにする
-            g_stage3GhostCreated = true;
-        }
+            g_stage3GhostTCreated = true;
+        }*/
         if (!g_stage3MenouCreated) {
 
             /*new Menou(CVector2D(960, 530));
@@ -479,6 +560,39 @@ void Field::Update() {
     else {
         // ★ ステージ5を出たらフラグをリセット（次にステージ5へ戻った時再作成できるようにする）
         m_stage5CharacterCreated = false;
+    }
+
+
+    //ステージ16
+    if (g_currentStage == 16) {
+
+        //泥棒Y生成
+        if (!g_stage16DorobouYCreated) {
+            new DorobouY(CVector2D(1700, 184), DorobouY::eDirection_Right);
+            g_stage16DorobouYCreated = true;
+        }
+
+        //幽霊Y
+        if (!g_stage16GhostYCreated) {
+            new GhostY(CVector2D(184, 1012), GhostY::eDirection_Right);
+            new GhostY(CVector2D(300, 644), GhostY::eDirection_Left);
+            new GhostY(CVector2D(700, 184), GhostY::eDirection_Left);
+            g_stage16GhostYCreated = true;
+        }
+
+        //骨
+        if (!g_stage16BornCreated) {
+            new Born(CVector2D(1748, 250));
+            new Born(CVector2D(137, 920));
+            g_stage16BornCreated = true;
+        }
+
+        //メノウ
+        if (!g_stage16MenouCreated) {
+            new Menou(CVector2D(1260, 990));
+            new Menou(CVector2D(184, 167));
+            g_stage16MenouCreated = true;
+        }
     }
 
     

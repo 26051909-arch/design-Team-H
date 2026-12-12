@@ -19,7 +19,7 @@ DorobouY::DorobouY(const CVector2D& pos, int direction) : Base(eType_DorobouY)
     m_img.SetSize(96, 96);
     //中心位置設定
     m_img.SetCenter(48, 94);
-    m_rect = CRect(-48, -94, 48, 0);
+    m_rect = CRect(-45, -85, 45, -10);
 
     //体力の初期化(最大60)
     m_hp = 60.0f;
@@ -100,7 +100,7 @@ void DorobouY::StateIdle()
     }
 
     //歩きの移動速度
-    const float walk_speed = 6.0f;
+    const float walk_speed = 5.5f;
 
 
     //移動方向によって速度を変更
@@ -599,7 +599,7 @@ void DorobouY::Draw()
 
     m_img.Draw();
 
-    //DrawRect(); // 確認できたらコメントアウトに戻してOK
+    DrawRect(); // 確認できたらコメントアウトに戻してOK
 }
 
 

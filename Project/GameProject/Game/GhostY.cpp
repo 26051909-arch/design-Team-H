@@ -20,7 +20,7 @@ GhostY::GhostY(const CVector2D& pos, int direction) : Base(eType_GhostY)
     m_img.SetSize(128, 128);
     //’†SˆÊ’uİ’è
     m_img.SetCenter(64, 123);
-   m_rect = CRect(-32, -108, 32, 0);
+   m_rect = CRect(-32, -90, 32, -10);
 
 
     //‘Ì—Í‚Ì‰Šú‰»(Å‘å20)
@@ -539,7 +539,7 @@ void GhostY::Draw()
 
     m_img.Draw();
 
-   // DrawRect();
+   DrawRect();
 
 }
 

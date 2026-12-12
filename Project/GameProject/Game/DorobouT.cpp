@@ -31,7 +31,7 @@ DorobouT::DorobouT(const CVector2D& pos, int direction) : Base(eType_DorobouT)
     // ’†SˆÊ’uİ’è
     m_img.SetCenter(48, 94);
 
-    m_rect = CRect(-48, -94, 48, 0);
+    m_rect = CRect(-45, -85, 45, -10);
 
     // ‘Ì—Í‚Ì‰Šú‰»
     m_hp = 60.0f;
