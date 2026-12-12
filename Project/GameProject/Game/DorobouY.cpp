@@ -100,7 +100,7 @@ void DorobouY::StateIdle()
     }
 
     //歩きの移動速度
-    const float walk_speed = 5.0f;
+    const float walk_speed = 6.0f;
 
 
     //移動方向によって速度を変更
@@ -174,7 +174,7 @@ void DorobouY::StateChase()
 
 
     //移動速度
-    const float chase_speed = 4.8f;
+    const float chase_speed = 7.0f;
 
 
     // 移動方向を決める
@@ -489,7 +489,7 @@ bool DorobouY::CheckSight()
 void DorobouY::DrawSight()
 {
     float left;
-    float top = m_pos.y - 108.0f;
+    float top = m_pos.y - 85.0f;
 
 
     //右向きの場合

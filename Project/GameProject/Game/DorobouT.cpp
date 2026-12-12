@@ -99,7 +99,7 @@ void DorobouT::StateIdle()
     }
 
     // •à‚«‚ÌˆÚ“®‘¬“x
-    const float walk_speed = 5.0f;
+    const float walk_speed = 6.0f;
 
     // Œü‚«‚É‚æ‚Á‚Äã‰º‚ÉˆÚ“®
     if (m_direction == eDirection_Mae)
@@ -156,7 +156,7 @@ void DorobouT::StateChase()
     const float keep_distance = 140.0f;
 
     // ˆÚ“®‘¬“x
-    const float chase_speed = 4.8f;
+    const float chase_speed = 7.0f;
 
     // ˆÚ“®•ûŒü‚ğŒˆ‚ß‚é
     if (fabs(dx) > fabs(dy))

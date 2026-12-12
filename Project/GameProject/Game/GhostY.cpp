@@ -39,7 +39,7 @@ GhostY::GhostY(const CVector2D& pos, int direction) : Base(eType_GhostY)
     m_attack_cooldown = 0;
 
     //視界の設定
-    m_sight_len = 260.0f;
+    m_sight_len = 270.0f;
     m_sight_height = 80.0f;
 
 
@@ -104,7 +104,7 @@ void GhostY::StateIdle()
 
 
     //歩きの移動速度
-    const float walk_speed = 3.0f;
+    const float walk_speed = 3.7f;
 
     //移動方向によって速度を変更
     if (m_direction == eDirection_Left)
@@ -433,7 +433,7 @@ bool GhostY::CheckSight()
 void GhostY::DrawSight()
 {
     float left;
-    float top = m_pos.y - 108.0f;
+    float top = m_pos.y - 90.0f;
 
 
     //右向きの場合

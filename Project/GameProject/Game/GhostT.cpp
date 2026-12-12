@@ -42,7 +42,7 @@ GhostT::GhostT(const CVector2D& pos, int direction)
 
 
     // ‹ŠE‚Ìİ’è
-    m_sight_len = 260.0f;
+    m_sight_len = 270.0f;
     m_sight_height = 80.0f;
 
     m_flip = false;
@@ -83,7 +83,7 @@ void GhostT::StateIdle()
     }
 
     // •à‚­‘¬“x
-    const float walk_speed = 3.0f;
+    const float walk_speed = 3.7f;
 
     // ã‰º‚ÌˆÚ“®•ûŒü
     if (m_direction == eDirection_Ushiro)

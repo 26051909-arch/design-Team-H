@@ -17,7 +17,7 @@ DSlash::DSlash(const CVector2D& pos, int direction) : Base(eType_DSlash)
     m_img.SetCenter(64, 64);
 
     //“–‚½‚è”»’è—p’ZŒ`
-    m_rect = CRect(-64, -64, 64, 64);
+    m_rect = CRect(-67, -67, 67, 67);
 
     // Œü‚«‚Ì‰Šú‰»
     m_direction = direction;
