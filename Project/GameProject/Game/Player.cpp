@@ -516,7 +516,33 @@ void Player::StateDown()
 
     //アニメーション終了確認
     if (m_img.CheckAnimationEnd()) {
-        SetKill();
+        // ステージ999以外の場合
+        if (g_currentStage != 999)
+        {
+            // ステージ5に移動
+            g_currentStage = 5;
+
+            // プレイヤーの復活位置
+            m_pos = CVector2D(960, 540);
+            m_pos_old = m_pos;
+
+            // HPを全回復
+            m_hp = m_max_hp;
+
+            // 移動ベクトルをリセット
+            m_vec = CVector2D(0, 0);
+
+            // 通常状態に戻す
+            m_state = eState_Idle;
+
+            // アニメーションを初期化
+            m_anim = -1;
+        }
+        else
+        {
+            // ステージ999なら通常の死亡処理
+            SetKill();
+        }
     }
 }
 
