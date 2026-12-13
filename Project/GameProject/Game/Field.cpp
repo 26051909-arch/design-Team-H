@@ -336,18 +336,18 @@ static int mazeData29[MAP_HEIGHT][MAP_WIDTH] = {
 };
 
 static int mazeData110[MAP_HEIGHT][MAP_WIDTH] = {
-    {2 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,15,24,4 ,2 },
-    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 },
-    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 },
-    {10,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 },
-    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,9 },
-    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 },
-    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 },
-    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 },
-    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 },
-    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 },
-    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 },
-    {2 ,3 ,3 ,3 ,3 ,3 ,3 ,8 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,2 },
+    {2 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,2 ,2 ,2 ,2 ,31,40,2 ,2 },
+    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 ,2 ,2 ,2 ,2 ,2 ,2 ,2 },
+    {5 ,1 ,12,27,27,27,27,25,1 ,1 ,1 ,1 ,1 ,6 ,2 ,2 ,2 ,2 ,2 ,2 ,2 },
+    {10,1 ,30,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,13,4 ,4 ,4 ,4 ,4 ,4 ,2 },
+    {2 ,3 ,5 ,1 ,12,3 ,3 ,3 ,11,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,9 },
+    {2 ,4 ,14,1 ,13,4 ,4 ,4 ,2 ,3 ,3 ,3 ,3 ,3 ,11,1 ,1 ,1 ,1 ,1 ,6 },
+    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,13,4 ,4 ,4 ,4 ,4 ,14,1 ,1 ,1 ,1 ,1 ,6 },
+    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,28,1 ,6 },
+    {2 ,3 ,3 ,3 ,3 ,3 ,11,1 ,12,3 ,11,1 ,12,11,1 ,12,3 ,3 ,5 ,1 ,6 },
+    {2 ,2 ,2 ,2 ,2 ,2 ,5 ,1 ,6 ,2 ,2 ,3 ,2 ,5 ,1 ,6 ,2 ,2 ,5 ,1 ,6 },
+    {2 ,2 ,2 ,2 ,2 ,2 ,5 ,1 ,6 ,2 ,2 ,2 ,2 ,5 ,1 ,6 ,2 ,2 ,5 ,1 ,6 },
+    {2 ,2 ,2 ,2 ,2 ,2 ,2 ,8 ,2 ,2 ,2 ,2 ,2 ,2 ,3 ,2 ,2 ,2 ,2 ,3 ,2 },
 };
 
 static int mazeData210[MAP_HEIGHT][MAP_WIDTH] = {
@@ -705,6 +705,61 @@ void Field::Update() {
             g_stage19DorobouYCreated = true;
         }
 
+
+        //çú
+        if (!g_stage19BornCreated) {
+            new Born(CVector2D(968, 582));
+            new Born(CVector2D(1152, 950));
+            g_stage19BornCreated = true;
+        }
+
+
+        //ÉÅÉmÉE
+        if (!g_stage19MenouCreated) {
+            new Menou(CVector2D(1152, 286));
+            new Menou(CVector2D(1796, 194));
+            g_stage19MenouCreated = true;
+        }
+
+
+    }
+
+
+    //ÉXÉeÅ[ÉW10
+    if (g_currentStage == 110) {
+
+        //óHóÏY
+        if (!g_stage110GhostYCreated) {
+            new GhostY(CVector2D(784, 264), GhostY::eDirection_Left);
+            new GhostY(CVector2D(784, 739), GhostY::eDirection_Right);
+            g_stage110GhostYCreated = true;
+        }
+
+
+        //ìDñ_Y
+        if (!g_stage110DorobouYCreated) {
+            new DorobouY(CVector2D(140, 647), DorobouY::eDirection_Left);
+            g_stage110DorobouYCreated = true;
+        }
+
+        //ìDñ_T
+        if (!g_stage110DorobouTCreated) {
+            new DorobouT(CVector2D(1334, 863), DorobouT::eDirection_Mae);
+            g_stage110DorobouTCreated = true;
+        }
+
+        //çú
+        if (!g_stage110BornCreated) {
+            new Born(CVector2D(140, 697));
+            new Born(CVector2D(1060, 786));
+            g_stage110BornCreated = true;
+        }
+
+        //ÉÅÉmÉE
+        if (!g_stage110MenouCreated) {
+            new Menou(CVector2D(1796, 970));
+            g_stage110MenouCreated = true;
+        }
     }
 
     
