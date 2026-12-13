@@ -104,6 +104,9 @@ public:
 	// UŒ‚Œã‚Ì‘Ò‹@ŠÔ
 	float m_attack_cooldown;
 
+	float GetSightLength();
+
+
 
 	// ¶¬‚ÌÀ•W‚ğ•Û‘¶
 	CVector2D m_startPos;

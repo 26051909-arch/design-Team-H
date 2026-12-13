@@ -449,13 +449,13 @@ void DorobouY::StateDeath()
 
 bool DorobouY::CheckSight()
 {
-    // プレイヤーを取得
-    Player* player = dynamic_cast<Player*>(Base::FindObject(eType_Player));
+    Player* player = dynamic_cast<Player*>(
+        Base::FindObject(eType_Player)
+        );
 
     if (player == nullptr)
         return false;
 
-    // プレイヤーの位置
     float player_x = player->m_pos.x;
     float player_y = player->m_pos.y - 54.0f;
 
@@ -463,27 +463,75 @@ bool DorobouY::CheckSight()
     float top = m_pos.y - 108.0f;
     float bottom = top + m_sight_height;
 
-    // 上下方向の判定
     if (player_y < top || player_y > bottom)
         return false;
 
-    // 右向きの場合
+    float sight_length = GetSightLength();
+
+    // 右向き
     if (m_direction == eDirection_Right)
     {
         return player_x >= m_pos.x + 32.0f &&
-            player_x <= m_pos.x + 32.0f + m_sight_len;
+            player_x <= m_pos.x + 32.0f + sight_length;
     }
 
-    // 左向きの場合
+    // 左向き
     if (m_direction == eDirection_Left)
     {
         return player_x <= m_pos.x - 32.0f &&
-            player_x >= m_pos.x - 32.0f - m_sight_len;
+            player_x >= m_pos.x - 32.0f - sight_length;
     }
 
     return false;
-
 }
+
+
+
+float DorobouY::GetSightLength()
+{
+    Field* field = dynamic_cast<Field*>(
+        Base::FindObject(eType_Field)
+        );
+
+    if (field == nullptr)
+        return m_sight_len;
+
+    const float check_interval = 4.0f;
+
+    float max_length = m_sight_len;
+
+    for (float length = 0; length <= m_sight_len; length += check_interval)
+    {
+        CVector2D checkPos;
+
+        // 右向き
+        if (m_direction == eDirection_Right)
+        {
+            checkPos = m_pos + CVector2D(32.0f + length, -54.0f);
+        }
+        // 左向き
+        else if (m_direction == eDirection_Left)
+        {
+            checkPos = m_pos + CVector2D(-32.0f - length, -54.0f);
+        }
+        else
+        {
+            return m_sight_len;
+        }
+
+        int tip = field->GetTip(checkPos);
+
+        // 床以外なら視界を止める
+        if (tip != 1)
+        {
+            max_length = length;
+            break;
+        }
+    }
+
+    return max_length;
+}
+
 
 
 void DorobouY::DrawSight()
@@ -491,30 +539,28 @@ void DorobouY::DrawSight()
     float left;
     float top = m_pos.y - 85.0f;
 
+    float sight_length = GetSightLength();
 
-    //右向きの場合
+    // 右向き
     if (m_direction == eDirection_Right)
     {
         left = m_pos.x + 32.0f;
     }
-    //左向きの場合
+    // 左向き
     else if (m_direction == eDirection_Left)
     {
-        left = m_pos.x - 32.0f - m_sight_len;
+        left = m_pos.x - 32.0f - sight_length;
     }
     else
     {
         return;
     }
 
-
-    //赤い視界を描画
     Utility::DrawQuad(
         CVector2D(left, top) - m_scroll,
-        CVector2D(m_sight_len, m_sight_height),
+        CVector2D(sight_length, m_sight_height),
         CVector4D(1, 0, 0, 0.25f)
     );
-
 }
 
 

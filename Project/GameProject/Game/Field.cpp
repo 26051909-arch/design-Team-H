@@ -313,9 +313,9 @@ static int mazeData19[MAP_HEIGHT][MAP_WIDTH] = {
     {10,1 ,30,1 ,12,3 ,3 ,3 ,3 ,27,3 ,11,1 ,6 ,2 ,2 ,2 ,2 ,5 ,1 ,6 },
     {2 ,3 ,5 ,1 ,6 ,2 ,2 ,2 ,5 ,1 ,13,5 ,1 ,6 ,2 ,2 ,2 ,2 ,5 ,1 ,6 },
     {2 ,4 ,14,1 ,13,4 ,4 ,4 ,14,1 ,1 ,30,1 ,6 ,2 ,2 ,2 ,2 ,5 ,1 ,6 },
-    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,12,5 ,1 ,6 ,2 ,4 ,2 ,2 ,14,1 ,6 },
-    {2 ,3 ,11,1 ,12,3 ,3 ,11,1 ,1 ,6 ,5 ,1 ,13,14,1 ,13,14,1 ,1 ,6 },
-    {2 ,2 ,5 ,1 ,6 ,2 ,2 ,2 ,11,1 ,6 ,5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 },
+    {5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,30,1 ,6 ,2 ,4 ,2 ,2 ,14,1 ,6 },
+    {2 ,3 ,11,1 ,1 ,12,11,1 ,1 ,1 ,12,5 ,1 ,13,14,1 ,13,14,1 ,1 ,6 },
+    {2 ,2 ,5 ,1 ,12,2 ,2 ,3 ,11,1 ,6 ,5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 },
     {2 ,2 ,5 ,1 ,6 ,2 ,2 ,2 ,5 ,1 ,6 ,5 ,1 ,1 ,12,11,1 ,12,3 ,3 ,2 },
     {2 ,2 ,2 ,8 ,2 ,2 ,2 ,2 ,2 ,3 ,2 ,2 ,3 ,3 ,2 ,2 ,3 ,2 ,2 ,2 ,2 },
 };
@@ -679,6 +679,32 @@ void Field::Update() {
             new Menou(CVector2D(508, 786));
             g_stage18MenouCreated = true;
         }
+    }
+
+
+    //ÉXÉeÅ[ÉW19
+    if (g_currentStage == 19) {
+
+        //óHóÏY
+        if (!g_stage19GhostYCreated) {
+            new GhostY(CVector2D(140, 734), GhostY::eDirection_Right);
+            g_stage19GhostYCreated = true;
+        }
+
+        //óHóÏT
+        if (!g_stage19GhostTCreated) {
+            new GhostT(CVector2D(876, 766), GhostT::eDirection_Ushiro);
+            g_stage19GhostTCreated = true;
+        }
+
+
+        //ìDñ_Y
+        if (!g_stage19DorobouYCreated) {
+            //new DorobouY(CVector2D(140, 734), DorobouY::eDirection_Left);
+            new DorobouY(CVector2D(1472, 918), DorobouY::eDirection_Right);
+            g_stage19DorobouYCreated = true;
+        }
+
     }
 
     

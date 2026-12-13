@@ -436,9 +436,11 @@ void DorobouT::StateDeath()
 // --------------------------------------------------
 // 視界判定（上下方向）
 // --------------------------------------------------
+// --------------------------------------------------
+// 視界判定（上下方向）
+// --------------------------------------------------
 bool DorobouT::CheckSight()
 {
-    // プレイヤーを取得
     Player* player = dynamic_cast<Player*>(
         Base::FindObject(eType_Player)
         );
@@ -446,15 +448,15 @@ bool DorobouT::CheckSight()
     if (player == nullptr)
         return false;
 
-    // プレイヤーの位置
     float player_x = player->m_pos.x;
     float player_y = player->m_pos.y - 54.0f;
+
+    float sight_length = GetSightLength();
 
     // 視界の左右範囲
     float left = m_pos.x - 40.0f;
     float right = m_pos.x + 40.0f;
 
-    // 左右方向の判定
     if (player_x < left || player_x > right)
         return false;
 
@@ -462,14 +464,14 @@ bool DorobouT::CheckSight()
     if (m_direction == eDirection_Mae)
     {
         return player_y >= m_pos.y &&
-            player_y <= m_pos.y + m_sight_len;
+            player_y <= m_pos.y + sight_length;
     }
 
     // 上向きの場合
     if (m_direction == eDirection_Ushiro)
     {
         return player_y <= m_pos.y - 108.0f &&
-            player_y >= m_pos.y - 108.0f - m_sight_len;
+            player_y >= m_pos.y - 108.0f - sight_length;
     }
 
     return false;
@@ -477,12 +479,69 @@ bool DorobouT::CheckSight()
 
 
 // --------------------------------------------------
+// 壁で視界を止める処理
+// --------------------------------------------------
+float DorobouT::GetSightLength()
+{
+    Field* field = dynamic_cast<Field*>(
+        Base::FindObject(eType_Field)
+        );
+
+    if (field == nullptr)
+        return m_sight_len;
+
+    const float check_interval = 4.0f;
+    float max_length = m_sight_len;
+
+    for (float length = 0.0f;
+        length <= m_sight_len;
+        length += check_interval)
+    {
+        CVector2D checkPos;
+
+        // 下向きの場合
+        if (m_direction == eDirection_Mae)
+        {
+            checkPos = m_pos + CVector2D(0.0f, length);
+        }
+        // 上向きの場合
+        else if (m_direction == eDirection_Ushiro)
+        {
+            checkPos = m_pos + CVector2D(0.0f, -108.0f - length);
+        }
+        else
+        {
+            return m_sight_len;
+        }
+
+        int tip = field->GetTip(checkPos);
+
+        // 1以外なら壁として扱う
+        if (tip != 1)
+        {
+            max_length = length;
+            break;
+        }
+    }
+
+    return max_length;
+}
+
+
+
+
+// --------------------------------------------------
+// 視界描画（上下方向）
+// --------------------------------------------------
+// --------------------------------------------------
 // 視界描画（上下方向）
 // --------------------------------------------------
 void DorobouT::DrawSight()
 {
     float left = m_pos.x - 40.0f;
     float top;
+
+    float sight_length = GetSightLength();
 
     // 下向きの場合
     if (m_direction == eDirection_Mae)
@@ -492,17 +551,16 @@ void DorobouT::DrawSight()
     // 上向きの場合
     else if (m_direction == eDirection_Ushiro)
     {
-        top = m_pos.y - 108.0f - m_sight_len;
+        top = m_pos.y - 108.0f - sight_length;
     }
     else
     {
         return;
     }
 
-    // 赤い視界を描画
     Utility::DrawQuad(
         CVector2D(left, top) - m_scroll,
-        CVector2D(80.0f, m_sight_len),
+        CVector2D(80.0f, sight_length),
         CVector4D(1, 0, 0, 0.25f)
     );
 }

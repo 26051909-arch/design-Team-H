@@ -366,23 +366,72 @@ bool GhostT::CheckSight()
     if (player_x < left || player_x > right)
         return false;
 
-    // â∫å¸Ç´ÇÃèÍçá
+    float sight_length = GetSightLength();
+
+    // â∫å¸Ç´
     if (m_direction == eDirection_Mae)
     {
         return player_y >= m_pos.y &&
-            player_y <= m_pos.y + m_sight_len;
+            player_y <= m_pos.y + sight_length;
     }
 
-    // è„å¸Ç´ÇÃèÍçá
+    // è„å¸Ç´
     if (m_direction == eDirection_Ushiro)
     {
         float top = m_pos.y - 108.0f;
 
         return player_y <= top &&
-            player_y >= top - m_sight_len;
+            player_y >= top - sight_length;
     }
 
     return false;
+}
+
+
+
+float GhostT::GetSightLength()
+{
+    Field* field = dynamic_cast<Field*>(
+        Base::FindObject(eType_Field)
+        );
+
+    if (field == nullptr)
+        return m_sight_len;
+
+    const float check_interval = 4.0f;
+
+    float max_length = m_sight_len;
+
+    for (float length = 0; length <= m_sight_len; length += check_interval)
+    {
+        CVector2D checkPos;
+
+        // â∫å¸Ç´
+        if (m_direction == eDirection_Mae)
+        {
+            checkPos = m_pos + CVector2D(0, length);
+        }
+        // è„å¸Ç´
+        else if (m_direction == eDirection_Ushiro)
+        {
+            checkPos = m_pos + CVector2D(0, -108.0f - length);
+        }
+        else
+        {
+            return m_sight_len;
+        }
+
+        int tip = field->GetTip(checkPos);
+
+        // è∞à»äOÇ»ÇÁéãäEÇé~ÇﬂÇÈ
+        if (tip != 1)
+        {
+            max_length = length;
+            break;
+        }
+    }
+
+    return max_length;
 }
 
 
@@ -393,17 +442,19 @@ void GhostT::DrawSight()
     float top;
     float height;
 
+    float sight_length = GetSightLength();
+
     // â∫å¸Ç´
     if (m_direction == eDirection_Mae)
     {
         top = m_pos.y;
-        height = m_sight_len;
+        height = sight_length;
     }
     // è„å¸Ç´
     else if (m_direction == eDirection_Ushiro)
     {
-        top = m_pos.y - 108.0f - m_sight_len;
-        height = m_sight_len;
+        top = m_pos.y - 108.0f - sight_length;
+        height = sight_length;
     }
     else
     {

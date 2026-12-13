@@ -412,18 +412,20 @@ bool GhostY::CheckSight()
     if (player_y < top || player_y > bottom)
         return false;
 
+    float sight_length = GetSightLength();
+
     // ‰EŒü‚«‚Ìê‡
     if (m_direction == eDirection_Right)
     {
         return player_x >= m_pos.x + 32.0f &&
-            player_x <= m_pos.x + 32.0f + m_sight_len;
+            player_x <= m_pos.x + 32.0f + sight_length;
     }
 
     // ¶Œü‚«‚Ìê‡
     if (m_direction == eDirection_Left)
     {
         return player_x <= m_pos.x - 32.0f &&
-            player_x >= m_pos.x - 32.0f - m_sight_len;
+            player_x >= m_pos.x - 32.0f - sight_length;
     }
 
     return false;
@@ -435,6 +437,7 @@ void GhostY::DrawSight()
     float left;
     float top = m_pos.y - 90.0f;
 
+    float sight_length = GetSightLength();
 
     //‰EŒü‚«‚Ìê‡
     if (m_direction == eDirection_Right)
@@ -444,7 +447,7 @@ void GhostY::DrawSight()
     //¶Œü‚«‚Ìê‡
     else if (m_direction == eDirection_Left)
     {
-        left = m_pos.x - 32.0f - m_sight_len;
+        left = m_pos.x - 32.0f - sight_length;
     }
     else
     {
@@ -455,10 +458,54 @@ void GhostY::DrawSight()
     //Ô‚¢‹ŠE‚ğ•`‰æ
     Utility::DrawQuad(
         CVector2D(left, top) - m_scroll,
-        CVector2D(m_sight_len, m_sight_height),
+        CVector2D(sight_length, m_sight_height),
         CVector4D(1, 0, 0, 0.25f)
     );
 
+}
+
+
+float GhostY::GetSightLength()
+{
+    Field* field = dynamic_cast<Field*>(
+        Base::FindObject(eType_Field)
+        );
+
+    if (field == nullptr)
+        return m_sight_len;
+
+    const float check_interval = 4.0f;
+
+    float max_length = m_sight_len;
+
+    for (float length = 0; length <= m_sight_len; length += check_interval)
+    {
+        CVector2D checkPos;
+
+        if (m_direction == eDirection_Right)
+        {
+            checkPos = m_pos + CVector2D(32.0f + length, -54.0f);
+        }
+        else if (m_direction == eDirection_Left)
+        {
+            checkPos = m_pos + CVector2D(-32.0f - length, -54.0f);
+        }
+        else
+        {
+            return m_sight_len;
+        }
+
+        int tip = field->GetTip(checkPos);
+
+        // •Ç‚É“–‚½‚Á‚½‚ç‹ŠE‚ğ~‚ß‚é
+        if (tip != 1)
+        {
+            max_length = length;
+            break;
+        }
+    }
+
+    return max_length;
 }
 
 
