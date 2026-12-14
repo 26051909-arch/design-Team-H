@@ -98,7 +98,7 @@ public:
 
 
 	//ƒ_ƒ[ƒWˆ—
-	void TakeDamage(float damage, int type);
+	void TakeDamage(float damage, int type, int m_direction);
 
 	float GetHP() {
 		return m_hp;
@@ -137,6 +137,8 @@ public:
 	int m_menou_count;
 
 	int m_arrow_cooldown; // ‹|–î‚ÌÄ”­Ë‚Ü‚Å‚ÌŠÔ
+
+	int m_damageDirection;
 
 	// aŒ‚‚ğ¶¬‚µ‚½‚©
 	bool m_slash_created;

@@ -43,6 +43,8 @@ Player::Player(const CVector2D& pos, int direction) : Base(eType_Player)
     //向きの初期化
     m_direction = direction;
 
+    m_damageDirection = eDirection_Mae;
+
     //反転フラグの初期化
     m_flip = (m_direction == eDirection_Right);
 
@@ -412,7 +414,7 @@ void Player::StateGard()
 
     int anim = -1;
 
-    //向きに応じた攻撃アニメーション
+    //向きに応じた防御アニメーション
     switch (m_direction)
     {
     case eDirection_Mae:
@@ -792,20 +794,71 @@ void Player::Draw()
 }     // Player::Draw 関数の終わり
 
 
-void Player::TakeDamage(float damage, int type)
+void Player::TakeDamage(float damage, int type, int direction)
 {
-    //HP減少
+    // すでに死亡していたら何もしない
+    if (m_state == eState_Death)
+        return;
+
+    // ガード中ならガード判定
+    if (m_state == eState_Gard)
+    {
+        bool guardSuccess = false;
+
+        switch (m_direction)
+        {
+        case eDirection_Mae:
+            guardSuccess = (direction == eDirection_Ushiro);
+            break;
+
+        case eDirection_Ushiro:
+            guardSuccess = (direction == eDirection_Mae);
+            break;
+
+        case eDirection_Left:
+            guardSuccess = (direction == eDirection_Right);
+            break;
+
+        case eDirection_Right:
+            guardSuccess = (direction == eDirection_Left);
+            break;
+        }
+
+        // ガード成功
+        if (guardSuccess)
+        {
+            if (type == eDamageType_Fire)
+            {
+                m_hp = max(m_hp - 5, 0);
+            }
+            else if (type == eDamageType_DSlash)
+            {
+                m_hp = max(m_hp - 1, 0);
+            }
+
+            // HPが0になったら死亡
+            if (m_hp <= 0)
+                m_state = eState_Death;
+
+            // 通常ダメージ処理へ進まない
+            return;
+        }
+    }
+
+    // ガード失敗、またはガードしていない場合の通常ダメージ
     m_hp = max(m_hp - damage, 0);
 
     // ダメージの種類を保存
     m_damageType = (eDamageType)type;
 
-    if (m_hp <= 0) {
+    // 攻撃方向を保存
+    m_damageDirection = direction;
+
+    // HPが0になったら死亡
+    if (m_hp <= 0)
         m_state = eState_Death;
-    }
-    else {
+    else
         m_state = eState_Damage;
-    }
 }
 
 

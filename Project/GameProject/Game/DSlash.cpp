@@ -22,6 +22,7 @@ DSlash::DSlash(const CVector2D& pos, int direction) : Base(eType_DSlash)
     // 向きの初期化
     m_direction = direction;
 
+
     //攻撃有効フラグ
     m_attack = true;
 
@@ -122,7 +123,7 @@ void DSlash::Collision(Base* b)
         //Player型へキャスト、型変換できたら
         if (Player* p = dynamic_cast<Player*>(b)) {
             if (Base::CollisionRect(this, b)) {
-                p->TakeDamage(3, Player::eDamageType_DSlash);
+                p->TakeDamage(4, Player::eDamageType_DSlash, m_direction);
                 m_attack = false;
 
             }

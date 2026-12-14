@@ -403,7 +403,7 @@ void Geninn::AttackPlayer(float damage, float distance_limit)
 
     if (distance <= distance_limit)
     {
-        player->TakeDamage(damage, Player::eDamageType_GSlash);
+      //  player->TakeDamage(damage, Player::eDamageType_GSlash);
     }
 }
 
