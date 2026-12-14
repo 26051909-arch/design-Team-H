@@ -120,7 +120,7 @@ void PSlash::Collision(Base* b)
         //Enemy型へキャスト、型変換できたら
         if (DorobouY* dy = dynamic_cast<DorobouY*>(b)) {
             if (Base::CollisionRect(this, b)) {
-                dy->TakeDamage(10 ,DorobouY::eDamageType_PSlash);
+                dy->TakeDamage(7 ,DorobouY::eDamageType_PSlash);
                 m_attack = false;
 
             }
@@ -132,7 +132,7 @@ void PSlash::Collision(Base* b)
         //Enemy型へキャスト、型変換できたら
         if (DorobouT* dt = dynamic_cast<DorobouT*>(b)) {
             if (Base::CollisionRect(this, b)) {
-                dt->TakeDamage(10, DorobouT::eDamageType_PSlash);
+                dt->TakeDamage(7, DorobouT::eDamageType_PSlash);
                 m_attack = false;
 
             }

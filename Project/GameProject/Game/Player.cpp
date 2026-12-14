@@ -871,8 +871,8 @@ void Player::TakeDamage(float damage, int type, int direction)
     // 攻撃方向を保存
     m_damageDirection = direction;
 
-    // 無敵時間を設定（0.8秒）
-    m_invincibleTimer = 48;
+    // 無敵時間を設定（0.5秒）
+    m_invincibleTimer = 30;
 
     // HPが0になったら死亡
     if (m_hp <= 0)

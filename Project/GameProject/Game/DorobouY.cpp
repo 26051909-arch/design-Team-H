@@ -343,7 +343,7 @@ void DorobouY::StateAttack()
 
         m_attack_started = false;
        //次の攻撃までの時間
-       m_attack_cooldown = 0.4f;
+       m_attack_cooldown = 0.3f;
 
         // 追跡アニメーションに戻す
         switch (m_direction)
