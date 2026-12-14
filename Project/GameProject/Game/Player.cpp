@@ -55,6 +55,8 @@ Player::Player(const CVector2D& pos, int direction) : Base(eType_Player)
 
     m_arrow_cooldown = 0;
 
+    m_invincibleTimer = 0;
+
 
     //ガードフラグ
     gird_flag = false;
@@ -476,10 +478,19 @@ void Player::StateDamage()
         }
     }
 
-    //アニメーションが終了したら通常状態へ
+    // アニメーションが終了したら状態を切り替える
     if (m_img.CheckAnimationEnd())
     {
-        m_state = eState_Idle;
+        // 右クリックを押し続けていたらガード状態へ
+        if (PUSH(CInput::eMouseR))
+        {
+            m_state = eState_Gard;
+        }
+        else
+        {
+            // 押していなければアイドル状態へ
+            m_state = eState_Idle;
+        }
     }
 
 }
@@ -561,7 +572,11 @@ void Player::Update()
     }
 
 
-
+    // 無敵時間を減らす
+    if (m_invincibleTimer > 0)
+    {
+        m_invincibleTimer--;
+    }
 
 
     // --------------------------------------------------
@@ -616,7 +631,7 @@ void Player::Update()
     if (PUSH(CInput::eButton5)) { // eButton5 ＝ Spaceキー
         g_currentStage = 210;
         // ステージ4のプレイヤー出現位置に移動
-        m_pos = CVector2D(4 * MAP_TIP_SIZE, 7 * MAP_TIP_SIZE);
+        m_pos = CVector2D(4.4 * MAP_TIP_SIZE, 6 * MAP_TIP_SIZE);
         m_pos_old = m_pos;
 
     }
@@ -800,6 +815,10 @@ void Player::TakeDamage(float damage, int type, int direction)
     if (m_state == eState_Death)
         return;
 
+    // 無敵時間中ならダメージを受けない
+    if (m_invincibleTimer > 0)
+        return;
+
     // ガード中ならガード判定
     if (m_state == eState_Gard)
     {
@@ -836,16 +855,14 @@ void Player::TakeDamage(float damage, int type, int direction)
                 m_hp = max(m_hp - 1, 0);
             }
 
-            // HPが0になったら死亡
             if (m_hp <= 0)
                 m_state = eState_Death;
 
-            // 通常ダメージ処理へ進まない
             return;
         }
     }
 
-    // ガード失敗、またはガードしていない場合の通常ダメージ
+    // 通常ダメージ
     m_hp = max(m_hp - damage, 0);
 
     // ダメージの種類を保存
@@ -853,6 +870,9 @@ void Player::TakeDamage(float damage, int type, int direction)
 
     // 攻撃方向を保存
     m_damageDirection = direction;
+
+    // 無敵時間を設定（0.8秒）
+    m_invincibleTimer = 48;
 
     // HPが0になったら死亡
     if (m_hp <= 0)
@@ -1025,7 +1045,7 @@ void Player::Collision(Base* b) {
                 // --------------------------------------------------
             case 29:
                 if (tip == 8) Warp(26, 2.5f, 1.8f);    // 下ドア → ステージ26へ戻る
-                if (tip == 9) Warp(210, 1.6f, 5.8f);  // 右ドア → ステージ210へ
+                if (tip == 9) Warp(210, 1.3f, 5.8f);  // 右ドア → ステージ210へ
                 break;
 
                 // --------------------------------------------------

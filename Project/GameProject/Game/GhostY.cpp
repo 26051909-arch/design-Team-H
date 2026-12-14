@@ -228,12 +228,67 @@ void GhostY::StateChase()
         if (move_distance > chase_speed)
             move_distance = chase_speed;
 
-        // 移動方向を正規化して移動
-        m_vec.x = dx / distance;
-        m_vec.y = dy / distance;
+        // プレイヤーに向かう移動量
+        float moveX = (dx / distance) * move_distance;
+        float moveY = (dy / distance) * move_distance;
 
-        m_pos.x += m_vec.x * move_distance;
-        m_pos.y += m_vec.y * move_distance;
+        // Fieldを取得
+        Field* field = dynamic_cast<Field*>(
+            Base::FindObject(eType_Field)
+            );
+
+        // 移動できた量
+        float movedX = 0.0f;
+        float movedY = 0.0f;
+
+        // X方向とY方向のどちらを優先するか決める
+        if (fabs(dx) > fabs(dy))
+        {
+            // X方向を優先
+            if (field == nullptr ||
+                field->CollisionRect(
+                    CVector2D(m_pos.x + moveX, m_pos.y), m_rect
+                ) == 0)
+            {
+                m_pos.x += moveX;
+                movedX = moveX;
+            }
+
+            // Y方向も確認
+            if (field == nullptr ||
+                field->CollisionRect(
+                    CVector2D(m_pos.x, m_pos.y + moveY), m_rect
+                ) == 0)
+            {
+                m_pos.y += moveY;
+                movedY = moveY;
+            }
+        }
+        else
+        {
+            // Y方向を優先
+            if (field == nullptr ||
+                field->CollisionRect(
+                    CVector2D(m_pos.x, m_pos.y + moveY), m_rect
+                ) == 0)
+            {
+                m_pos.y += moveY;
+                movedY = moveY;
+            }
+
+            // X方向も確認
+            if (field == nullptr ||
+                field->CollisionRect(
+                    CVector2D(m_pos.x + moveX, m_pos.y), m_rect
+                ) == 0)
+            {
+                m_pos.x += moveX;
+                movedX = moveX;
+            }
+        }
+
+        m_vec.x = movedX;
+        m_vec.y = movedY;
     }
     else
     {

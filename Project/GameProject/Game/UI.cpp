@@ -75,9 +75,9 @@ void UI::Draw()
 
         // 2コ目: 防御 [マウス右] + [防御画像]
         if (m_font) {
-            m_font->Draw(startX + lineSpacing * 1 - font_x - 37, startY + font_y, 1.0f, 1.0f, 0.2f, "[マウス右]");
+            m_font->Draw(startX + lineSpacing * 1 - font_x - 70, startY + font_y, 1.0f, 1.0f, 0.2f, "[マウス右長押し]");
         }
-        m_img_guard.SetPos(startX + labelWidth + lineSpacing * 1, startY);
+        m_img_guard.SetPos(startX + labelWidth + lineSpacing * 1 + 60, startY);
         m_img_guard.Draw();
 
 

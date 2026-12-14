@@ -138,6 +138,9 @@ public:
 
 	int m_arrow_cooldown; // ‹|–î‚ÌÄ”­Ë‚Ü‚Å‚ÌŠÔ
 
+	// ƒ_ƒ[ƒWŒã‚Ì–³“GŠÔ
+	int m_invincibleTimer;
+
 	int m_damageDirection;
 
 	// aŒ‚‚ğ¶¬‚µ‚½‚©
