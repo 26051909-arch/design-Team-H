@@ -645,7 +645,7 @@ void DorobouY::Draw()
 
     m_img.Draw();
 
-    DrawRect(); // 確認できたらコメントアウトに戻してOK
+   // DrawRect(); // 確認できたらコメントアウトに戻してOK
 }
 
 

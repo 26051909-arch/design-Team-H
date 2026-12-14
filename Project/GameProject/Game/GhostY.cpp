@@ -641,7 +641,7 @@ void GhostY::Draw()
 
     m_img.Draw();
 
-   DrawRect();
+  // DrawRect();
 
 }
 
