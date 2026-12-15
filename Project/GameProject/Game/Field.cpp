@@ -292,7 +292,7 @@ static int mazeData18[MAP_HEIGHT][MAP_WIDTH] = {
 
 
 
-//íSìñ ãÇìcÅ@âEâ∫
+
 
 static int mazeData28[MAP_HEIGHT][MAP_WIDTH] = {
     {2 ,4 ,4 ,4 ,4 ,4 ,2 ,2 ,7 ,4 ,2 ,2 ,4 ,4 ,4 ,4 ,4 ,4 ,22,4 ,2 },
