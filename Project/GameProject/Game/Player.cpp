@@ -91,9 +91,6 @@ void Player::StateIdle()
     //Shiftを押している間は走る（★「&& !m_is_tired」を追加！古いほうは消す）
     bool run_flag = HOLD(CInput::eShift) && !m_is_tired;
 
-    if (HOLD(CInput::eButton6)) { //　Pキーでめっちゃ早くダッシュ
-        walk_speed = 13.0f;      // これDebug用だからあとで消しといて
-    }
 
     // ★ この行を残す！（run_flag によって移動速度を決める）
     float move_speed = run_flag ? run_speed : walk_speed;
