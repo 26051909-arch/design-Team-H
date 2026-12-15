@@ -886,6 +886,47 @@ void Field::Update() {
     }
 
 
+    //ÉXÉeÅ[ÉW28 íSìñãÇìc
+    if (g_currentStage == 28) {
+
+        //óHóÏY
+        if (!g_stage28GhostYCreated) {
+            new GhostY(CVector2D(140, 734), GhostY::eDirection_Right);
+            g_stage28GhostYCreated = true;
+        }
+
+        //óHóÏT
+        if (!g_stage28GhostTCreated) {
+            new GhostT(CVector2D(876, 766), GhostT::eDirection_Ushiro);
+            g_stage28GhostTCreated = true;
+        }
+
+
+        //ìDñ_Y
+        if (!g_stage28DorobouYCreated) {
+            //new DorobouY(CVector2D(140, 734), DorobouY::eDirection_Left);
+            new DorobouY(CVector2D(1472, 918), DorobouY::eDirection_Right);
+            g_stage28DorobouYCreated = true;
+        }
+
+
+        //çú
+        if (!g_stage28BornCreated) {
+            new Born(CVector2D(968, 582));
+            new Born(CVector2D(1152, 950));
+            g_stage28BornCreated = true;
+        }
+
+
+        //ÉÅÉmÉE
+        if (!g_stage28MenouCreated) {
+            new Menou(CVector2D(1152, 286));
+            new Menou(CVector2D(1796, 194));
+            g_stage28MenouCreated = true;
+        }
+
+
+    }
 
     //ÉXÉeÅ[ÉW210
     if (g_currentStage == 210) {
@@ -923,7 +964,51 @@ void Field::Update() {
     }
 
     
-}
+
+ 
+
+    //ÉXÉeÅ[ÉW211 íSìñãÇìc
+   if (g_currentStage == 211) {
+
+            //óHóÏY
+            if (!g_stage211GhostYCreated) {
+                new GhostY(CVector2D(140, 734), GhostY::eDirection_Right);
+                g_stage211GhostYCreated = true;
+            }
+
+            //óHóÏT
+            if (!g_stage211GhostTCreated) {
+                new GhostT(CVector2D(876, 766), GhostT::eDirection_Ushiro);
+                g_stage211GhostTCreated = true;
+            }
+
+
+            //ìDñ_Y
+            if (!g_stage211DorobouYCreated) {
+                //new DorobouY(CVector2D(140, 734), DorobouY::eDirection_Left);
+                new DorobouY(CVector2D(1472, 918), DorobouY::eDirection_Right);
+                g_stage211DorobouYCreated = true;
+            }
+
+
+            //çú
+            if (!g_stage211BornCreated) {
+                new Born(CVector2D(968, 582));
+                new Born(CVector2D(1152, 950));
+                g_stage211BornCreated = true;
+            }
+
+
+            //ÉÅÉmÉE
+            if (!g_stage211MenouCreated) {
+                new Menou(CVector2D(1152, 286));
+                new Menou(CVector2D(1796, 194));
+                g_stage211MenouCreated = true;
+            }
+
+
+   }
+ }
 
 int Field::GetTip(const CVector2D& pos) {
     int col = (int)(pos.x / MAP_TIP_SIZE);
