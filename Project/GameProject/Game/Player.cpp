@@ -1065,7 +1065,7 @@ void Player::Collision(Base* b) {
             case 210:
                 if (tip == 7)  Warp(12, 15.5f, 8.8f);  // 上ドア → 合流地点(12)へ
                 if (tip == 8)  Warp(27, 13.5f, 2.0f);    // 下ドア → ステージ27へ
-                if (tip == 9)  Warp(211, 1.6f, 2.9f);   // 右ドア → ステージ211へ
+                if (tip == 9)  Warp(211, 1.6f, 3.9f);   // 右ドア → ステージ211へ
                 if (tip == 10) Warp(29, 19.5f, 5.8f);   // 左ドア → ステージ29へ戻る
                 break;
 
