@@ -19,7 +19,7 @@ DorobouY::DorobouY(const CVector2D& pos, int direction) : Base(eType_DorobouY)
     m_img.SetSize(96, 96);
     //中心位置設定
     m_img.SetCenter(48, 94);
-    m_rect = CRect(-45, -85, 45, -10);
+    m_rect = CRect(-35, -85, 35, -10);
 
     //体力の初期化(最大60)
     m_hp = 60.0f;
@@ -456,30 +456,50 @@ bool DorobouY::CheckSight()
     if (player == nullptr)
         return false;
 
-    float player_x = player->m_pos.x;
-    float player_y = player->m_pos.y - 54.0f;
+    // プレイヤーのRectをワールド座標に変換
+    float playerLeft =
+        player->m_pos.x + player->m_rect.m_left;
 
-    // 視界の上下範囲
-    float top = m_pos.y - 108.0f;
-    float bottom = top + m_sight_height;
+    float playerRight =
+        player->m_pos.x + player->m_rect.m_right;
 
-    if (player_y < top || player_y > bottom)
+    float playerTop =
+        player->m_pos.y + player->m_rect.m_top;
+
+    float playerBottom =
+        player->m_pos.y + player->m_rect.m_bottom;
+
+    // 泥棒の視界の上下範囲
+    float sightTop = m_pos.y - 85.0f;
+    float sightBottom = sightTop + m_sight_height;
+
+    // 上下方向で重なっているか
+    if (playerBottom < sightTop ||
+        playerTop > sightBottom)
+    {
         return false;
+    }
 
     float sight_length = GetSightLength();
 
     // 右向き
     if (m_direction == eDirection_Right)
     {
-        return player_x >= m_pos.x + 32.0f &&
-            player_x <= m_pos.x + 32.0f + sight_length;
+        float sightLeft = m_pos.x + 32.0f;
+        float sightRight = sightLeft + sight_length;
+
+        return playerRight >= sightLeft &&
+            playerLeft <= sightRight;
     }
 
     // 左向き
     if (m_direction == eDirection_Left)
     {
-        return player_x <= m_pos.x - 32.0f &&
-            player_x >= m_pos.x - 32.0f - sight_length;
+        float sightRight = m_pos.x - 32.0f;
+        float sightLeft = sightRight - sight_length;
+
+        return playerRight >= sightLeft &&
+            playerLeft <= sightRight;
     }
 
     return false;

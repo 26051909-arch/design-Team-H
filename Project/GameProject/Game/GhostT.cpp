@@ -347,6 +347,7 @@ void GhostT::SetDeath()
 
 
 // 視界判定：上下方向
+// 視界判定：上下方向
 bool GhostT::CheckSight()
 {
     Player* player = dynamic_cast<Player*>(
@@ -356,32 +357,50 @@ bool GhostT::CheckSight()
     if (player == nullptr)
         return false;
 
-    float player_x = player->m_pos.x;
-    float player_y = player->m_pos.y - 54.0f;
+    // プレイヤーのRectをワールド座標に変換
+    float playerLeft =
+        player->m_pos.x + player->m_rect.m_left;
 
-    // 視界の左右範囲
-    float left = m_pos.x - m_sight_height / 2.0f;
-    float right = m_pos.x + m_sight_height / 2.0f;
+    float playerRight =
+        player->m_pos.x + player->m_rect.m_right;
 
-    if (player_x < left || player_x > right)
+    float playerTop =
+        player->m_pos.y + player->m_rect.m_top;
+
+    float playerBottom =
+        player->m_pos.y + player->m_rect.m_bottom;
+
+    // 幽霊の視界の左右範囲
+    float sightLeft = m_pos.x - m_sight_height / 2.0f;
+    float sightRight = m_pos.x + m_sight_height / 2.0f;
+
+    // 左右方向で重なっているか
+    if (playerRight < sightLeft ||
+        playerLeft > sightRight)
+    {
         return false;
+    }
 
     float sight_length = GetSightLength();
 
     // 下向き
     if (m_direction == eDirection_Mae)
     {
-        return player_y >= m_pos.y &&
-            player_y <= m_pos.y + sight_length;
+        float sightTop = m_pos.y;
+        float sightBottom = m_pos.y + sight_length;
+
+        return playerBottom >= sightTop &&
+            playerTop <= sightBottom;
     }
 
     // 上向き
     if (m_direction == eDirection_Ushiro)
     {
-        float top = m_pos.y - 108.0f;
+        float sightBottom = m_pos.y - 108.0f;
+        float sightTop = sightBottom - sight_length;
 
-        return player_y <= top &&
-            player_y >= top - sight_length;
+        return playerBottom >= sightTop &&
+            playerTop <= sightBottom;
     }
 
     return false;

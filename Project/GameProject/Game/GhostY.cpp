@@ -450,37 +450,58 @@ void GhostY::SetDeath()
 bool GhostY::CheckSight()
 {
     // プレイヤーを取得
-    Player* player = dynamic_cast<Player*>(Base::FindObject(eType_Player));
+    Player* player = dynamic_cast<Player*>(
+        Base::FindObject(eType_Player)
+        );
 
     if (player == nullptr)
         return false;
 
-    // プレイヤーの位置
-    float player_x = player->m_pos.x;
-    float player_y = player->m_pos.y - 54.0f;
+    // プレイヤーのRectをワールド座標に変換
+    float playerLeft =
+        player->m_pos.x + player->m_rect.m_left;
+
+    float playerRight =
+        player->m_pos.x + player->m_rect.m_right;
+
+    float playerTop =
+        player->m_pos.y + player->m_rect.m_top;
+
+    float playerBottom =
+        player->m_pos.y + player->m_rect.m_bottom;
 
     // 視界の上下範囲
-    float top = m_pos.y - 108.0f;
-    float bottom = top + m_sight_height;
+    float sightTop = m_pos.y - 108.0f;
+    float sightBottom = sightTop + m_sight_height;
 
-    // 上下方向の判定
-    if (player_y < top || player_y > bottom)
+    // プレイヤーのRectが上下方向で重なっているか
+    if (playerBottom < sightTop ||
+        playerTop > sightBottom)
+    {
         return false;
+    }
 
+    // 壁で遮られた分を考慮した視界の長さ
     float sight_length = GetSightLength();
 
     // 右向きの場合
     if (m_direction == eDirection_Right)
     {
-        return player_x >= m_pos.x + 32.0f &&
-            player_x <= m_pos.x + 32.0f + sight_length;
+        float sightLeft = m_pos.x + 32.0f;
+        float sightRight = sightLeft + sight_length;
+
+        return playerRight >= sightLeft &&
+            playerLeft <= sightRight;
     }
 
     // 左向きの場合
     if (m_direction == eDirection_Left)
     {
-        return player_x <= m_pos.x - 32.0f &&
-            player_x >= m_pos.x - 32.0f - sight_length;
+        float sightRight = m_pos.x - 32.0f;
+        float sightLeft = sightRight - sight_length;
+
+        return playerRight >= sightLeft &&
+            playerLeft <= sightRight;
     }
 
     return false;
