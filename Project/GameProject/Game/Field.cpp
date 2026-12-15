@@ -456,6 +456,7 @@ int GetMapTile(int stage, int row, int col) {
     case 210: return mazeData210[row][col];
     case 111: return mazeData111[row][col];
     case 211: return mazeData211[row][col];
+
     case 12 : return mazeData12[row][col];
     case 999: return mazeData999[row][col];
     default: return 1;
