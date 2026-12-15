@@ -630,7 +630,7 @@ void Player::Update()
     // (Debug用)
     if (PUSH(CInput::eButton5)) { // eButton5 ＝ Spaceキー
         g_currentStage = 211;
-        // ステージ4のプレイヤー出現位置に移動
+        // ステージ右の右上の部屋にプレイヤー出現位置に移動
         m_pos = CVector2D(7.45 * MAP_TIP_SIZE, 11 * MAP_TIP_SIZE);
         m_pos_old = m_pos;
 
