@@ -86,7 +86,7 @@ void Player::StateIdle()
 {
     //歩き・走りの移動速度
     float walk_speed = 4.5f;
-    const float run_speed = 7.0f;
+    const float run_speed = 9.0f;
 
     //Shiftを押している間は走る（★「&& !m_is_tired」を追加！古いほうは消す）
     bool run_flag = HOLD(CInput::eShift) && !m_is_tired;
@@ -693,7 +693,7 @@ void Player::Update()
         }
     }
     else {
-        m_rect = CRect(-38, -60, 38, 0);
+        m_rect = CRect(-28, -60, 32, 0);
     }
 
 }
@@ -707,7 +707,7 @@ void Player::Draw()
     m_img.SetFlipH(m_flip);
 
     m_img.Draw();
-    //DrawRect();
+   // DrawRect();
 
     
      // --------------------------------------------------

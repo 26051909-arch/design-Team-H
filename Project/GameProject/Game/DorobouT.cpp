@@ -31,7 +31,7 @@ DorobouT::DorobouT(const CVector2D& pos, int direction) : Base(eType_DorobouT)
     // 中心位置設定
     m_img.SetCenter(48, 94);
 
-    m_rect = CRect(-45, -85, 45, -10);
+    m_rect = CRect(-35, -85, 35, -10);
 
     // 体力の初期化
     m_hp = 60.0f;
@@ -448,33 +448,46 @@ bool DorobouT::CheckSight()
     if (player == nullptr)
         return false;
 
-    float player_x = player->m_pos.x;
-    float player_y = player->m_pos.y - 54.0f;
-
     float sight_length = GetSightLength();
 
-    // 視界の左右範囲
-    float left = m_pos.x - 40.0f;
-    float right = m_pos.x + 40.0f;
+    // プレイヤーのRectのワールド座標
+    float playerLeft = player->m_pos.x + player->m_rect.m_left;
+    float playerRight = player->m_pos.x + player->m_rect.m_right;
+    float playerTop = player->m_pos.y + player->m_rect.m_top;
+    float playerBottom = player->m_pos.y + player->m_rect.m_bottom;
 
-    if (player_x < left || player_x > right)
-        return false;
+    // 視界の範囲
+    float sightLeft = m_pos.x - 40.0f;
+    float sightRight = m_pos.x + 40.0f;
 
-    // 下向きの場合
+    float sightTop;
+    float sightBottom;
+
     if (m_direction == eDirection_Mae)
     {
-        return player_y >= m_pos.y &&
-            player_y <= m_pos.y + sight_length;
+        sightTop = m_pos.y;
+        sightBottom = m_pos.y + sight_length;
     }
-
-    // 上向きの場合
-    if (m_direction == eDirection_Ushiro)
+    else if (m_direction == eDirection_Ushiro)
     {
-        return player_y <= m_pos.y - 108.0f &&
-            player_y >= m_pos.y - 108.0f - sight_length;
+        sightTop = m_pos.y - 108.0f - sight_length;
+        sightBottom = m_pos.y - 108.0f;
+    }
+    else
+    {
+        return false;
     }
 
-    return false;
+    // Rect同士の重なり判定
+    if (playerRight < sightLeft ||
+        playerLeft > sightRight ||
+        playerBottom < sightTop ||
+        playerTop > sightBottom)
+    {
+        return false;
+    }
+
+    return true;
 }
 
 
