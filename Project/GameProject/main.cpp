@@ -36,11 +36,6 @@ void MainLoop(void) {
 void Init(void)
 {
 
-	// 1. 読み込み（戻り値やログがあるなら確認すると原因特定しやすいです）
-	SOUND("BGM")->Load("Sound/BGM/BGM.mp3", 1);
-
-	// 2. 再生（ループ再生の引数 true も意図通りか確認）
-	SOUND("BGM")->Play(true);
 
 	GL::ChangeFullScreen(true);
 	glClearColor(1.0, 1.0, 1.0, 1.0);
@@ -168,7 +163,14 @@ void Init(void)
 	ADD_RESOURCE("MyFont", CFont::CreateInstance("MyFont", "Font/x12y16pxMaruMonica.ttf", 36));
 
 
-	
+	//音楽
+	// 1. 読み込み（戻り値やログがあるなら確認すると原因特定しやすいです）
+	SOUND("BGM")->Load("Sound/BGM/仮BGM.mp3", 1);
+
+	// 2. 再生（ループ再生の引数 true も意図通りか確認）
+	SOUND("BGM")->Play(true);
+
+
 	new Player(CVector2D(2 * MAP_TIP_SIZE, 6 * MAP_TIP_SIZE), Player::eDirection_Ushiro);
 	//new GhostY(CVector2D(5 * MAP_TIP_SIZE, 6 * MAP_TIP_SIZE), GhostY::eDirection_Right);
 	new UI();
