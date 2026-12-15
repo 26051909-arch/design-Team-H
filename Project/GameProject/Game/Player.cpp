@@ -922,8 +922,34 @@ void Player::Collision(Base* b) {
             if (tipRight == 7 || tipRight == 8 || tipRight == 9 || tipRight == 10)
                 tip = tipRight;
 
-            //  ワープ処理用の共通関数（C2360エラー回避のため switch の前で定義）
+            // ワープ処理用の共通関数（C2360エラー回避のため switch の前で定義）
             auto Warp = [&](int nextStage, float tileX, float tileY) {
+
+
+
+
+
+                    // ★ ステージ12に入ったら通常BGMを停止
+                    if (nextStage == 12 && g_currentStage != 12) {
+                        SOUND("BGM")->Stop();
+                    }
+
+  
+                    
+                    //★ ステージ999に入ったらボスBGMを再生
+                    else if (nextStage == 999 && g_currentStage != 999) {
+                        SOUND("BGM")->Stop();         // 念のため通常BGMを止める
+                        SOUND("BossBGM")->Play(true); // ボスBGMをループ再生
+                    }
+
+
+
+                    // ★ ステージ12から出たとき（999以外に戻ったとき）は通常BGMを再開
+                    else if (g_currentStage == 12 && nextStage != 12) {
+                        SOUND("BGM")->Play(true);
+                    }
+
+
                 g_currentStage = nextStage;
                 m_pos = CVector2D(tileX * MAP_TIP_SIZE, tileY * MAP_TIP_SIZE);
                 m_pos_old = m_pos;

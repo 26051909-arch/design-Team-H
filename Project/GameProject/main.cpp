@@ -167,6 +167,12 @@ void Init(void)
 	// 1. 読み込み（戻り値やログがあるなら確認すると原因特定しやすいです）
 	SOUND("BGM")->Load("Sound/BGM/仮BGM.mp3", 1);
 
+	
+	
+	SOUND("BossBGM")->Load("Sound/BGM/ボスBGM.mp3", 1); // ★ 実際のファイル名に合わせてください
+
+
+
 	// 2. 再生（ループ再生の引数 true も意図通りか確認）
 	SOUND("BGM")->Play(true);
 
