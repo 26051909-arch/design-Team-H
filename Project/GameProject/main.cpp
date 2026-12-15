@@ -31,11 +31,17 @@ void MainLoop(void) {
 	Base::UpdateAll();
 	Base::CollisionAll();
 	Base::DrawAll();
-	
 }
 
 void Init(void)
 {
+
+	// 1. 読み込み（戻り値やログがあるなら確認すると原因特定しやすいです）
+	SOUND("BGM")->Load("Sound/BGM/BGM.mp3", 1);
+
+	// 2. 再生（ループ再生の引数 true も意図通りか確認）
+	SOUND("BGM")->Play(true);
+
 	GL::ChangeFullScreen(true);
 	glClearColor(1.0, 1.0, 1.0, 1.0);
 
