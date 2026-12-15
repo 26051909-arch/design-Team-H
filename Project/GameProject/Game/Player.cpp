@@ -710,7 +710,7 @@ void Player::Draw()
     m_img.SetFlipH(m_flip);
 
     m_img.Draw();
-    //DrawRect();
+    DrawRect();
 
     
      // --------------------------------------------------

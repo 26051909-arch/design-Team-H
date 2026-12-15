@@ -387,16 +387,16 @@ static int mazeData111[MAP_HEIGHT][MAP_WIDTH] = {
 
 
 static int mazeData211[MAP_HEIGHT][MAP_WIDTH] = {
-    {2 ,2 ,2 ,2 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,2 ,4 ,4 ,4 ,15,15,4 ,2 },
-    {2 ,2 ,2 ,5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,30,1 ,1 ,1 ,1 ,1 ,1 ,6 },
-    {2 ,4 ,4 ,14,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,30,1 ,1 ,1 ,1 ,1 ,1 ,6 },
-    {10,1 ,1 ,1 ,1 ,1 ,12,11,1 ,12,11,1 ,1 ,30,1 ,1 ,1 ,28,1 ,1 ,6 },
-    {5 ,1 ,1 ,1 ,1 ,1 ,6 ,2 ,3 ,2 ,5 ,1 ,1 ,29,1 ,1 ,1 ,30,1 ,1 ,6 },
-    {5 ,1 ,12,3 ,3 ,3 ,2 ,2 ,2 ,2 ,5 ,1 ,1 ,1 ,1 ,1 ,1 ,6 ,27,27,2 },
-    {5 ,1 ,6 ,4 ,4 ,4 ,2 ,2 ,2 ,2 ,5 ,1 ,1 ,1 ,1 ,1 ,1 ,30,1 ,1 ,6 },
-    {5 ,1 ,30,1 ,1 ,1 ,6 ,4 ,4 ,4 ,4 ,27,27,11,1 ,1 ,1 ,30,1 ,1 ,6 },
-    {5 ,1 ,30,1 ,1 ,1 ,30,1 ,1 ,1 ,1 ,1 ,1 ,30,1 ,1 ,1 ,29,1 ,1 ,6 },
-    {5 ,1 ,29,1 ,1 ,1 ,30,1 ,1 ,28,1 ,1 ,1 ,29,1 ,1 ,1 ,1 ,1 ,1 ,6 },
+    {2 ,4 ,2 ,2 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,4 ,2 ,4 ,4 ,4 ,15,15,4 ,2 },
+    {5 ,1 ,6 ,5 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,30,1 ,1 ,1 ,1 ,1 ,1 ,6 },
+    {5 ,1 ,13,14,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,30,1 ,1 ,1 ,1 ,1 ,1 ,6 },
+    {10,1 ,1 ,1 ,1 ,1 ,12,11,1 ,12,11,1 ,1 ,30,1 ,12,27,27,25,1 ,6 },
+    {5 ,1 ,1 ,1 ,1 ,1 ,6 ,2 ,3 ,2 ,5 ,1 ,1 ,29,1 ,30,1 ,1 ,1 ,1 ,6 },
+    {5 ,1 ,12,3 ,3 ,3 ,2 ,2 ,2 ,2 ,5 ,1 ,1 ,1 ,1 ,30,1 ,1 ,1 ,1 ,6 },
+    {5 ,1 ,6 ,2 ,4 ,4 ,2 ,2 ,2 ,2 ,5 ,1 ,1 ,1 ,1 ,30,1 ,1 ,1 ,1 ,6 },
+    {5 ,1 ,6 ,5 ,1 ,1 ,6 ,4 ,4 ,4 ,4 ,27,27,11,1 ,30,1 ,1, 1 ,1 ,6 },
+    {5 ,1 ,6 ,5 ,1 ,1 ,30,1 ,1 ,1 ,1 ,1 ,1 ,30,1 ,29,1 ,26,27,27,2 },
+    {5 ,1 ,13,14,1 ,1 ,30,1 ,1 ,28,1 ,1 ,1 ,29,1 ,1 ,1 ,1 ,1 ,1 ,6 },
     {5 ,1 ,1 ,1 ,1 ,1 ,30,1 ,1 ,30,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,1 ,6 },
     {2 ,3 ,3 ,3 ,3 ,3 ,2 ,8 ,3 ,2 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,3 ,2 },
 };
@@ -886,7 +886,7 @@ void Field::Update() {
     }
 
 
-    //ÉXÉeÅ[ÉW28 íSìñãÇìcÅ@âEâ∫
+    //ÉXÉeÅ[ÉW28 íSìñãÇìcÅ@âEâ∫äÆê¨
     if (g_currentStage == 28) {
 
         //óHóÏY
@@ -915,7 +915,7 @@ void Field::Update() {
 
         //çú
         if (!g_stage28BornCreated) {
-            new Born(CVector2D(1800, 582));
+            new Born(CVector2D(1800, 432));
             g_stage28BornCreated = true;
         }
 
@@ -974,29 +974,19 @@ void Field::Update() {
             //óHóÏY(â°à⁄ìÆ)
 
             if (!g_stage211GhostYCreated) {
-                new GhostY(CVector2D(320, 880), GhostY::eDirection_Right);
+                new GhostY(CVector2D(400, 880), GhostY::eDirection_Right);
+                new GhostY(CVector2D(960, 920), GhostY::eDirection_Right);
                 g_stage211GhostYCreated = true;
             }
 
-            //óHóÏT(ècà⁄ìÆ)
-            /*
-            if (!g_stage211GhostTCreated) {
-                new GhostT(CVector2D(876, 766), GhostT::eDirection_Ushiro);(ç≈èâè„)
-                g_stage211GhostTCreated = true;
-            }
-
-                if (!g_stage211GhostTCreated) {
-                new GhostT(CVector2D(876, 766), GhostT::eDirection_Mae);(ç≈èââ∫)
-                g_stage211GhostTCreated = true;
-            }
-            */
 
 
             //ìDñ_Y
             if (!g_stage211DorobouYCreated) {
                 new DorobouY(CVector2D(540, 180), DorobouY::eDirection_Left);
                 new DorobouY(CVector2D(540, 270), DorobouY::eDirection_Left);
-                //new DorobouY(CVector2D(1472, 918), DorobouY::eDirection_Right);
+                new DorobouY(CVector2D(1640, 460), DorobouY::eDirection_Right);
+                new DorobouY(CVector2D(1640, 735), DorobouY::eDirection_Left);
                 g_stage211DorobouYCreated = true;
             }
 
@@ -1006,7 +996,7 @@ void Field::Update() {
                 new Born(CVector2D(420, 690));
 
 
-                //new Born(CVector2D(1152, 950));
+                new Born(CVector2D(1640, 540));
 
 
                 g_stage211BornCreated = true;
@@ -1015,8 +1005,10 @@ void Field::Update() {
 
             //ÉÅÉmÉE
             if (!g_stage211MenouCreated) {
-                new Menou(CVector2D(1152, 286));
-                new Menou(CVector2D(1796, 194));
+                new Menou(CVector2D(148, 125));
+                new Menou(CVector2D(789, 320));
+                new Menou(CVector2D(1800, 880));
+                new Menou(CVector2D(1546, 194));
                 g_stage211MenouCreated = true;
             }
 
