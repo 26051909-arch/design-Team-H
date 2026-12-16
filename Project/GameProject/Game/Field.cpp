@@ -837,7 +837,7 @@ void Field::Update() {
 
         //çú
         if (!g_stage26BornCreated) {
-            new Born(CVector2D(400, 204));
+            new Born(CVector2D(320, 204));
             new Born(CVector2D(1060, 878));
             g_stage26BornCreated = true;
         }
@@ -845,6 +845,7 @@ void Field::Update() {
 
         //ÉÅÉmÉE
         if (!g_stage26MenouCreated) {
+            new Menou(CVector2D(430, 224));
             new Menou(CVector2D(692, 306));
             g_stage26MenouCreated = true;
         }
