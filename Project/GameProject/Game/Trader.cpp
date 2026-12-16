@@ -205,8 +205,8 @@ void Trader::Draw()
             CVector2D(120, 36),
             CVector4D(0.0f, 0.0f, 0.0f, 0.75f)
         );
-        if (FONT_T()) {
-            FONT_T()->Draw(
+        if (FONT("MyFont")) {
+            FONT("MyFont")->Draw(
                 (int)(screenPos.x - 48),
                 (int)(screenPos.y - 124),
                 1.0f, 1.0f, 1.0f, "[Z] SHOP"
@@ -230,8 +230,8 @@ void Trader::Draw()
         Utility::DrawQuad(CVector2D(winPos.x, winPos.y + winSize.y - 4), CVector2D(winSize.x, 4), CVector4D(0.9f, 0.75f, 0.2f, 1.0f));
         Utility::DrawQuad(CVector2D(winPos.x + winSize.x - 4, winPos.y), CVector2D(4, winSize.y), CVector4D(0.9f, 0.75f, 0.2f, 1.0f));
 
-        if (FONT_T()) {
-            FONT_T()->Draw((int)winPos.x + 340, (int)winPos.y + 25, 1.0f, 0.85f, 0.2f, "=== ITEM SHOP ===");
+        if (FONT("MyFont")) {
+            FONT("MyFont")->Draw((int)winPos.x + 340, (int)winPos.y + 25, 1.0f, 0.85f, 0.2f, "=== ITEM SHOP ===");
         }
 
         // プレイヤーを取得（所持金表示・購入可否判定で共通使用）
@@ -242,28 +242,27 @@ void Trader::Draw()
         CVector2D pBoxSize(180, 360);
         Utility::DrawQuad(pBoxPos, pBoxSize, CVector4D(0.1f, 0.14f, 0.22f, 0.85f));
 
-        if (FONT_T()) {
-            FONT_T()->Draw((int)pBoxPos.x + 35, (int)pBoxPos.y + 20, 0.7f, 0.9f, 1.0f, "[ PLAYER ]");
+        if (FONT("MyFont")) {
+            FONT("MyFont")->Draw((int)pBoxPos.x + 35, (int)pBoxPos.y + 20, 0.7f, 0.9f, 1.0f, "[ PLAYER ]");
 
             if (player) {
-                FONT_T()->Draw(
+                FONT("MyFont")->Draw(
                     (int)pBoxPos.x + 20,
                     (int)pBoxPos.y + 280,
                     1.0f, 0.9f, 0.3f,
                     "瑪瑙: %d", player->GetMenou()
                 );
 
-                // ★ 消費した瑪瑙（-Y）を上に浮かび上がらせてフェードアウト
+                // 消費した瑪瑙（-Y）を上に浮かび上がらせてフェードアウト
                 if (m_spend_timer > 0) {
                     float progress = 1.0f - (m_spend_timer / 60.0f);
                     float offsetY = progress * 30.0f;
 
-                    // 赤色(1.0, 0.2, 0.2)から枠の背景色(0.1, 0.14, 0.22)へ徐々に近づける
                     float r = 1.0f + (0.10f - 1.0f) * progress;
                     float g = 0.20f + (0.14f - 0.20f) * progress;
                     float b = 0.20f + (0.22f - 0.20f) * progress;
 
-                    FONT_T()->Draw(
+                    FONT("MyFont")->Draw(
                         (int)pBoxPos.x + 70,
                         (int)(pBoxPos.y + 255 - offsetY),
                         r, g, b,
@@ -282,9 +281,9 @@ void Trader::Draw()
         CVector2D tBoxSize(180, 360);
         Utility::DrawQuad(tBoxPos, tBoxSize, CVector4D(0.1f, 0.14f, 0.22f, 0.85f));
 
-        if (FONT_T()) {
-            FONT_T()->Draw((int)tBoxPos.x + 35, (int)tBoxPos.y + 20, 1.0f, 0.85f, 0.2f, "[ TRADER ]");
-            FONT_T()->Draw((int)tBoxPos.x + 25, (int)tBoxPos.y + 280, 0.8f, 0.8f, 0.8f, "Welcome!");
+        if (FONT("MyFont")) {
+            FONT("MyFont")->Draw((int)tBoxPos.x + 35, (int)tBoxPos.y + 20, 1.0f, 0.85f, 0.2f, "[ TRADER ]");
+            FONT("MyFont")->Draw((int)tBoxPos.x + 25, (int)tBoxPos.y + 280, 0.8f, 0.8f, 0.8f, "Welcome!");
         }
         // 商人のキャラ絵
         /*m_trader_portrait.SetSize(128, 128);
@@ -316,12 +315,10 @@ void Trader::Draw()
             CVector4D borderColor;
 
             if (isSelected) {
-                // 選択中：青明るめ＆金枠
                 bgColor = CVector4D(0.22f, 0.32f, 0.5f, 0.95f);
                 borderColor = CVector4D(1.0f, 0.85f, 0.3f, 1.0f);
             }
             else {
-                // 通常時：濃い青＆グレー枠
                 bgColor = CVector4D(0.12f, 0.15f, 0.22f, 0.85f);
                 borderColor = CVector4D(0.35f, 0.4f, 0.5f, 0.8f);
             }
@@ -334,18 +331,17 @@ void Trader::Draw()
             Utility::DrawQuad(CVector2D(boxX + itemWidth - 2, boxY), CVector2D(2, itemHeight), borderColor);
 
             // テキストを描画
-            if (FONT_T()) {
-                FONT_T()->Draw((int)boxX + 10, (int)boxY + 12, 0.85f, 1.0f, 1.0f, g_shopItems[i].name);
+            if (FONT("MyFont")) {
+                FONT("MyFont")->Draw((int)boxX + 10, (int)boxY + 12, 0.85f, 1.0f, 1.0f, g_shopItems[i].name);
 
-                // ★ 瑪瑙が足りているかチェック（足りなければ赤文字）
                 bool canBuy = (player && player->GetMenou() >= g_shopItems[i].price);
                 if (canBuy) {
-                    FONT_T()->Draw((int)boxX + 10, (int)boxY + 36,
+                    FONT("MyFont")->Draw((int)boxX + 10, (int)boxY + 36,
                         0.85f, 0.85f, 0.2f,
                         "瑪瑙 %d コ", g_shopItems[i].price);
                 }
                 else {
-                    FONT_T()->Draw((int)boxX + 10, (int)boxY + 36,
+                    FONT("MyFont")->Draw((int)boxX + 10, (int)boxY + 36,
                         1.0f, 0.2f, 0.2f,
                         "瑪瑙 %d コ", g_shopItems[i].price);
                 }
@@ -378,15 +374,15 @@ void Trader::Draw()
         Utility::DrawQuad(CVector2D(descPos.x + descSize.x - 2, descPos.y), CVector2D(2, descSize.y), CVector4D(0.35f, 0.4f, 0.5f, 0.8f));
 
         // アイテムに触れているときだけ説明文を表示
-        if (m_selected_item != -1 && FONT_T()) {
+        if (m_selected_item != -1 && FONT("MyFont")) {
             const char* descText = "";
             switch (m_selected_item) {
             case 0: descText = "亡霊に浴びせると成仏させることが出来る水"; break;
-            case 1: descText = "HPを20回復できる"; break;
+            case 1: descText = "ＨＰを２０回復できる"; break;
             case 2: descText = "人間相手に大ダメージを与える。矢の数は無限のようだ。"; break;
             }
 
-            FONT_T()->Draw(
+            FONT("MyFont")->Draw(
                 (int)descPos.x + 20,
                 (int)descPos.y + 30,
                 1.0f, 1.0f, 1.0f,
