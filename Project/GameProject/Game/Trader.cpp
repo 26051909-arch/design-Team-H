@@ -336,12 +336,12 @@ void Trader::Draw()
 
                 bool canBuy = (player && player->GetMenou() >= g_shopItems[i].price);
                 if (canBuy) {
-                    FONT("MyFont")->Draw((int)boxX + 10, (int)boxY + 36,
+                    FONT("MyFont")->Draw((int)boxX + 10, (int)boxY + 40,
                         0.85f, 0.85f, 0.2f,
                         "àóàí %d ƒR", g_shopItems[i].price);
                 }
                 else {
-                    FONT("MyFont")->Draw((int)boxX + 10, (int)boxY + 36,
+                    FONT("MyFont")->Draw((int)boxX + 10, (int)boxY + 40,
                         1.0f, 0.2f, 0.2f,
                         "àóàí %d ƒR", g_shopItems[i].price);
                 }
@@ -378,8 +378,8 @@ void Trader::Draw()
             const char* descText = "";
             switch (m_selected_item) {
             case 0: descText = "–S—ì‚É—‚Ñ‚¹‚é‚Æ¬•§‚³‚¹‚é‚±‚Æ‚ªo—ˆ‚é…"; break;
-            case 1: descText = "‚g‚o‚ð‚Q‚O‰ñ•œ‚Å‚«‚é"; break;
-            case 2: descText = "lŠÔ‘ŠŽè‚É‘åƒ_ƒ[ƒW‚ð—^‚¦‚éB–î‚Ì”‚Í–³ŒÀ‚Ì‚æ‚¤‚¾B"; break;
+            case 1: descText = "HP‚ð20‰ñ•œ‚Å‚«‚é"; break;
+            case 2: descText = "lŠÔ‘ŠŽè‚É‘åƒ_ƒ[ƒW‚ð—^‚¦‚é(–î‚Ì”‚Í–³ŒÀ)"; break;
             }
 
             FONT("MyFont")->Draw(
