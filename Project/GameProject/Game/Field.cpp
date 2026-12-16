@@ -1014,7 +1014,7 @@ void Field::Update() {
 
         //çú
         if (!g_stage210BornCreated) {
-            new Born(CVector2D(1244, 776));
+            new Born(CVector2D(1249, 776));
             g_stage210BornCreated = true;
         }
 
