@@ -14,8 +14,14 @@ private:
 	CImage m_item_img[10];
 	bool m_is_near;	//プレイヤーが近くにいるかどうかのフラグ
 	bool m_is_shop_open;	//売買画面が開いているかどうかのフラグ
+
+	//CImage m_player_portrait; // ★ プレイヤーの立ち絵（ショップ用）
+	//CImage m_trader_portrait; // ★ 商人の立ち絵（ショップ用）
+
 	int  m_selected_item;   // ★追加：マウスで選択中のアイテム番号
 
+	int m_spend_amount = 0; // 消費した瑪瑙の数（Y）
+	int m_spend_timer = 0;  // フェードアウト用の残り時間（フレーム）
 
 public:
 	Trader(const CVector2D& pos);

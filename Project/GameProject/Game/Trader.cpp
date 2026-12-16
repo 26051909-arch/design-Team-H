@@ -47,6 +47,10 @@ Trader::Trader(const CVector2D& pos):Base(eType_Trader){
     m_img = COPY_RESOURCE("Trader", CImage);
     m_img.ChangeAnimation(eAnimIdleMae, true);
 
+    // コンストラクタ内で読み込み [1, 2]
+    //m_player_portrait.Load("Image/Player_Shop.png");
+    //m_trader_portrait.Load("Image/Trader_Shop.png");
+
     m_pos_old = m_pos = pos;
     m_img.SetSize(96, 96);
     m_img.SetCenter(48, 94);
@@ -73,6 +77,10 @@ void Trader::Update()
         m_is_shop_open = false;
         SetKill();
         return;
+    }
+
+    if (m_spend_timer > 0) {
+        m_spend_timer--;
     }
 
     m_img.UpdateAnimation();
@@ -103,8 +111,15 @@ void Trader::Update()
     if (m_is_shop_open) {
         CVector2D mousePos = CInput::GetMousePoint();
 
-        float startX = 430.0f;
-        float startY = 220.0f;
+        // ★ Draw() とまったく同じ計算で真ん中の基準位置を出す
+        CVector2D winSize(880, 560);
+        CVector2D winPos(
+            (SCREEN_WIDTH - winSize.x) / 2.0f,
+            (SCREEN_HEIGHT - winSize.y) / 2.0f
+        );
+
+        float startX = winPos.x + 242.5f;
+        float startY = winPos.y + 80.0f;
         float itemWidth = 190.0f;
         float itemHeight = 65.0f;
         float spacingX = 205.0f;
@@ -128,7 +143,6 @@ void Trader::Update()
             {
                 m_selected_item = i;
 
-               
                 if (PUSH(CInput::eMouseL)) {
 
                     // プレイヤーを取得
@@ -138,6 +152,9 @@ void Trader::Update()
 
                         // 瑪瑙が足りているか確認して消費
                         if (player->UseMenou(g_shopItems[i].price)) {
+                            // ★ ここに2行だけ書く（if は不要！）
+                            m_spend_amount = g_shopItems[i].price;
+                            m_spend_timer = 60;
 
                             // Inventoryを探して購入したアイテムを追加
                             for (auto& b : Base::FindObjects(eType_UI)) {
@@ -170,7 +187,6 @@ void Trader::Update()
         }
     }
 }
-
 // ==========================================
 // 描画処理
 // ==========================================
@@ -197,10 +213,15 @@ void Trader::Draw()
             );
         }
     }
+
     // ショップ画面描画
     if (m_is_shop_open) {
-        CVector2D winPos(200, 140);
         CVector2D winSize(880, 560);
+        // 画面の中央に配置
+        CVector2D winPos(
+            (SCREEN_WIDTH - winSize.x) / 2.0f,
+            (SCREEN_HEIGHT - winSize.y) / 2.0f
+        );
 
         // 背景と外枠
         Utility::DrawQuad(winPos, winSize, CVector4D(0.05f, 0.05f, 0.12f, 0.92f));
@@ -213,6 +234,9 @@ void Trader::Draw()
             FONT_T()->Draw((int)winPos.x + 340, (int)winPos.y + 25, 1.0f, 0.85f, 0.2f, "=== ITEM SHOP ===");
         }
 
+        // プレイヤーを取得（所持金表示・購入可否判定で共通使用）
+        Player* player = dynamic_cast<Player*>(Base::FindObject(eType_Player));
+
         // PLAYER枠
         CVector2D pBoxPos(winPos.x + 30, winPos.y + 80);
         CVector2D pBoxSize(180, 360);
@@ -220,19 +244,38 @@ void Trader::Draw()
 
         if (FONT_T()) {
             FONT_T()->Draw((int)pBoxPos.x + 35, (int)pBoxPos.y + 20, 0.7f, 0.9f, 1.0f, "[ PLAYER ]");
-            FONT_T()->Draw((int)pBoxPos.x + 55, (int)pBoxPos.y + 120, 1.0f, 1.0f, 1.0f, "( Hero )");
-           
-            Player* player = dynamic_cast<Player*>(Base::FindObject(eType_Player));
 
             if (player) {
                 FONT_T()->Draw(
                     (int)pBoxPos.x + 20,
                     (int)pBoxPos.y + 280,
                     1.0f, 0.9f, 0.3f,
-                    "MENOU: %d", player->GetMenou()
+                    "瑪瑙: %d", player->GetMenou()
                 );
+
+                // ★ 消費した瑪瑙（-Y）を上に浮かび上がらせてフェードアウト
+                if (m_spend_timer > 0) {
+                    float progress = 1.0f - (m_spend_timer / 60.0f);
+                    float offsetY = progress * 30.0f;
+
+                    // 赤色(1.0, 0.2, 0.2)から枠の背景色(0.1, 0.14, 0.22)へ徐々に近づける
+                    float r = 1.0f + (0.10f - 1.0f) * progress;
+                    float g = 0.20f + (0.14f - 0.20f) * progress;
+                    float b = 0.20f + (0.22f - 0.20f) * progress;
+
+                    FONT_T()->Draw(
+                        (int)pBoxPos.x + 70,
+                        (int)(pBoxPos.y + 255 - offsetY),
+                        r, g, b,
+                        "-%d", m_spend_amount
+                    );
+                }
             }
         }
+        // プレイヤーのキャラ絵
+        /*m_player_portrait.SetSize(128, 128);
+        m_player_portrait.SetPos(pBoxPos.x + 26, pBoxPos.y + 75);
+        m_player_portrait.Draw();*/
 
         // TRADER枠
         CVector2D tBoxPos(winPos.x + winSize.x - 210, winPos.y + 80);
@@ -241,20 +284,22 @@ void Trader::Draw()
 
         if (FONT_T()) {
             FONT_T()->Draw((int)tBoxPos.x + 35, (int)tBoxPos.y + 20, 1.0f, 0.85f, 0.2f, "[ TRADER ]");
-            FONT_T()->Draw((int)tBoxPos.x + 25, (int)tBoxPos.y + 120, 1.0f, 0.9f, 0.4f, "( Merchant )");
             FONT_T()->Draw((int)tBoxPos.x + 25, (int)tBoxPos.y + 280, 0.8f, 0.8f, 0.8f, "Welcome!");
         }
+        // 商人のキャラ絵
+        /*m_trader_portrait.SetSize(128, 128);
+        m_trader_portrait.SetPos(tBoxPos.x + 26, tBoxPos.y + 75);
+        m_trader_portrait.Draw();*/
 
-        // 商品枠（縦3×横2のグリッド描画）
-        float startX = 430.0f;
-        float startY = 220.0f;
+        // 商品枠（縦3×横2のグリッド描画：winPos基準で中央寄せ）
+        float startX = winPos.x + 242.5f;
+        float startY = winPos.y + 80.0f;
         float itemWidth = 190.0f;
         float itemHeight = 65.0f;
         float spacingX = 205.0f;
         float spacingY = 80.0f;
 
         for (int i = 0; i < ITEM_COUNT; ++i) {
-
             // 購入済みの弓矢は商品枠ごと描画しない
             if (i == 2 && m_yumiya_sold) {
                 continue;
@@ -288,36 +333,65 @@ void Trader::Draw()
             Utility::DrawQuad(CVector2D(boxX, boxY + itemHeight - 2), CVector2D(itemWidth, 2), borderColor);
             Utility::DrawQuad(CVector2D(boxX + itemWidth - 2, boxY), CVector2D(2, itemHeight), borderColor);
 
-            // テキストを描画（全アイテム通常表示）
+            // テキストを描画
             if (FONT_T()) {
                 FONT_T()->Draw((int)boxX + 10, (int)boxY + 12, 0.85f, 1.0f, 1.0f, g_shopItems[i].name);
-                FONT_T()->Draw((int)boxX + 10, (int)boxY + 36,
-                    0.85f, 0.85f, 0.2f,
-                    "瑪瑙 %d コ", g_shopItems[i].price);
-            }
-        } 
-    }
 
-    // ショップのアイテム表示
-    if (m_is_shop_open) {
-        for (int i = 5;i < 8;i++) {
-            if (i == 5) { //Water
-                m_item_img[i].SetSize(64, 64);
-                m_item_img[i].SetPos(555, 220);
-                m_item_img[i].Draw();
+                // ★ 瑪瑙が足りているかチェック（足りなければ赤文字）
+                bool canBuy = (player && player->GetMenou() >= g_shopItems[i].price);
+                if (canBuy) {
+                    FONT_T()->Draw((int)boxX + 10, (int)boxY + 36,
+                        0.85f, 0.85f, 0.2f,
+                        "瑪瑙 %d コ", g_shopItems[i].price);
+                }
+                else {
+                    FONT_T()->Draw((int)boxX + 10, (int)boxY + 36,
+                        1.0f, 0.2f, 0.2f,
+                        "瑪瑙 %d コ", g_shopItems[i].price);
+                }
+            }
+        }
+
+        // ショップのアイテム画像（商品枠に連動して配置）
+        for (int i = 5; i < 8; i++) {
+            int idx = i - 5; // 0:Water, 1:薬, 2:弓矢
+            if (idx == 2 && m_yumiya_sold) continue;
+
+            int col = idx % 2;
+            int row = idx / 2;
+            float boxX = startX + col * spacingX;
+            float boxY = startY + row * spacingY;
+
+            m_item_img[i].SetSize(64, 64);
+            m_item_img[i].SetPos(boxX + 125.0f, boxY);
+            m_item_img[i].Draw();
+        }
+
+        // 画面下部の説明文ウィンドウ
+        CVector2D descPos(winPos.x + 30, winPos.y + 455);
+        CVector2D descSize(winSize.x - 60, 85);
+
+        Utility::DrawQuad(descPos, descSize, CVector4D(0.1f, 0.14f, 0.22f, 0.85f));
+        Utility::DrawQuad(descPos, CVector2D(descSize.x, 2), CVector4D(0.35f, 0.4f, 0.5f, 0.8f));
+        Utility::DrawQuad(CVector2D(descPos.x, descPos.y + descSize.y - 2), CVector2D(descSize.x, 2), CVector4D(0.35f, 0.4f, 0.5f, 0.8f));
+        Utility::DrawQuad(descPos, CVector2D(2, descSize.y), CVector4D(0.35f, 0.4f, 0.5f, 0.8f));
+        Utility::DrawQuad(CVector2D(descPos.x + descSize.x - 2, descPos.y), CVector2D(2, descSize.y), CVector4D(0.35f, 0.4f, 0.5f, 0.8f));
+
+        // アイテムに触れているときだけ説明文を表示
+        if (m_selected_item != -1 && FONT_T()) {
+            const char* descText = "";
+            switch (m_selected_item) {
+            case 0: descText = "亡霊に浴びせると成仏させることが出来る水"; break;
+            case 1: descText = "HPを20回復できる"; break;
+            case 2: descText = "人間相手に大ダメージを与える。矢の数は無限のようだ。"; break;
             }
 
-            if (i == 6) { //薬
-                m_item_img[i].SetSize(64, 64);
-                m_item_img[i].SetPos(760, 220);
-                m_item_img[i].Draw();
-            }
-
-            if (i == 7 && !m_yumiya_sold) { //弓矢
-                m_item_img[i].SetSize(64, 64);
-                m_item_img[i].SetPos(555, 300);
-                m_item_img[i].Draw();
-            }
+            FONT_T()->Draw(
+                (int)descPos.x + 20,
+                (int)descPos.y + 30,
+                1.0f, 1.0f, 1.0f,
+                "%s", descText
+            );
         }
     }
 }
