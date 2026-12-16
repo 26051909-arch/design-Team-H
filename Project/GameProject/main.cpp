@@ -161,6 +161,8 @@ void Init(void)
 	//ƒtƒHƒ“ƒg
 	ADD_RESOURCE("TitleFont", CFont::CreateInstance("TitleFont", "C:\\Windows\\Fonts\\msgothic.ttc", 32));
 	ADD_RESOURCE("MyFont", CFont::CreateInstance("MyFont", "Font/x12y16pxMaruMonica.ttf", 24));
+	ADD_RESOURCE("MyFont36", CFont::CreateInstance("MyFont36", "Font/x12y16pxMaruMonica.ttf", 36));
+
 
 
 

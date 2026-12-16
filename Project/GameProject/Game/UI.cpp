@@ -54,8 +54,8 @@ void UI::Draw()
     if (is_shop_open)
     {
         // [ Z ] + [戻る画像] だけを表示
-        if (m_font) {
-            m_font->Draw(startX - font_x - 5, startY + font_y, 1.0f, 1.0f, 0.2f, "[ Z ]");
+        if (FONT("MyFont36")) {
+            FONT("MyFont36")->Draw(startX - font_x + 27, startY + font_y, 1.0f, 1.0f, 0.2f, "[ Z ]");
         }
         m_img_return.SetPos(startX + labelWidth, startY);
         m_img_return.Draw();
@@ -66,32 +66,32 @@ void UI::Draw()
         //通常プレイ中（ショップが開いていない時）
 
         // 1コ目: 攻撃 [マウス左] + [攻撃画像]
-        if (m_font) {
-            m_font->Draw(startX - font_x - 37, startY + font_y, 1.0f, 1.0f, 0.2f, "[マウス左]");
+        if (FONT("MyFont36")) {
+            FONT("MyFont36")->Draw(startX - font_x - 19, startY + font_y, 1.0f, 1.0f, 0.2f, "[マウス左]");
         }
         m_img_attack.SetPos(startX + labelWidth, startY);
         m_img_attack.Draw();
 
 
         // 2コ目: 防御 [マウス右] + [防御画像]
-        if (m_font) {
-            m_font->Draw(startX + lineSpacing * 1 - font_x - 70, startY + font_y, 1.0f, 1.0f, 0.2f, "[マウス右長押し]");
+        if (FONT("MyFont36")) {
+            FONT("MyFont36")->Draw(startX + lineSpacing * 1 - font_x - 20, startY + font_y, 1.0f, 1.0f, 0.2f, "[マウス右長押し]");
         }
-        m_img_guard.SetPos(startX + labelWidth + lineSpacing * 1 + 60, startY);
+        m_img_guard.SetPos(startX + labelWidth + lineSpacing * 1 + 76, startY);
         m_img_guard.Draw();
 
 
         // 3コ目: ダッシュ [Shift] + [ダッシュ画像]
-        if (m_font) {
-            m_font->Draw(startX + lineSpacing * 2 - font_x, startY + font_y, 0.2f, 1.0f, 1.0f, "[Shift]");
+        if (FONT("MyFont36")) {
+            FONT("MyFont36")->Draw(startX + lineSpacing * 2 - font_x + 40, startY + font_y, 0.2f, 1.0f, 1.0f, "[スペース]");
         }
-        m_img_dash.SetPos(startX + labelWidth + lineSpacing * 2, startY);
+        m_img_dash.SetPos(startX + labelWidth + lineSpacing * 2 + 60, startY);
         m_img_dash.Draw();
 
 
         // 4コ目: 持ち物 [Eキー] + [持ち物画像]
-        if (m_font) {
-            m_font->Draw(startX + lineSpacing * 3 - font_x, startY + font_y, 0.2f, 1.0f, 0.2f, "[ TAB ]");
+        if (FONT("MyFont36")) {
+            FONT("MyFont36")->Draw(startX + lineSpacing * 3 - font_x + 29, startY + font_y, 0.2f, 1.0f, 0.2f, "[ TAB ]");
         }
         m_img_item.SetPos(startX + labelWidth + lineSpacing * 3, startY);
         m_img_item.Draw();
