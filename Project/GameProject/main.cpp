@@ -169,7 +169,7 @@ void Init(void)
 
 	
 	
-	SOUND("BossBGM")->Load("Sound/BGM/ボスBGM.mp3", 1); // ★ 実際のファイル名に合わせてください
+	SOUND("BossBGM")->Load("Sound/BGM/ボスBGM.mp3", 1); //ファイル名を合わせる
 
 
 
