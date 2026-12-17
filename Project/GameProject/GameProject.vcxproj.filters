@@ -24,6 +24,9 @@
     <ClCompile Include="Game\Splash.cpp" />
     <ClCompile Include="Game\Heal.cpp" />
     <ClCompile Include="Game\Talk.cpp" />
+    <ClCompile Include="Game\GNormalSlash.cpp" />
+    <ClCompile Include="Game\GTobuSlash.cpp" />
+    <ClCompile Include="Game\GRotateSlash.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Base\Base.h" />
@@ -49,5 +52,8 @@
     <ClInclude Include="Game\Splash.h" />
     <ClInclude Include="Game\Heal.h" />
     <ClInclude Include="Game\Talk.h" />
+    <ClInclude Include="Game\GNormalSlash.h" />
+    <ClInclude Include="Game\GTobuSlash.h" />
+    <ClInclude Include="Game\GRotateSlash.h" />
   </ItemGroup>
 </Project>

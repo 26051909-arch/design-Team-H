@@ -31,6 +31,9 @@
     <ClInclude Include="Game\Geninn.h" />
     <ClInclude Include="Game\GhostT.h" />
     <ClInclude Include="Game\GhostY.h" />
+    <ClInclude Include="Game\GNormalSlash.h" />
+    <ClInclude Include="Game\GRotateSlash.h" />
+    <ClInclude Include="Game\GTobuSlash.h" />
     <ClInclude Include="Game\Hair.h" />
     <ClInclude Include="Game\Heal.h" />
     <ClInclude Include="Game\Inventory.h" />
@@ -56,6 +59,9 @@
     <ClCompile Include="Game\Geninn.cpp" />
     <ClCompile Include="Game\GhostT.cpp" />
     <ClCompile Include="Game\GhostY.cpp" />
+    <ClCompile Include="Game\GNormalSlash.cpp" />
+    <ClCompile Include="Game\GRotateSlash.cpp" />
+    <ClCompile Include="Game\GTobuSlash.cpp" />
     <ClCompile Include="Game\Hair.cpp" />
     <ClCompile Include="Game\Heal.cpp" />
     <ClCompile Include="Game\Inventory.cpp" />

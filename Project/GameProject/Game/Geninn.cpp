@@ -11,6 +11,13 @@
 static const int ATTACK_FRAME = 2;
 static const int ROTATE_ATTACK_FRAME = 2;
 
+// 行動を切り替える距離
+static const float DASH_START_DISTANCE = 200.0f;
+static const float SPECIAL_ATTACK_DISTANCE = 160.0f;
+
+// ダッシュの最大時間
+static const float DASH_MAX_TIME = 3.0f;
+
 
 Geninn::Geninn(const CVector2D& pos) :Base(eType_Geninn)
 {
@@ -275,51 +282,55 @@ void Geninn::StateIdle()
 }
 
 
-// 次の行動をランダムに決める
+
+// 次の行動を距離によって決める
 void Geninn::SelectNextAction()
 {
-    // 0～99のランダム値
-    int random = rand() % 100;
+    Player* player = dynamic_cast<Player*>(
+        Base::FindObject(eType_Player)
+        );
+
+    if (player == nullptr)
+        return;
+
+    float dx = player->m_pos.x - m_pos.x;
+    float dy = player->m_pos.y - m_pos.y;
+
+    float distance = sqrt(dx * dx + dy * dy);
 
     m_attack_created = false;
 
-    // 行動後の待機時間
-    m_action_timer = 1.5f + (rand() % 150) / 100.0f;
+    // 次の行動までの待機時間
+    m_action_timer = 1.0f;
 
-    if (random < 25)
+    // プレイヤーが遠い場合はダッシュ
+    if (distance > DASH_START_DISTANCE)
     {
-        // 飛ぶ斬撃
-        m_attack_type = eAttack_Slash;
-        m_state = eState_Attack;
-    }
-    else if (random < 45)
-    {
-        // 回転攻撃
-        m_state = eState_RotateAttack;
-    }
-    else if (random < 65)
-    {
-        // 通常攻撃
-        m_attack_type = eAttack_Normal;
-        m_state = eState_Attack;
-    }
-    else if (random < 80)
-    {
-        // ダッシュ攻撃
         m_state = eState_Move;
-        m_dash_timer = 1.0f;
+        m_dash_timer = DASH_MAX_TIME;
     }
-    else if (random < 90)
+    // プレイヤーが近い場合は特殊攻撃
+    else if (distance <= SPECIAL_ATTACK_DISTANCE)
     {
-        // 防御
-        m_state = eState_Guard;
-        m_guard_timer = 1.0f;
+        int random = rand() % 2;
+
+        if (random == 0)
+        {
+            // 飛ぶ斬撃
+            m_attack_type = eAttack_Slash;
+            m_state = eState_Attack;
+        }
+        else
+        {
+            // 回転攻撃
+            m_state = eState_RotateAttack;
+        }
     }
+    // 中間距離なら通常攻撃
     else
     {
-        // 何もしないで待機
-        m_state = eState_Idle;
-        m_action_timer = 1.5f;
+        m_attack_type = eAttack_Normal;
+        m_state = eState_Attack;
     }
 
     SetDirectionToPlayer();
@@ -339,7 +350,6 @@ void Geninn::StateMove()
         return;
 
     SetDirectionToPlayer();
-
     SetGeninnAnimation(GetMoveAnimation());
 
     float dx = player->m_pos.x - m_pos.x;
@@ -347,7 +357,8 @@ void Geninn::StateMove()
 
     float distance = sqrt(dx * dx + dy * dy);
 
-    if (distance <= m_attack_distance || m_dash_timer <= 0.0f)
+    // 通常攻撃の範囲に入った
+    if (distance <= m_attack_distance)
     {
         m_vec.x = 0;
         m_vec.y = 0;
@@ -356,10 +367,21 @@ void Geninn::StateMove()
         m_attack_created = false;
 
         m_state = eState_Attack;
-
         return;
     }
 
+    // ダッシュ時間が終了した
+    if (m_dash_timer <= 0.0f)
+    {
+        m_vec.x = 0;
+        m_vec.y = 0;
+
+        m_state = eState_Idle;
+        m_action_timer = 0.3f;
+        return;
+    }
+
+    // プレイヤーに向かって移動
     if (distance > 0.001f)
     {
         m_vec.x = dx / distance;
@@ -676,33 +698,33 @@ void Geninn::TakeDamage(float damage)
 
 static TexAnim _idleMae[] =
 {
-    {0,3},
-    {1,3},
+    {0,12},
+    {1,12},
 };
 
 static TexAnim _idleUshiro[] =
 {
-    {12,3},
-    {13,3},
+    {12,12},
+    {13,12},
 };
 
 static TexAnim _idleRight[] =
 {
-    {24,3},
-    {25,3},
+    {24,12},
+    {25,12},
 };
 
 static TexAnim _idleLeft[] =
 {
-    {36,3},
-    {37,3},
+    {36,12},
+    {37,12},
 };
 
 
 static TexAnim _moveMae[] =
 {
-    {48,3},
-    {49,3},
+    {48,4},
+    {49,4},
 };
 
 static TexAnim _moveUshiro[] =
@@ -715,12 +737,14 @@ static TexAnim _moveRight[] =
 {
     {72,4},
     {73,4},
+    {74,4},
 };
 
 static TexAnim _moveLeft[] =
 {
     {84,4},
     {85,4},
+    {86,4},
 };
 
 
@@ -737,12 +761,13 @@ static TexAnim _attackUshiro[] =
     {108,3},
     {109,3},
     {110,3},
-    {111,3},
 };
 
 static TexAnim _attackRight[] =
 {
-    {0, 1},
+    {120,3},
+    {121,3},
+    {122,3},
 };
 
 static TexAnim _attackLeft[] =
@@ -750,25 +775,34 @@ static TexAnim _attackLeft[] =
     {132,3},
     {133,3},
     {134,3},
-    {135,3},
+ 
 };
 
 
 static TexAnim _rotateMae[] =
 {
-    {144,5},
-    {145,5},
-    {146,5},
-    {147,5},
+    {144,3},
+    {145,3},
+    {146,3},
+    {147,3},
+    {148,3},
+    {149,3},
+    {150,3},
+    {151,3},
 
 };
 
 static TexAnim _rotateUshiro[] =
 {
-    {156,5},
-    {157,5},
-    {158,5},
-    {159,5},
+    {156,3},
+    {157,3},
+    {158,3},
+    {159,3},
+    {160,3},
+    {161,3},
+    {162,3},
+    {163,3},
+
 };
 
 
@@ -784,33 +818,55 @@ static TexAnim _guardUshiro[] =
 
 static TexAnim _guardRight[] =
 {
-    {0, 1},
+    {192,1},
 };
 
 static TexAnim _guardLeft[] =
 {
-    {0, 1},
+    {204,1},
 };
 
 
 static TexAnim _damageMae[] =
 {
-    {0, 1},
+    {0,4},
+    {2,4},
+    {1,4},
+    {2,4},
+    {0,4},
+    {2,4},
 };
 
 static TexAnim _damageUshiro[] =
 {
-    {0, 1},
+    {12,4},
+    {2, 4},
+    {13,4},
+    {2, 4},
+    {12,4},
+    {2, 4},
+
 };
 
 static TexAnim _damageRight[] =
 {
-    {0, 1},
+    {24,4},
+    {2, 4},
+    {25,4},
+    {2, 4},
+    {24,4},
+    {2, 4},
+
 };
 
 static TexAnim _damageLeft[] =
 {
-    {0, 1},
+    {36,4},
+    {2, 4},
+    {37,4},
+    {2, 4},
+    {36,4},
+    {2, 4},
 };
 
 
