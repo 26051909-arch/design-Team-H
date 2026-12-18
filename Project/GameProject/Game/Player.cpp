@@ -852,6 +852,14 @@ void Player::TakeDamage(float damage, int type, int direction)
             {
                 m_hp = max(m_hp - 1, 0);
             }
+            else if (type == eDamageType_GNormalSlash)
+            {
+                m_hp = max(m_hp - 2, 0);
+            }
+            else if (type == eDamageType_GTobuSlash)
+            {
+                m_hp = max(m_hp - 2, 0);
+            }
 
             if (m_hp <= 0)
                 m_state = eState_Death;
@@ -869,8 +877,8 @@ void Player::TakeDamage(float damage, int type, int direction)
     // 攻撃方向を保存
     m_damageDirection = direction;
 
-    // 無敵時間を設定（0.5秒）
-    m_invincibleTimer = 30;
+    // 無敵時間を設定（0.6秒）
+    m_invincibleTimer = 35;
 
     // HPが0になったら死亡
     if (m_hp <= 0)

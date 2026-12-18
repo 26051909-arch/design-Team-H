@@ -2,6 +2,7 @@
 #include"Field.h"
 #include"Player.h"
 #include"GNormalSlash.h"
+#include"GTobuSlash.h"
 
 #include<cmath>
 #include<cstdlib>
@@ -13,8 +14,8 @@ static const int ATTACK_FRAME = 2;
 static const int ROTATE_ATTACK_FRAME = 2;
 
 // 行動を切り替える距離
-static const float DASH_START_DISTANCE = 200.0f;
-static const float SPECIAL_ATTACK_DISTANCE = 160.0f;
+static const float DASH_START_DISTANCE = 350.0f;
+static const float SPECIAL_ATTACK_DISTANCE = 270.0f;
 
 // ダッシュの最大時間
 static const float DASH_MAX_TIME = 3.0f;
@@ -447,7 +448,9 @@ void Geninn::StateAttack()
         if (m_attack_type == eAttack_Slash)
         {
             // 飛ぶ斬撃
-            CreateSlash();
+            
+
+            new GTobuSlash(m_pos, m_direction);
         }
         else
         {
@@ -688,7 +691,7 @@ void Geninn::Collision(Base* b)
 
 
 // ダメージを受ける
-void Geninn::TakeDamage(float damage)
+void Geninn::TakeDamage(int damage, int type)
 {
     if (m_state == eState_Death)
         return;

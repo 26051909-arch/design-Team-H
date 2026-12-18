@@ -3,6 +3,7 @@
 #include"Field.h"
 #include"DorobouY.h"
 #include"DorobouT.h"
+#include"Geninn.h"
 
 
 Arow::Arow(const CVector2D& pos, int direction) : Base(eType_Arow)
@@ -129,6 +130,18 @@ void Arow::Collision(Base* b)
         if (DorobouT* dt = dynamic_cast<DorobouT*>(b)) {
             if (Base::CollisionRect(this, b)) {
                 dt->TakeDamage(20, DorobouT::eDamageType_Arow);
+                m_attack = false;
+
+                SetKill();
+
+            }
+        }
+        break;
+
+    case eType_Geninn:
+        if (Geninn* g = dynamic_cast<Geninn*>(b)) {
+            if (Base::CollisionRect(this, b)) {
+                g->TakeDamage(13, Geninn::eDamageType_Arow);
                 m_attack = false;
 
                 SetKill();

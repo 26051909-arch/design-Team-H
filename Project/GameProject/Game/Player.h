@@ -85,6 +85,7 @@ public:
 		eDamageType_DSlash,
 		eDamageType_Fire,
 		eDamageType_GNormalSlash,
+		eDamageType_GTobuSlash,
 	};
 	eDamageType m_damageType;
 

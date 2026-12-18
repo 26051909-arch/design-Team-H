@@ -1,6 +1,7 @@
 #include"PSlash.h"
 #include"DorobouY.h"
 #include"DorobouT.h"
+#include"Geninn.h"
 #include"Born.h"
 
 PSlash::PSlash(const CVector2D& pos, int direction) : Base(eType_PSlash)
@@ -133,6 +134,16 @@ void PSlash::Collision(Base* b)
         if (DorobouT* dt = dynamic_cast<DorobouT*>(b)) {
             if (Base::CollisionRect(this, b)) {
                 dt->TakeDamage(7, DorobouT::eDamageType_PSlash);
+                m_attack = false;
+
+            }
+        }
+        break;
+
+    case eType_Geninn:
+        if (Geninn* g = dynamic_cast<Geninn*>(b)) {
+            if (Base::CollisionRect(this, b)) {
+                g->TakeDamage(7, Geninn::eDamageType_PSlash);
                 m_attack = false;
 
             }

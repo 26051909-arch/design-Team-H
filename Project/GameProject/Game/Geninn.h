@@ -137,6 +137,13 @@ private:
 
 public:
 
+    enum eDamageType
+    {
+        eDamageType_PSlash,
+        eDamageType_Arow,
+    };
+    eDamageType m_damageType;
+
     Geninn(const CVector2D& pos);
 
     void Update();
@@ -147,7 +154,7 @@ public:
     void StartBattle();
 
     // プレイヤーから攻撃を受けたとき
-    void TakeDamage(float damage);
+    void TakeDamage(int damage, int type);
 
     // アニメーションデータ
     static TexAnimData _anim_data[];
