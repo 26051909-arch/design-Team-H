@@ -122,6 +122,8 @@ void Init(void)
 	ADD_RESOURCE("Ghost", CImage::CreateImage("Image/Ghost/BoureiSprite.png", GhostY::_anim_data, 128, 128));
 	ADD_RESOURCE("Ghost", CImage::CreateImage("Image/Ghost/BoureiSprite.png", GhostT::_anim_data, 128, 128));
 	ADD_RESOURCE("Geninn", CImage::CreateImage("Image/Geninn/GeninnSprite.png", Geninn::_anim_data, 128, 128));
+	ADD_RESOURCE("GNormalSlash", CImage::CreateImage("Image/Geninn/GNormalSlash.png", GNormalSlash::_anim_data, 96, 96));
+
 	ADD_RESOURCE("Fire", CImage::CreateImage("Image/Ghost/HinotamaSprite.png", Fire::_anim_data, 128, 128));
 	ADD_RESOURCE("Dorobou", CImage::CreateImage("Image/Dorobou/DorobouSprite.png", DorobouY::_anim_data, 128, 128));
 	ADD_RESOURCE("PSlash", CImage::CreateImage("Image/Player/PSlash.png", PSlash::_anim_data, 128, 128));

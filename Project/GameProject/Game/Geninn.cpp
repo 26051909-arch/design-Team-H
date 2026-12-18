@@ -1,6 +1,7 @@
 #include"Geninn.h"
 #include"Field.h"
 #include"Player.h"
+#include"GNormalSlash.h"
 
 #include<cmath>
 #include<cstdlib>
@@ -451,7 +452,29 @@ void Geninn::StateAttack()
         else
         {
             // í èÌçUåÇ
-            AttackPlayer(25.0f, m_attack_distance);
+
+            int direction = GNormalSlash::eDirection_Mae;
+
+            switch (m_direction)
+            {
+            case eDirection_Mae:
+                direction = GNormalSlash::eDirection_Mae;
+                break;
+
+            case eDirection_Ushiro:
+                direction = GNormalSlash::eDirection_Ushiro;
+                break;
+
+            case eDirection_Left:
+                direction = GNormalSlash::eDirection_Left;
+                break;
+
+            case eDirection_Right:
+                direction = GNormalSlash::eDirection_Right;
+                break;
+            }
+
+            new GNormalSlash(m_pos, direction);
         }
 
         m_attack_created = true;
