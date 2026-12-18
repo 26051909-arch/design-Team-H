@@ -3,6 +3,7 @@
 #include"Player.h"
 #include"GNormalSlash.h"
 #include"GTobuSlash.h"
+#include"GRotateSlash.h"
 
 #include<cmath>
 #include<cstdlib>
@@ -33,7 +34,7 @@ Geninn::Geninn(const CVector2D& pos) :Base(eType_Geninn)
     m_rect = CRect(-24, -79, 24, 0);
 
     //HPの初期化
-    m_max_hp = 500.0f;
+    m_max_hp = 270.0f;
     m_hp = m_max_hp;
 
     // 初期状態
@@ -492,18 +493,10 @@ void Geninn::StateAttack()
 }
 
 
+
 // 回転攻撃
 void Geninn::StateRotateAttack()
 {
-    const float delta_time = 1.0f / 60.0f;
-
-    Player* player = dynamic_cast<Player*>(
-        Base::FindObject(eType_Player)
-        );
-
-    if (player == nullptr)
-        return;
-
     SetDirectionToPlayer();
 
     // 回転攻撃は前後のアニメーションのみ
@@ -521,18 +514,23 @@ void Geninn::StateRotateAttack()
         m_img.GetIndex() == ROTATE_ATTACK_FRAME &&
         m_img.GetCount() == 0)
     {
-        // 周囲にいるプレイヤーを攻撃
-        AttackPlayer(35.0f, 160.0f);
+        // 4方向に斬撃を生成
+        new GRotateSlash(m_pos, 0); // 右斜め上
+        new GRotateSlash(m_pos, 1); // 右斜め下
+        new GRotateSlash(m_pos, 2); // 左斜め上
+        new GRotateSlash(m_pos, 3); // 左斜め下
 
         m_attack_created = true;
     }
 
+    // アニメーション終了
     if (m_img.CheckAnimationEnd())
     {
         m_state = eState_Idle;
         m_action_timer = 1.0f;
     }
 }
+
 
 
 // 防御
@@ -807,7 +805,7 @@ static TexAnim _attackLeft[] =
 
 static TexAnim _rotateMae[] =
 {
-    {144,3},
+    {144,30},
     {145,3},
     {146,3},
     {147,3},
@@ -820,7 +818,7 @@ static TexAnim _rotateMae[] =
 
 static TexAnim _rotateUshiro[] =
 {
-    {156,3},
+    {156,30},
     {157,3},
     {158,3},
     {159,3},

@@ -1,37 +1,56 @@
+
 #pragma once
 #include"Base/Base.h"
 
-
-class GRotateSlash : public Base{
+class GRotateSlash : public Base {
 
 private:
-	//アニメーションの種類
-	enum {
-		eAnimRightUp,		//右上
-		eAnimRightDown,		//右下
-		eAnimLeftUp,		//左上
-		eAnimLeftDown,		//左下
-	};
+    // アニメーションの種類
+    enum {
+        eAnimRightUp,
+        eAnimLeftDown,
+    };
 
+    // 斬撃の方向
+    enum {
+        eDirRightUp,
+        eDirRightDown,
+        eDirLeftUp,
+        eDirLeftDown,
+    };
 
-	int m_dir;
-	//回転斬撃の消滅までのタイマー
-	int m_timer = 0;
+    int m_dir;
 
-	CImage m_img;
+    // 向き
+    int m_direction;
+
+    // 消滅までのタイマー
+    int m_timer;
+
+    // 移動方向
+    CVector2D m_move_dir;
+
+    // 移動速度
+    float m_speed;
+
+    // 攻撃有効フラグ
+    bool m_attack;
+
+    // 反転フラグ
+    bool m_flipH;
+    bool m_flipV;
+
+    CImage m_img;
 
 public:
+    GRotateSlash(const CVector2D& pos, int direction);
 
-	GRotateSlash(const CVector2D& pos);
-	void Update();
-	void Draw();
-	void Collision(Base* b);
-	void SetGRotateSlashAnimation(int anim);
+    void Update();
+    void Draw();
+    void Collision(Base* b);
+    void SetGRotateSlashAnimation(int anim);
 
+    int m_anim;
 
-	// 現在のアニメーション
-	int m_anim;
-
-	static TexAnimData _anim_data[];
-
+    static TexAnimData _anim_data[];
 };

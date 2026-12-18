@@ -98,11 +98,7 @@ void GTobuSlash::Collision(Base* b)
             if (Base::CollisionRect(this, b))
             {
                 // プレイヤーにダメージ
-                player->TakeDamage(
-                    6,
-                    Player::eDamageType_GTobuSlash,
-                    m_direction
-                );
+                player->TakeDamage(6, Player::eDamageType_GTobuSlash, m_direction);
 
                 // 一度攻撃したら無効化
                 m_attack = false;
