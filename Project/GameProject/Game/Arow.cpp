@@ -141,7 +141,7 @@ void Arow::Collision(Base* b)
     case eType_Geninn:
         if (Geninn* g = dynamic_cast<Geninn*>(b)) {
             if (Base::CollisionRect(this, b)) {
-                g->TakeDamage(13, Geninn::eDamageType_Arow);
+                g->TakeDamage(13, Geninn::eDamageType_Arow, m_direction);
                 m_attack = false;
 
                 SetKill();

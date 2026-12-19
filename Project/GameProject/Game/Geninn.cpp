@@ -42,6 +42,8 @@ Geninn::Geninn(const CVector2D& pos) :Base(eType_Geninn)
     m_direction = eDirection_Mae;
     m_anim = -1;
 
+    m_invincible_timer = 0.0f;
+
     //現在のステージ
     m_stage = g_currentStage;
 
@@ -287,6 +289,7 @@ void Geninn::StateIdle()
 
 
 // 次の行動を距離によって決める
+
 void Geninn::SelectNextAction()
 {
     Player* player = dynamic_cast<Player*>(
@@ -304,7 +307,18 @@ void Geninn::SelectNextAction()
     m_attack_created = false;
 
     // 次の行動までの待機時間
-    m_action_timer = 1.0f;
+    m_action_timer = 0.8f;
+
+    // プレイヤーの方向を向く
+    SetDirectionToPlayer();
+
+    // 15%の確率でガード
+    if (rand() % 100 < 15)
+    {
+        m_state = eState_Guard;
+        m_guard_timer = 0.8f;
+        return;
+    }
 
     // プレイヤーが遠い場合はダッシュ
     if (distance > DASH_START_DISTANCE)
@@ -319,13 +333,11 @@ void Geninn::SelectNextAction()
 
         if (random == 0)
         {
-            // 飛ぶ斬撃
             m_attack_type = eAttack_Slash;
             m_state = eState_Attack;
         }
         else
         {
-            // 回転攻撃
             m_state = eState_RotateAttack;
         }
     }
@@ -335,9 +347,8 @@ void Geninn::SelectNextAction()
         m_attack_type = eAttack_Normal;
         m_state = eState_Attack;
     }
-
-    SetDirectionToPlayer();
 }
+
 
 
 // ダッシュ移動
@@ -401,13 +412,7 @@ void Geninn::StateMove()
 // 飛ぶ斬撃を生成する
 void Geninn::CreateSlash()
 {
-    // TODO:
-    // ここで飛ぶ斬撃専用の弾クラスを生成する。
-    //
-    // 例：
-    // new GeninnSlash(m_pos, m_direction);
-    //
-    // GeninnSlashクラスを作成したら、ここに追加する。
+    
 }
 
 
@@ -583,6 +588,16 @@ void Geninn::Update()
     if (g_currentStage != m_stage)
         return;
 
+
+    if (m_invincible_timer > 0.0f)
+    {
+        m_invincible_timer -= 1.0f / 60.0f;
+
+        if (m_invincible_timer < 0.0f)
+            m_invincible_timer = 0.0f;
+    }
+
+
     m_pos_old = m_pos;
 
     switch (m_state)
@@ -633,6 +648,51 @@ void Geninn::Draw()
 
     m_img.SetPos(m_pos);
     m_img.Draw();
+
+    // HPバーの位置とサイズ
+    CVector2D hpPos(440, 850);
+    CVector2D hpSize(1040, 20);
+
+    // HPの割合
+    float hpRate = m_hp / m_max_hp;
+
+    if (hpRate < 0.0f)
+        hpRate = 0.0f;
+
+    if (hpRate > 1.0f)
+        hpRate = 1.0f;
+
+    // 外枠
+    Utility::DrawQuad(
+        hpPos - CVector2D(4, 4),
+        hpSize + CVector2D(8, 8),
+        CVector4D(0.75f, 0.65f, 0.45f, 1.0f)
+    );
+
+    // 背景
+    Utility::DrawQuad(
+        hpPos,
+        hpSize,
+        CVector4D(0.12f, 0.08f, 0.08f, 1.0f)
+    );
+
+    // HPゲージ
+    Utility::DrawQuad(
+        hpPos,
+        CVector2D(hpSize.x * hpRate, hpSize.y),
+        CVector4D(0.75f, 0.08f, 0.08f, 1.0f)
+    );
+
+    // HPの数字
+    FONT_T(
+        "下人  " +
+        std::to_string((int)m_hp) +
+        " / " +
+        std::to_string((int)m_max_hp),
+        CVector2D(440, 615),
+        24,
+        CVector4D(1, 1, 1, 1)
+    );
 }
 
 
@@ -688,15 +748,70 @@ void Geninn::Collision(Base* b)
 }
 
 
+
 // ダメージを受ける
-void Geninn::TakeDamage(int damage, int type)
+void Geninn::TakeDamage(int damage, int type, int direction)
 {
+    // すでに死亡していたら何もしない
     if (m_state == eState_Death)
         return;
 
-    if (m_state == eState_Guard)
-        damage *= 0.2f;
 
+    // 無敵時間中ならダメージを受けない
+    if (m_invincible_timer > 0.0f)
+        return;
+
+
+    // ガード中ならガード判定
+    if (m_state == eState_Guard)
+    {
+        bool guardSuccess = false;
+
+        switch (m_direction)
+        {
+        case eDirection_Mae:
+            guardSuccess = (direction == eDirection_Ushiro);
+            break;
+
+        case eDirection_Ushiro:
+            guardSuccess = (direction == eDirection_Mae);
+            break;
+
+        case eDirection_Left:
+            guardSuccess = (direction == eDirection_Right);
+            break;
+
+        case eDirection_Right:
+            guardSuccess = (direction == eDirection_Left);
+            break;
+        }
+
+        // ガード成功
+        if (guardSuccess)
+        {
+            if (type == eDamageType_PSlash)
+            {
+                m_hp = max(m_hp - 4, 0);
+            }
+            else if (type == eDamageType_Arow)
+            {
+                m_hp = max(m_hp - 6, 0);
+            }
+           
+
+            // HPが0になった場合
+            if (m_hp <= 0.0f)
+            {
+                m_hp = 0.0f;
+                m_state = eState_Death;
+            }
+
+            // ガード状態を維持
+            return;
+        }
+    }
+
+    // 通常ダメージ
     m_hp = (std::max)(0.0f, m_hp - damage);
 
     if (m_hp <= 0.0f)
@@ -707,6 +822,7 @@ void Geninn::TakeDamage(int damage, int type)
     else
     {
         m_state = eState_Damage;
+        m_invincible_timer = 0.8f; // 1秒間無敵
     }
 
     m_attack_created = false;

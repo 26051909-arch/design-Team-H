@@ -154,7 +154,10 @@ public:
     void StartBattle();
 
     // プレイヤーから攻撃を受けたとき
-    void TakeDamage(int damage, int type);
+    void TakeDamage(int damage, int type, int direction);
+
+
+    float m_invincible_timer; // 無敵時間
 
     // アニメーションデータ
     static TexAnimData _anim_data[];

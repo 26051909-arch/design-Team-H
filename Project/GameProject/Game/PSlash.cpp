@@ -143,7 +143,7 @@ void PSlash::Collision(Base* b)
     case eType_Geninn:
         if (Geninn* g = dynamic_cast<Geninn*>(b)) {
             if (Base::CollisionRect(this, b)) {
-                g->TakeDamage(7, Geninn::eDamageType_PSlash);
+                g->TakeDamage(7, Geninn::eDamageType_PSlash, m_direction);
                 m_attack = false;
 
             }
