@@ -21,7 +21,7 @@ GRotateSlash::GRotateSlash(const CVector2D& pos, int direction)
     m_speed = 6.0f;
 
     //斬撃消滅までのタイマー
-    m_timer = 120;
+    m_timer = 75;
 
     m_attack = true;
 

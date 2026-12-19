@@ -684,15 +684,16 @@ void Geninn::Draw()
     );
 
     // HPÇÃêîéö
-    FONT_T(
-        "â∫êl  " +
-        std::to_string((int)m_hp) +
-        " / " +
-        std::to_string((int)m_max_hp),
-        CVector2D(440, 615),
-        24,
-        CVector4D(1, 1, 1, 1)
-    );
+    if (FONT_T())
+    {
+        FONT_T()->Draw(
+            440, 825,       //à íu
+            1.0f, 1.0f, 1.0f,
+            "â∫êl  %d / %d",
+            (int)m_hp,
+            (int)m_max_hp
+        );
+    }
 }
 
 

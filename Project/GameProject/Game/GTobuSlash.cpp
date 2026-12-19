@@ -23,7 +23,7 @@ GTobuSlash::GTobuSlash(const CVector2D& pos, int direction) : Base(eType_GTobuSl
     m_speed = 5.0f;
 
     // 生存時間（60フレームで約1秒）
-    m_life_count = 180;
+    m_life_count = 100;
 
     // アニメーション
     m_anim = 0;
