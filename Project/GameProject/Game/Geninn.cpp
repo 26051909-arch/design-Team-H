@@ -4,6 +4,8 @@
 #include"GNormalSlash.h"
 #include"GTobuSlash.h"
 #include"GRotateSlash.h"
+#include"Blood.h"
+#include"GGuard.h"
 
 #include<cmath>
 #include<cstdlib>
@@ -61,6 +63,9 @@ Geninn::Geninn(const CVector2D& pos) :Base(eType_Geninn)
 
     // 移動速度
     m_speed = 9.0f;
+
+
+    m_damage_effect_created = false;
 
     // 通常攻撃の距離
     m_attack_distance = 100.0f;
@@ -546,23 +551,63 @@ void Geninn::StateGuard()
     SetDirectionToPlayer();
     SetGeninnAnimation(GetGuardAnimation());
 
+    // GGuardを取得
+    GGuard* guard = dynamic_cast<GGuard*>(
+        Base::FindObject(eType_GGuard)
+        );
+
+    // GGuardがなければ生成
+    if (guard == nullptr)
+    {
+        guard = new GGuard(m_pos, m_direction);
+    }
+
+    // 位置と向きを更新
+    guard->SetGuardPosition(m_pos, m_direction);
+
+    // 表示する
+    guard->SetVisible(true);
+
     m_guard_timer -= delta_time;
 
     if (m_guard_timer <= 0.0f)
     {
+        guard->SetVisible(false);
+
         m_state = eState_Idle;
         m_action_timer = 0.8f;
     }
 }
 
 
+
 // ダメージ
 void Geninn::StateDamage()
 {
+    // GGuardを非表示にする
+    GGuard* guard = dynamic_cast<GGuard*>(
+        Base::FindObject(eType_GGuard)
+        );
+
+    if (guard != nullptr)
+    {
+        guard->SetVisible(false);
+    }
+
     SetGeninnAnimation(GetDamageAnimation(), false);
 
+    // Bloodを1回だけ生成
+    if (!m_damage_effect_created)
+    {
+        new Blood(m_pos, m_direction);
+        m_damage_effect_created = true;
+    }
+
+    // アニメーション終了
     if (m_img.CheckAnimationEnd())
     {
+        m_damage_effect_created = false;
+
         m_state = eState_Idle;
         m_action_timer = 0.5f;
     }
@@ -812,6 +857,17 @@ void Geninn::TakeDamage(int damage, int type, int direction)
         }
     }
 
+    // GGuardを非表示にする
+    GGuard* guard = dynamic_cast<GGuard*>(
+        Base::FindObject(eType_GGuard)
+        );
+
+    if (guard != nullptr)
+    {
+        guard->SetVisible(false);
+    }
+
+
     // 通常ダメージ
     m_hp = (std::max)(0.0f, m_hp - damage);
 
@@ -826,6 +882,7 @@ void Geninn::TakeDamage(int damage, int type, int direction)
         m_invincible_timer = 0.8f; // 1秒間無敵
     }
 
+    m_damage_effect_created = false;
     m_attack_created = false;
 }
 

@@ -27,6 +27,8 @@
     <ClCompile Include="Game\GNormalSlash.cpp" />
     <ClCompile Include="Game\GTobuSlash.cpp" />
     <ClCompile Include="Game\GRotateSlash.cpp" />
+    <ClCompile Include="Game\PGuard.cpp" />
+    <ClCompile Include="Game\GGuard.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Base\Base.h" />
@@ -55,5 +57,7 @@
     <ClInclude Include="Game\GNormalSlash.h" />
     <ClInclude Include="Game\GTobuSlash.h" />
     <ClInclude Include="Game\GRotateSlash.h" />
+    <ClInclude Include="Game\PGuard.h" />
+    <ClInclude Include="Game\GGuard.h" />
   </ItemGroup>
 </Project>

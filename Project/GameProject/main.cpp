@@ -20,6 +20,8 @@
 #include"Game/Inventory.h"
 #include"Game/Arow.h"
 #include"Game/Splash.h"
+#include"Game/PGuard.h"
+#include"Game/GGuard.h"
 #include"Game/Talk.h"
 #include"Game/Heal.h"
 
@@ -125,6 +127,9 @@ void Init(void)
 	ADD_RESOURCE("GNormalSlash", CImage::CreateImage("Image/Geninn/GNormalSlash.png", GNormalSlash::_anim_data, 96, 96));
 	ADD_RESOURCE("GTobuSlash", CImage::CreateImage("Image/Geninn/GTobuSlash.png", GTobuSlash::_anim_data, 96, 96));
 	ADD_RESOURCE("GRotateSlash", CImage::CreateImage("Image/Geninn/GRotateSlash.png", GRotateSlash::_anim_data, 96, 96));
+	ADD_RESOURCE("PGuard", CImage::CreateImage("Image/Player/PGuard.png", PGuard::_anim_data, 96, 96));
+	ADD_RESOURCE("GGuard", CImage::CreateImage("Image/Geninn/GGuard.png", GGuard::_anim_data, 96, 96));
+
 
 	ADD_RESOURCE("Fire", CImage::CreateImage("Image/Ghost/HinotamaSprite.png", Fire::_anim_data, 128, 128));
 	ADD_RESOURCE("Dorobou", CImage::CreateImage("Image/Dorobou/DorobouSprite.png", DorobouY::_anim_data, 128, 128));

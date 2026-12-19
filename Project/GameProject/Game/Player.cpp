@@ -9,6 +9,7 @@
 #include"Splash.h"
 #include"Arow.h"
 #include"Geninn.h"
+#include "PGuard.h"
 
 
 
@@ -208,6 +209,22 @@ void Player::StateIdle()
 
     //防御
     if (PUSH(CInput::eMouseR)) {
+
+       
+        PGuard* guard = dynamic_cast<PGuard*>(Base::FindObject(eType_PGuard));
+
+        if (guard == nullptr)
+        {
+            guard = new PGuard(m_pos, m_direction);
+        }
+
+        // 現在のプレイヤーの位置と向きを反映
+        guard->SetGuardPosition(m_pos, m_direction);
+
+        // 表示する
+        guard->SetVisible(true);
+        
+
         //防御状態へ移行
         m_state = eState_Gard;
     }
@@ -406,6 +423,16 @@ void Player::StateGard()
     //右クリックを離したら通常状態へ戻る
     if (!HOLD(CInput::eMouseR))
     {
+
+        PGuard* guard = dynamic_cast<PGuard*>(Base::FindObject(eType_PGuard));
+
+        if (guard != nullptr)
+        {
+            guard->SetVisible(false);
+        }
+
+        gird_flag = false;
+
         m_state = eState_Idle;
         return;
     }
@@ -442,6 +469,15 @@ void Player::StateGard()
 void Player::StateDamage()
 {
 
+    // PGuardを非表示にする
+    PGuard* guard = dynamic_cast<PGuard*>(Base::FindObject(eType_PGuard));
+
+    if (guard != nullptr)
+        guard->SetVisible(false);
+
+    gird_flag = false;
+
+
     int anim = -1;
 
     //向きに応じたダメージアニメーション
@@ -473,6 +509,18 @@ void Player::StateDamage()
         {
             new Blood(m_pos, m_direction);
         }
+        else if (m_damageType == eDamageType_GNormalSlash)
+        {
+            new Blood(m_pos, m_direction);
+        }
+        else if (m_damageType == eDamageType_GTobuSlash)
+        {
+            new Blood(m_pos, m_direction);
+        }
+        else if (m_damageType == eDamageType_GRotateSlash)
+        {
+            new Blood(m_pos, m_direction);
+        }
     }
 
     // アニメーションが終了したら状態を切り替える
@@ -481,10 +529,12 @@ void Player::StateDamage()
         // 右クリックを押し続けていたらガード状態へ
         if (PUSH(CInput::eMouseR))
         {
+            
             m_state = eState_Gard;
         }
         else
         {
+
             // 押していなければアイドル状態へ
             m_state = eState_Idle;
         }
@@ -847,18 +897,22 @@ void Player::TakeDamage(float damage, int type, int direction)
             if (type == eDamageType_Fire)
             {
                 m_hp = max(m_hp - 5, 0);
+                new Blood(m_pos, m_direction);
             }
             else if (type == eDamageType_DSlash)
             {
                 m_hp = max(m_hp - 1, 0);
+                new Blood(m_pos, m_direction);
             }
             else if (type == eDamageType_GNormalSlash)
             {
                 m_hp = max(m_hp - 2, 0);
+                new Blood(m_pos, m_direction);
             }
             else if (type == eDamageType_GTobuSlash)
             {
                 m_hp = max(m_hp - 2, 0);
+                new Blood(m_pos, m_direction);
             }
 
             if (m_hp <= 0)

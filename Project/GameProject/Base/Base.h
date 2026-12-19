@@ -26,6 +26,8 @@ enum {
     eType_Hair,
     eType_Menou,
     eType_Blood,
+    eType_PGuard,
+    eType_GGuard,
     eType_Arow,
     eType_Splash,
     eType_Heal,

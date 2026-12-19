@@ -133,7 +133,7 @@ private:
     // 次の行動を決める
     void SelectNextAction();
 
-    
+    bool m_damage_effect_created;
 
 public:
 
@@ -155,7 +155,7 @@ public:
 
     // プレイヤーから攻撃を受けたとき
     void TakeDamage(int damage, int type, int direction);
-
+    
 
     float m_invincible_timer; // 無敵時間
 
