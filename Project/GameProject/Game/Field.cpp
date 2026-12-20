@@ -513,11 +513,11 @@ void Field::Update() {
             g_stage1MenouCreated = true;
         }*/
 
-        if (!g_stage1GeninnCreated)
+       /* if (!g_stage1GeninnCreated)
         {
             new Geninn(CVector2D(300, 300));
             g_stage1GeninnCreated = true;
-        }
+        }*/
     }
 
 

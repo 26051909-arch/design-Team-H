@@ -223,34 +223,49 @@ void Trader::Draw()
             (SCREEN_HEIGHT - winSize.y) / 2.0f
         );
 
+        
         // 背景と外枠
-        Utility::DrawQuad(winPos, winSize, CVector4D(0.05f, 0.05f, 0.12f, 0.92f));
-        Utility::DrawQuad(winPos, CVector2D(winSize.x, 4), CVector4D(0.9f, 0.75f, 0.2f, 1.0f));
-        Utility::DrawQuad(winPos, CVector2D(4, winSize.y), CVector4D(0.9f, 0.75f, 0.2f, 1.0f));
-        Utility::DrawQuad(CVector2D(winPos.x, winPos.y + winSize.y - 4), CVector2D(winSize.x, 4), CVector4D(0.9f, 0.75f, 0.2f, 1.0f));
-        Utility::DrawQuad(CVector2D(winPos.x + winSize.x - 4, winPos.y), CVector2D(4, winSize.y), CVector4D(0.9f, 0.75f, 0.2f, 1.0f));
+        Utility::DrawQuad(winPos, winSize,
+            CVector4D(0.10f, 0.20f, 0.24f, 0.96f));
 
-        if (FONT("MyFont")) {
-            FONT("MyFont")->Draw((int)winPos.x + 340, (int)winPos.y + 25, 1.0f, 0.85f, 0.2f, "=== ITEM SHOP ===");
+        // 外枠は落ち着いた金色
+        Utility::DrawQuad(winPos, CVector2D(winSize.x, 4),
+            CVector4D(0.85f, 0.68f, 0.35f, 1.0f));
+
+        Utility::DrawQuad(winPos, CVector2D(4, winSize.y),
+            CVector4D(0.85f, 0.68f, 0.35f, 1.0f));
+
+        Utility::DrawQuad(
+            CVector2D(winPos.x, winPos.y + winSize.y - 4),
+            CVector2D(winSize.x, 4),
+            CVector4D(0.85f, 0.68f, 0.35f, 1.0f));
+
+        Utility::DrawQuad(
+            CVector2D(winPos.x + winSize.x - 4, winPos.y),
+            CVector2D(4, winSize.y),
+            CVector4D(0.85f, 0.68f, 0.35f, 1.0f));
+
+        if (FONT("MyFont36")) {
+            FONT("MyFont36")->Draw((int)winPos.x + 340, (int)winPos.y + 45, 6.0f, 5.85f, 0.2f, "===　商人　===");
         }
 
         // プレイヤーを取得（所持金表示・購入可否判定で共通使用）
         Player* player = dynamic_cast<Player*>(Base::FindObject(eType_Player));
 
         // PLAYER枠
-        CVector2D pBoxPos(winPos.x + 30, winPos.y + 80);
-        CVector2D pBoxSize(180, 360);
+        CVector2D pBoxPos(winPos.x + 30, winPos.y + 190);
+        CVector2D pBoxSize(180, 160);
         Utility::DrawQuad(pBoxPos, pBoxSize, CVector4D(0.1f, 0.14f, 0.22f, 0.85f));
 
-        if (FONT("MyFont")) {
-            FONT("MyFont")->Draw((int)pBoxPos.x + 35, (int)pBoxPos.y + 20, 0.7f, 0.9f, 1.0f, "[ PLAYER ]");
+        if (FONT("MyFont36")) {
+           // FONT("MyFont")->Draw((int)pBoxPos.x + 35, (int)pBoxPos.y + 20, 0.7f, 0.9f, 1.0f, "[ PLAYER ]");
 
             if (player) {
-                FONT("MyFont")->Draw(
-                    (int)pBoxPos.x + 20,
-                    (int)pBoxPos.y + 280,
-                    1.0f, 0.9f, 0.3f,
-                    "瑪瑙: %d", player->GetMenou()
+                FONT("MyFont36")->Draw(
+                    (int)pBoxPos.x + 38,
+                    (int)pBoxPos.y + 95,
+                    2.5f, 2.5f, 0.3f,
+                    "瑪瑙: %dコ", player->GetMenou()
                 );
 
                 // 消費した瑪瑙（-Y）を上に浮かび上がらせてフェードアウト
@@ -262,9 +277,9 @@ void Trader::Draw()
                     float g = 0.20f + (0.14f - 0.20f) * progress;
                     float b = 0.20f + (0.22f - 0.20f) * progress;
 
-                    FONT("MyFont")->Draw(
-                        (int)pBoxPos.x + 70,
-                        (int)(pBoxPos.y + 255 - offsetY),
+                    FONT("MyFont36")->Draw(
+                        (int)pBoxPos.x + 90,
+                        (int)(pBoxPos.y + 70 - offsetY),
                         r, g, b,
                         "-%d", m_spend_amount
                     );
@@ -277,14 +292,14 @@ void Trader::Draw()
         m_player_portrait.Draw();*/
 
         // TRADER枠
-        CVector2D tBoxPos(winPos.x + winSize.x - 210, winPos.y + 80);
+        /*CVector2D tBoxPos(winPos.x + winSize.x - 210, winPos.y + 80);
         CVector2D tBoxSize(180, 360);
-        Utility::DrawQuad(tBoxPos, tBoxSize, CVector4D(0.1f, 0.14f, 0.22f, 0.85f));
+        Utility::DrawQuad(tBoxPos, tBoxSize, CVector4D(0.1f, 0.14f, 0.22f, 0.85f));*/
 
-        if (FONT("MyFont")) {
+        /*if (FONT("MyFont")) {
             FONT("MyFont")->Draw((int)tBoxPos.x + 35, (int)tBoxPos.y + 20, 1.0f, 0.85f, 0.2f, "[ TRADER ]");
             FONT("MyFont")->Draw((int)tBoxPos.x + 25, (int)tBoxPos.y + 280, 0.8f, 0.8f, 0.8f, "Welcome!");
-        }
+        }*/
         // 商人のキャラ絵
         /*m_trader_portrait.SetSize(128, 128);
         m_trader_portrait.SetPos(tBoxPos.x + 26, tBoxPos.y + 75);
