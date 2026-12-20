@@ -43,23 +43,182 @@ TexAnimData Talk::_genin_anim_data[] = {
 };
 
 
+//コンストラクタ
 Talk::Talk(const std::vector<TalkData>& list, int partner)
     : Base(eType_Talk)
 {
 
-    m_font = GET_RESOURCE("MyFont", CFont);
+    m_font = GET_RESOURCE("MyFont36", CFont);
+    m_player_stand = COPY_RESOURCE("Stand_Player", CImage);
+    m_trader_stand = COPY_RESOURCE("Stand_Trader", CImage);
+    m_genin_stand = COPY_RESOURCE("Stand_Genin", CImage);
+    m_fukidashi = COPY_RESOURCE("Fukidashi", CImage);
 
+
+    // 初期アニメーションは「口閉じ(eAnimIdle)」にしておく
+    m_player_stand.ChangeAnimation(eAnimIdle, true);
+    m_trader_stand.ChangeAnimation(eAnimIdle, true);
+    m_genin_stand.ChangeAnimation(eAnimIdle, true);
+
+
+    // 立ち絵のサイズ設定（実際の画像サイズに合わせて調整してください）
+    m_player_stand.SetSize(400, 600);
+    m_trader_stand.SetSize(400, 600);
+    m_genin_stand.SetSize(400, 600);
+
+    // 吹き出しのサイズ設定
+    m_fukidashi.SetSize(900, 260);
+
+    m_partner = partner;
+    m_talk_list = list;
+    m_index = 0;
+    m_disp_len = 0;
+    m_timer = 0;
+
+
+    // 最初のセリフをセット
+    if (!m_talk_list.empty()) {
+        m_full_text = m_talk_list[0].text;
+    }
+    else {
+        SetKill();
+    }
 }
+
+
+
 
 void Talk::Update()
 {
+    if (m_talk_list.empty()) return;
 
+
+    // Zキー（eButton1）が押されたとき
+    if (PUSH(CInput::eButton1)) {
+        // 1. 文字がまだ途中なら一気に最後まで表示（スキップ）
+        if (m_disp_len < (int)m_full_text.length()) {
+            m_disp_len = (int)m_full_text.length();
+        }
+        // 2. 最後まで出ていれば次のセリフへ
+        else {
+            m_index++;
+            if (m_index < (int)m_talk_list.size()) {
+                m_full_text = m_talk_list[m_index].text;
+                m_disp_len = 0;
+                m_timer = 0;
+            }
+            // 全ての会話が終わったらこのオブジェクトを削除
+            else {
+                SetKill();
+                return;
+            }
+        }
+    }
+
+
+    // 1文字ずつ流す処理（2バイト文字＝Shift-JIS想定）
+    if (m_disp_len < (int)m_full_text.length()) {
+        if (++m_timer >= 3) {
+            m_timer = 0;
+            m_disp_len += 2;
+            if (m_disp_len > (int)m_full_text.length()) {
+                m_disp_len = (int)m_full_text.length();
+            }
+        }
+    }
+
+    // ★「文字が流れている最中」かつ「自分が話者」のときだけ口パクさせる
+    bool is_talking = (m_disp_len < (int)m_full_text.length());
+    int  speaker = m_talk_list[m_index].speaker;
+
+
+    // 主人公の口パク判定・更新
+    if (speaker == eSpeaker_Player && is_talking) {
+        m_player_stand.ChangeAnimation(eAnimTalk, true);
+    }
+    else {
+        m_player_stand.ChangeAnimation(eAnimIdle, true);
+    }
+    m_player_stand.UpdateAnimation();
+
+
+    // 商人の口パク判定・更新
+    if (m_partner == ePartner_Trader) {
+        if (speaker == eSpeaker_Trader && is_talking) {
+            m_trader_stand.ChangeAnimation(eAnimTalk, true);
+        }
+        else {
+            m_trader_stand.ChangeAnimation(eAnimIdle, true);
+        }
+        m_trader_stand.UpdateAnimation();
+    }
+
+
+    // 下人の口パク判定・更新
+    if (m_partner == ePartner_Genin) {
+        if (speaker == eSpeaker_Genin && is_talking) {
+            m_genin_stand.ChangeAnimation(eAnimTalk, true);
+        }
+        else {
+            m_genin_stand.ChangeAnimation(eAnimIdle, true);
+        }
+        m_genin_stand.UpdateAnimation();
+    }
 
 }
 
 
 void Talk::Draw()
 {
+    if (m_talk_list.empty() || m_index >= (int)m_talk_list.size()) return;
 
+    TalkData cur = m_talk_list[m_index];
+
+    // 1. 立ち絵の描画（喋っている側を明るく、相手を少し暗く）
+    float p_col = (cur.speaker == eSpeaker_Player) ? 1.0f : 0.5f;
+    m_player_stand.SetPos(100, 350);
+    m_player_stand.SetColor(p_col, p_col, p_col, 1.0f);
+    m_player_stand.Draw();
+
+
+    if (m_partner == ePartner_Trader) {
+        float t_col = (cur.speaker == eSpeaker_Trader) ? 1.0f : 0.5f;
+        m_trader_stand.SetPos(1420, 350);
+        m_trader_stand.SetColor(t_col, t_col, t_col, 1.0f);
+        m_trader_stand.Draw();
+    }
+    else if (m_partner == ePartner_Genin) {
+        float g_col = (cur.speaker == eSpeaker_Genin) ? 1.0f : 0.5f;
+        m_genin_stand.SetPos(1420, 350);
+        m_genin_stand.SetColor(g_col, g_col, g_col, 1.0f);
+        m_genin_stand.Draw();
+    }
+
+
+    // 2. 吹き出しの描画（主人公は右向き、相手は左右反転）
+    bool flip = (cur.speaker != eSpeaker_Player);
+    float fukidashi_x = flip ? 540.0f : 480.0f;
+    float fukidashi_y = 650.0f;
+
+    m_fukidashi.SetPos(fukidashi_x, fukidashi_y);
+    m_fukidashi.SetFlipH(flip);
+    m_fukidashi.Draw();
+
+
+    // 3. 吹き出しの上の名前 ＆ 吹き出し内のセリフ描画
+    if (FONT("MyFont36")) {
+        const char* name = "主人公";
+        if (cur.speaker == eSpeaker_Trader) name = "商人";
+        if (cur.speaker == eSpeaker_Genin)  name = "下人";
+
+        FONT("MyFont36")->Draw((int)fukidashi_x + 60, (int)fukidashi_y - 40, 1.0f, 1.0f, 0.2f, "%s", name);
+
+        std::string sub = m_full_text.substr(0, m_disp_len);
+        FONT("MyFont36")->Draw((int)fukidashi_x + 80, (int)fukidashi_y + 70, 0.0f, 0.0f, 0.0f, "%s", sub.c_str());
+
+        if (m_disp_len >= (int)m_full_text.length()) {
+            FONT("MyFont36")->Draw((int)fukidashi_x + 700, (int)fukidashi_y + 200, 0.3f, 0.3f, 0.3f, "▼[Z]");
+        }
+    }
 
 }
