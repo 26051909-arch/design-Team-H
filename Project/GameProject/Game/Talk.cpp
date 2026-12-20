@@ -37,7 +37,7 @@ static TexAnim _genin_talk[] = {
     { 0, 6 },
     { 1, 6 },
 };
-TexAnimData Talk::_geninn_anim_data[] = {
+TexAnimData Talk::_genin_anim_data[] = {
     ANIMDATA(_genin_idle),
     ANIMDATA(_genin_talk),
 };

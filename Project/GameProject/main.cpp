@@ -163,9 +163,13 @@ void Init(void)
 
 
 
+	//会話用アニメーション
+	ADD_RESOURCE("Stand_Player", CImage::CreateImage("Image/Player/PlayerKaiwa.png", Talk::_player_anim_data, 925, 1766));
+	ADD_RESOURCE("Stand_Trader", CImage::CreateImage("Image/Shouninn/ShouninnKaiwa.png", Talk::_trader_anim_data, 220, 132));
+	ADD_RESOURCE("Stand_Genin", CImage::CreateImage("Image/Geninn/GeninnKaiwa.png", Talk::_genin_anim_data, 220, 132));
 
-
-
+	//会話用吹き出し
+	ADD_RESOURCE("Fukidashi", CImage::CreateImage("Image/UI/Fukidashi.png"));
 
 
 

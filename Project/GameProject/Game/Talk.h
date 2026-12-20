@@ -36,8 +36,8 @@ private:
 
 
     CImage m_player_stand;      //ålŒö‚Ì—§‚¿ŠG
-    CImage m_trader_stand;      //¤l‚Ì—§‚¿ŠG
-    CImage m_geninn_stand;      //‰ºl‚Ì—§‚¿ŠG
+    CImage m_trader_stand;      //¤l‚ÌŠG
+    CImage m_genin_stand;      //‰ºl‚ÌŠG
 
     CImage m_fukidashi;         //‚«o‚µ
 
@@ -64,6 +64,6 @@ public:
 
     static TexAnimData _player_anim_data[];
     static TexAnimData _trader_anim_data[];
-    static TexAnimData _geninn_anim_data[];
+    static TexAnimData _genin_anim_data[];
 
 };
