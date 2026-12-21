@@ -45,13 +45,17 @@ private:
     int         m_disp_len;            // 現在表示している文字の長さ
     int         m_timer;               // 文字送りのタイマー
 
+
+    bool m_open_shop_after;
+
+
 public:
     /// <summary>
     /// コンストラクタ
     /// </summary>
     /// <param name="list">流したい会話データのリスト</param>
     /// <param name="partner">右側に立たせる相手（省略するとひとりごと）</param>
-    Talk(const std::vector<TalkData>& list, int partner = ePartner_None);
+    Talk(const std::vector<TalkData>& list, int partner = ePartner_None, bool openShopAfter = false);
 
     void Update();
     void Draw();

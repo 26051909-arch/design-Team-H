@@ -1,4 +1,5 @@
 #include"Talk.h"
+#include"Trader.h"
 
 
 // 【主人公】口閉じ・口パク
@@ -44,9 +45,11 @@ TexAnimData Talk::_genin_anim_data[] = {
 
 
 //コンストラクタ
-Talk::Talk(const std::vector<TalkData>& list, int partner)
+Talk::Talk(const std::vector<TalkData>& list, int partner, bool openShopAfter)
     : Base(eType_Talk)
 {
+
+    m_open_shop_after = openShopAfter;
 
     m_font = GET_RESOURCE("MyFont36", CFont);
     m_player_stand = COPY_RESOURCE("Stand_Player", CImage);
@@ -63,8 +66,8 @@ Talk::Talk(const std::vector<TalkData>& list, int partner)
 
     // 立ち絵のサイズ設定（実際の画像サイズに合わせて調整してください）
     m_player_stand.SetSize(400, 800);
-    m_trader_stand.SetSize(400, 600);
-    m_genin_stand.SetSize(400, 600);
+    m_trader_stand.SetSize(320, 200);
+    m_genin_stand.SetSize(320, 200);
 
     // 吹き出しのサイズ設定
     m_fukidashi.SetSize(900, 260);
@@ -109,6 +112,17 @@ void Talk::Update()
             }
             // 全ての会話が終わったらこのオブジェクトを削除
             else {
+
+                // 商人との会話が終わったらショップを開く
+                if (m_open_shop_after) {
+                    Trader* trader =
+                        dynamic_cast<Trader*>(Base::FindObject(eType_Trader));
+
+                    if (trader) {
+                        trader->OpenShop();
+                    }
+                }
+
                 SetKill();
                 return;
             }
@@ -183,13 +197,13 @@ void Talk::Draw()
 
     if (m_partner == ePartner_Trader) {
         float t_col = (cur.speaker == eSpeaker_Trader) ? 1.0f : 0.5f;
-        m_trader_stand.SetPos(1420, 350);
+        m_trader_stand.SetPos(1450, 700);
         m_trader_stand.SetColor(t_col, t_col, t_col, 1.0f);
         m_trader_stand.Draw();
     }
     else if (m_partner == ePartner_Genin) {
         float g_col = (cur.speaker == eSpeaker_Genin) ? 1.0f : 0.5f;
-        m_genin_stand.SetPos(1420, 350);
+        m_genin_stand.SetPos(1450, 700);
         m_genin_stand.SetColor(g_col, g_col, g_col, 1.0f);
         m_genin_stand.Draw();
     }

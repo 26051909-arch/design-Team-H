@@ -126,6 +126,14 @@ public:
 		return true;
 	}
 
+	bool HasTalkedToTrader() const {
+		return m_traderTalkPlayed;
+	}
+
+	void SetTalkedToTrader() {
+		m_traderTalkPlayed = true;
+	}
+
 
 	//HP‰ñ•œˆ—
 	bool Heal(float amount);
@@ -156,6 +164,9 @@ public:
 	bool m_stage3TalkPlayed;
 	bool m_stage4TalkPlayed;
 
+
+	// ¤l‚Æ‰ï˜b‚µ‚½‚±‚Æ‚ª‚ ‚é‚©
+	bool m_traderTalkPlayed;
 
 	//ƒƒmƒE‚ğ‰‚ß‚ÄE‚Á‚½‚©‚Ç‚¤‚©
 	bool m_menou_get;

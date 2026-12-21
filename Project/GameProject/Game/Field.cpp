@@ -433,6 +433,9 @@ static int mazeData999[MAP_HEIGHT][MAP_WIDTH] = {
 
 int g_currentStage = 1;
 
+// 商人の部屋に入った回数
+int g_traderRoomEnterCount = 0;
+
 int GetMapTile(int stage, int row, int col) {
     if (row < 0 || row >= MAP_HEIGHT || col < 0 || col >= MAP_WIDTH) return 1;
 
@@ -580,6 +583,10 @@ void Field::Update() {
     if (g_currentStage == 5) {
         // ★ ステージ5に入ったら1体だけ商人を作成
         if (!m_stage5CharacterCreated) {
+
+            // 商人の部屋に入った回数を増やす
+            g_traderRoomEnterCount++;
+
 
             new Trader(CVector2D(900, 190));
             m_stage5CharacterCreated = true;

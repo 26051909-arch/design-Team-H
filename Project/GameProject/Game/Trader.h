@@ -30,6 +30,8 @@ public:
 	void Draw();
 	void Collision(Base* b);
 
+	void OpenShop();
+
 	bool IsShopOpen()const {
 		return m_is_shop_open;
 	}

@@ -65,6 +65,10 @@ Player::Player(const CVector2D& pos, int direction) : Base(eType_Player)
     m_stage4TalkPlayed = false;
 
 
+
+    //商人と会話したことあるか
+    m_traderTalkPlayed = false;
+
     //メノウとったかの確認
     m_menou_get = false;
 

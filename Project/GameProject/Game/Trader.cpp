@@ -2,6 +2,9 @@
 #include "../Base/Base.h"
 #include "Inventory.h"
 #include"Player.h"
+#include"Talk.h"
+#include"Field.h"
+#include<vector>
 
 // 他のファイル（Field.cppなど）で定義されているステージ番号を参照
 extern int g_currentStage;
@@ -96,14 +99,45 @@ void Trader::Update()
         m_is_near = false;
     }
 
-    // 2. Zキーでショップ開閉
-    if (PUSH(CInput::eButton1)) {
-        if (m_is_shop_open) {
-            m_is_shop_open = false; // 開いている時は閉じる
+
+    // 会話中は商人の操作を停止
+    if (Base::FindObject(eType_Talk) != nullptr) {
+        return;
+    }
+
+    // プレイヤーが近くにいて、Zキーが押されたら会話開始
+    if (!m_is_shop_open && m_is_near &&
+        PUSH(CInput::eButton1)) {
+
+        std::vector<TalkData> talkList;
+
+        if (g_traderRoomEnterCount == 1) {
+
+            // 初めて商人の部屋に来たとき
+            talkList = {
+               /* {eSpeaker_Trader, "おや、旅の者か。"},
+                { eSpeaker_Player, "ここで何か売っているのか？" },
+                { eSpeaker_Trader, "ああ。必要なものがあれば見ていくといい。" },*/
+            };
+
         }
-        else if (m_is_near) {
-            m_is_shop_open = true;  // 近くにいる時は開く
+        else {
+
+            // 2回目以降に商人の部屋に来たとき
+            talkList = {
+               /* {eSpeaker_Trader, "おや、また来たのか。"},
+                { eSpeaker_Player, "また必要なものがあってな。" },
+                { eSpeaker_Trader, "そうか。ゆっくり見ていくといい。" },*/
+            };
         }
+
+        new Talk(talkList, ePartner_Trader, true);
+    }
+
+
+    // 2. Zキーでショップを閉じる
+    if (m_is_shop_open && PUSH(CInput::eButton1)) {
+        m_is_shop_open = false;
     }
 
     // 3. マウスの選択 ＆ 左クリックで購入
@@ -406,6 +440,13 @@ void Trader::Draw()
         }
     }
 }
+
+
+void Trader::OpenShop()
+{
+    m_is_shop_open = true;
+}
+
 
 void Trader::Collision(Base* b)
 {
