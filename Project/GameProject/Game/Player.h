@@ -151,6 +151,15 @@ public:
 	//ガードしているか
 	bool gird_flag;
 
+	// ステージの会話を再生したか
+	bool m_stage2TalkPlayed;
+	bool m_stage3TalkPlayed;
+	bool m_stage4TalkPlayed;
+
+
+	//メノウを初めて拾ったかどうか
+	bool m_menou_get;
+
 	float m_damage_timer = 0.0f;
 
 	//過去の位置

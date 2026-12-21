@@ -10,6 +10,7 @@
 #include"Arow.h"
 #include"Geninn.h"
 #include "PGuard.h"
+#include"Talk.h"
 
 
 
@@ -58,6 +59,14 @@ Player::Player(const CVector2D& pos, int direction) : Base(eType_Player)
 
     m_invincibleTimer = 0;
 
+    //ステージ別会話シーンの初期化
+    m_stage2TalkPlayed = false;
+    m_stage3TalkPlayed = false;
+    m_stage4TalkPlayed = false;
+
+
+    //メノウとったかの確認
+    m_menou_get = false;
 
     //ガードフラグ
     gird_flag = false;
@@ -611,6 +620,12 @@ void Player::StateDown()
 void Player::Update()
 {
 
+    // 会話中はプレイヤーの操作を停止
+    if (Base::FindObject(eType_Talk) != nullptr) {
+        return;
+    }
+
+
 
     // ショップが開いている間は操作・移動をストップする
     Trader* trader = dynamic_cast<Trader*>(Base::FindObject(eType_Trader));
@@ -1024,7 +1039,23 @@ void Player::Collision(Base* b) {
                 // ステージ 1
                 // --------------------------------------------------
             case 1:
-                if (tip == 7) Warp(2, 9.5f, 10.0f); // 2へ（下ドア前）
+                if (tip == 7) {
+                    Warp(2, 9.5f, 10.0f); // 2へ（下ドア前）
+
+                    // ステージ2に初めて入ったときだけ会話を再生
+                    if (!m_stage2TalkPlayed) {
+                        std::vector<TalkData> talkList = {
+                            { eSpeaker_Player, "？" },
+                            { eSpeaker_Player, "何だろ…あれ" },
+                          //  { eSpeaker_Player, "とにかく、先へ進んでみるか。" },
+                        };
+
+                        new Talk(talkList, ePartner_None);
+
+                        m_stage2TalkPlayed = true;
+                    }
+                }
+
                 break;
 
                 // --------------------------------------------------
@@ -1032,7 +1063,23 @@ void Player::Collision(Base* b) {
                 // --------------------------------------------------
             case 2:
                 if (tip == 8) Warp(1, 10.5f, 2.5f); // 1へ（上ドア前）
-                if (tip == 7) Warp(3, 9.5f, 11.0f); // 3へ（下ドア前）
+                if (tip == 7) {
+                    Warp(3, 9.5f, 11.0f); // 3へ（下ドア前）
+
+                    // ステージ3に初めて入ったときだけ会話を再生
+                    if (!m_stage3TalkPlayed) {
+                        std::vector<TalkData> talkList = {
+                            { eSpeaker_Player, "あの人、浮いてる？" },
+                            { eSpeaker_Player, "不気味…気づかれないようにしよ" },
+
+                        };
+
+                        new Talk(talkList, ePartner_None);
+
+                        m_stage3TalkPlayed = true;
+                    }
+
+                }
                 break;
 
                 // --------------------------------------------------
@@ -1040,7 +1087,26 @@ void Player::Collision(Base* b) {
                 // --------------------------------------------------
             case 3:
                 if (tip == 8)  Warp(2, 9.5f, 2.5f);  // 2へ（上ドア前）
-                if (tip == 10) Warp(4, 13.0f, 6.9f); // 4へ（右端）
+                if (tip == 10) {
+                    Warp(4, 13.0f, 6.9f); // 4へ（右端）
+
+
+                    // ステージ4に初めて入ったときだけ会話を再生
+                    if (!m_stage4TalkPlayed) {
+                        std::vector<TalkData> talkList = {
+                            { eSpeaker_Player, "…！" },
+                            { eSpeaker_Player, "ここにも追剥がいる" },
+                            { eSpeaker_Player, "見つかると危険かも" },
+
+
+                        };
+
+                        new Talk(talkList, ePartner_None);
+
+                        m_stage4TalkPlayed = true;
+                    }
+
+                }
                 break;
 
                 // --------------------------------------------------
@@ -1225,7 +1291,7 @@ void Player::Collision(Base* b) {
     case eType_Hair:
         if (Base::CollisionRect(this, b)) {
             m_pos = m_pos_old;
-            m_hair_count += 1;
+            
 
             Inventory* inventory =
                 dynamic_cast<Inventory*>(Base::FindObject(eType_UI));
@@ -1254,6 +1320,19 @@ void Player::Collision(Base* b) {
            
 
             b->SetKill();
+            
+
+            // メノウを初めて拾ったときだけ再生
+            if (!m_menou_get) {
+                std::vector<TalkData> talkList = {
+                    { eSpeaker_Player, "綺麗…石かな？" },
+
+                };
+
+                new Talk(talkList, ePartner_None);
+
+                m_menou_get = true;
+            }
         }
         break;
 

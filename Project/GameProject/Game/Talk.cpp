@@ -6,8 +6,8 @@ static TexAnim _player_idle[] = {
     { 0, 10 }, // 0番: 口を閉じた絵
 };
 static TexAnim _player_talk[] = {
-    { 0, 6 },  // 0番: 口閉じ（6フレーム）
-    { 1, 6 },  // 1番: 口開き（6フレーム）
+    { 0, 4 },  // 0番: 口閉じ（4フレーム）
+    { 1, 4 },  // 1番: 口開き（4フレーム）
 };
 TexAnimData Talk::_player_anim_data[] = {
     ANIMDATA(_player_idle), // eAnimIdle (0)
@@ -62,7 +62,7 @@ Talk::Talk(const std::vector<TalkData>& list, int partner)
 
 
     // 立ち絵のサイズ設定（実際の画像サイズに合わせて調整してください）
-    m_player_stand.SetSize(400, 600);
+    m_player_stand.SetSize(400, 800);
     m_trader_stand.SetSize(400, 600);
     m_genin_stand.SetSize(400, 600);
 
@@ -176,7 +176,7 @@ void Talk::Draw()
 
     // 1. 立ち絵の描画（喋っている側を明るく、相手を少し暗く）
     float p_col = (cur.speaker == eSpeaker_Player) ? 1.0f : 0.5f;
-    m_player_stand.SetPos(100, 350);
+    m_player_stand.SetPos(100, 550);
     m_player_stand.SetColor(p_col, p_col, p_col, 1.0f);
     m_player_stand.Draw();
 
@@ -198,7 +198,7 @@ void Talk::Draw()
     // 2. 吹き出しの描画（主人公は右向き、相手は左右反転）
     bool flip = (cur.speaker != eSpeaker_Player);
     float fukidashi_x = flip ? 540.0f : 480.0f;
-    float fukidashi_y = 650.0f;
+    float fukidashi_y = 750.0f;
 
     m_fukidashi.SetPos(fukidashi_x, fukidashi_y);
     m_fukidashi.SetFlipH(flip);
@@ -207,11 +207,11 @@ void Talk::Draw()
 
     // 3. 吹き出しの上の名前 ＆ 吹き出し内のセリフ描画
     if (FONT("MyFont36")) {
-        const char* name = "主人公";
+        const char* name = "少女";
         if (cur.speaker == eSpeaker_Trader) name = "商人";
         if (cur.speaker == eSpeaker_Genin)  name = "下人";
 
-        FONT("MyFont36")->Draw((int)fukidashi_x + 60, (int)fukidashi_y - 40, 1.0f, 1.0f, 0.2f, "%s", name);
+        FONT("MyFont36")->Draw((int)fukidashi_x + 60, (int)fukidashi_y - 10, 1.0f, 1.0f, 0.2f, "%s", name);
 
         std::string sub = m_full_text.substr(0, m_disp_len);
         FONT("MyFont36")->Draw((int)fukidashi_x + 80, (int)fukidashi_y + 70, 0.0f, 0.0f, 0.0f, "%s", sub.c_str());
