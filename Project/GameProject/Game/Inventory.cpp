@@ -193,10 +193,10 @@ void Inventory::Draw()
 
 
         // 一度も入手していないアイテムは表示しない
-        /*if (i != eItem_Hasami) {
+        if (i != eItem_Hasami) {
            
             // 瑪瑙と髪はPlayer側の所持数で判定
-            if (i == eItem_Menou || i == eItem_Hair) {
+            /*if (i == eItem_Menou || i == eItem_Hair) {
                 if (itemCount <= 0 && !m_item_discovered[i]) {
                     continue;
                 }
@@ -205,8 +205,8 @@ void Inventory::Draw()
                 if (!m_item_discovered[i]) {
                     continue;
                 }
-            }
-        }*/
+            }*/
+        }
 
 
         // 一度も入手していないアイテムは表示しない

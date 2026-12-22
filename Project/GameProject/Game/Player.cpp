@@ -1305,7 +1305,7 @@ void Player::Collision(Base* b) {
     case eType_Hair:
         if (Base::CollisionRect(this, b)) {
             m_pos = m_pos_old;
-            
+            m_hair_count += 1;
 
             Inventory* inventory =
                 dynamic_cast<Inventory*>(Base::FindObject(eType_UI));
