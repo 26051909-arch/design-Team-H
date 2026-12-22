@@ -115,9 +115,9 @@ void Trader::Update()
 
             // 初めて商人の部屋に来たとき
             talkList = {
-               /* {eSpeaker_Trader, "おや、旅の者か。"},
+                {eSpeaker_Trader, "おや、旅の者か。"},
                 { eSpeaker_Player, "ここで何か売っているのか？" },
-                { eSpeaker_Trader, "ああ。必要なものがあれば見ていくといい。" },*/
+                { eSpeaker_Trader, "ああ。必要なものがあれば見ていくといい。" },
             };
 
         }
@@ -125,9 +125,9 @@ void Trader::Update()
 
             // 2回目以降に商人の部屋に来たとき
             talkList = {
-               /* {eSpeaker_Trader, "おや、また来たのか。"},
+                {eSpeaker_Trader, "おや、また来たのか。"},
                 { eSpeaker_Player, "また必要なものがあってな。" },
-                { eSpeaker_Trader, "そうか。ゆっくり見ていくといい。" },*/
+                { eSpeaker_Trader, "そうか。ゆっくり見ていくといい。" },
             };
         }
 
