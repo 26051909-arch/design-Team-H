@@ -516,11 +516,7 @@ void Field::Update() {
             g_stage1MenouCreated = true;
         }*/
 
-       /* if (!g_stage1GeninnCreated)
-        {
-            new Geninn(CVector2D(300, 300));
-            g_stage1GeninnCreated = true;
-        }*/
+
     }
 
 
@@ -1058,52 +1054,63 @@ void Field::Update() {
  
 
     //ステージ211 担当汲田　右上
-   if (g_currentStage == 211) {
+    if (g_currentStage == 211) {
 
-            //幽霊Y(横移動)
+        //幽霊Y(横移動)
 
-            if (!g_stage211GhostYCreated) {
-                new GhostY(CVector2D(400, 880), GhostY::eDirection_Right);
-                new GhostY(CVector2D(960, 920), GhostY::eDirection_Right);
-                g_stage211GhostYCreated = true;
-            }
-
-
-
-            //泥棒Y
-            if (!g_stage211DorobouYCreated) {
-                new DorobouY(CVector2D(540, 180), DorobouY::eDirection_Left);
-                new DorobouY(CVector2D(540, 270), DorobouY::eDirection_Left);
-                new DorobouY(CVector2D(1640, 460), DorobouY::eDirection_Right);
-                new DorobouY(CVector2D(1640, 735), DorobouY::eDirection_Left);
-                g_stage211DorobouYCreated = true;
-            }
+        if (!g_stage211GhostYCreated) {
+            new GhostY(CVector2D(400, 880), GhostY::eDirection_Right);
+            new GhostY(CVector2D(960, 920), GhostY::eDirection_Right);
+            g_stage211GhostYCreated = true;
+        }
 
 
-            //骨
-            if (!g_stage211BornCreated) {
-                new Born(CVector2D(420, 690));
+
+        //泥棒Y
+        if (!g_stage211DorobouYCreated) {
+            new DorobouY(CVector2D(540, 180), DorobouY::eDirection_Left);
+            new DorobouY(CVector2D(540, 270), DorobouY::eDirection_Left);
+            new DorobouY(CVector2D(1640, 460), DorobouY::eDirection_Right);
+            new DorobouY(CVector2D(1640, 735), DorobouY::eDirection_Left);
+            g_stage211DorobouYCreated = true;
+        }
 
 
-                new Born(CVector2D(1640, 540));
+        //骨
+        if (!g_stage211BornCreated) {
+            new Born(CVector2D(420, 690));
 
 
-                g_stage211BornCreated = true;
-            }
+            new Born(CVector2D(1640, 540));
 
 
-            //メノウ
-            if (!g_stage211MenouCreated) {
-                new Menou(CVector2D(148, 125));
-                new Menou(CVector2D(789, 320));
-                new Menou(CVector2D(1800, 880));
-                new Menou(CVector2D(1546, 194));
-                g_stage211MenouCreated = true;
-            }
+            g_stage211BornCreated = true;
+        }
 
 
-   }
- }
+        //メノウ
+        if (!g_stage211MenouCreated) {
+            new Menou(CVector2D(148, 125));
+            new Menou(CVector2D(789, 320));
+            new Menou(CVector2D(1800, 880));
+            new Menou(CVector2D(1546, 194));
+            g_stage211MenouCreated = true;
+        }
+
+    }
+
+	//ステージ999 ボスステージ
+    if (g_currentStage == 999) {
+            
+        
+        
+        if (!g_stage999GeninnCreated){
+                new Geninn(CVector2D(300, 300));
+                g_stage999GeninnCreated = true;
+        }
+
+    }
+}
 
 int Field::GetTip(const CVector2D& pos) {
     int col = (int)(pos.x / MAP_TIP_SIZE);

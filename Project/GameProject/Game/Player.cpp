@@ -102,8 +102,18 @@ void Player::StateIdle()
     float walk_speed = 4.5f;
     const float run_speed = 9.0f;
 
-    //Shiftを押している間は走る（★「&& !m_is_tired」を追加！古いほうは消す）
-    bool run_flag = HOLD(CInput::eShift) && !m_is_tired;
+
+
+
+
+
+    //Spaceを押している間は走る（★「&& !m_is_tired」を追加！古いほうは消す）
+    bool run_flag = HOLD(CInput::eButton5) && !m_is_tired;
+
+
+
+
+
 
 
     // ★ この行を残す！（run_flag によって移動速度を決める）
@@ -651,8 +661,8 @@ void Player::Update()
    // 1. まず「移動キーのどれかを押しているか」を判定
     bool isMoving = (HOLD(CInput::eLeft) || HOLD(CInput::eRight) || HOLD(CInput::eUp) || HOLD(CInput::eDown));
 
-    // 2. Shiftを押しながら移動していて、息切れ中でなければ「走り」
-    bool isRunning = (HOLD(CInput::eShift) && isMoving && !m_is_tired);
+    // 2. Button5を押しながら移動していて、息切れ中でなければ「走り」
+    bool isRunning = (HOLD(CInput::eButton5) && isMoving && !m_is_tired);
 
     if (isRunning) {
         // 走っているときはスタミナを減らす
@@ -694,7 +704,7 @@ void Player::Update()
     m_pos_old = m_pos;
 
     // (Debug用)
-    if (PUSH(CInput::eButton5)) { // eButton5 ＝ Spaceキー
+    if (PUSH(CInput::eShift)) { 
         g_currentStage = 5;
         // ステージ右の真ん中の上の部屋にプレイヤー出現位置に移動
         m_pos = CVector2D(9.75 * MAP_TIP_SIZE, 4 * MAP_TIP_SIZE);
