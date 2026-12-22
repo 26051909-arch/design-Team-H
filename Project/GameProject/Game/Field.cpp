@@ -747,8 +747,8 @@ void Field::Update() {
 
         //ƒƒmƒE
         if (!g_stage19MenouCreated) {
-            new Menou(CVector2D(1152, 286));
-            new Menou(CVector2D(1796, 194));
+            new Menou(CVector2D(1152, 300));
+            new Menou(CVector2D(1796, 196));
             g_stage19MenouCreated = true;
         }
 
