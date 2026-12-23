@@ -1,5 +1,6 @@
 #include"UI.h"
 #include"Trader.h"
+#include"Talk.h"
 
 
 UI::UI() : Base(eType_UI)
@@ -33,6 +34,14 @@ void UI::Update()
 
 void UI::Draw()
 {
+
+    // 会話中なら操作UIを表示しない
+    if (Base::FindObject(eType_Talk) != nullptr)
+    {
+        return;
+    }
+
+
     // ★ 画面左下の基準位置
     // 例: 画面幅1920x1080の場合、Y=880あたりから下に並べる
     int startX = 75;                     // 左端からの距離
