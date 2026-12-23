@@ -201,7 +201,7 @@ void Init(void)
 	SOUND("BGM")->Play(true);
 
 
-	new Player(CVector2D(2 * MAP_TIP_SIZE, 6 * MAP_TIP_SIZE), Player::eDirection_Ushiro);
+	new Player(CVector2D(960, 860), Player::eDirection_Mae);
 	//new GhostY(CVector2D(5 * MAP_TIP_SIZE, 6 * MAP_TIP_SIZE), GhostY::eDirection_Right);
 	new UI();
 

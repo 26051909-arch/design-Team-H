@@ -483,38 +483,11 @@ void Field::Update() {
     if (g_currentStage == 1)
     {
 
-        /*
-        if (!g_stage1GhostYCreated)
-        {
-            new GhostY(CVector2D(640, 768), GhostY::eDirection_Right);
-            g_stage1GhostYCreated = true;
-        }
-
-        if (!g_stage1DorobouYCreated)
-        {
-            new DorobouY(CVector2D(640, 500), DorobouY::eDirection_Right);
-            g_stage1DorobouYCreated = true;
-        }
-
-
-        if (!g_stage1DorobouTCreated)
-        {
-            new DorobouT(CVector2D(1600, 300), DorobouT::eDirection_Ushiro);
-            g_stage1DorobouTCreated = true;
-        }
-
-
         if (!g_stage1BornCreated)
         {
-            new Born(CVector2D(640, 300));
+            new Born(CVector2D(960, 900));
             g_stage1BornCreated = true;
-        }
-
-        if (!g_stage1MenouCreated)
-        {
-            new Menou(CVector2D(300, 300));
-            g_stage1MenouCreated = true;
-        }*/
+        }  
 
 
     }

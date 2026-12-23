@@ -94,6 +94,16 @@ Player::Player(const CVector2D& pos, int direction) : Base(eType_Player)
         break;
     }
 
+
+
+    std::vector<TalkData> talkList =
+    {
+        { eSpeaker_Player, "ここは……どこだ？" },
+        { eSpeaker_Player, "ひとまず、周囲を調べてみよう。" },
+    };
+
+    new Talk(talkList);
+
 }
 
 void Player::StateIdle()
@@ -1229,7 +1239,16 @@ void Player::Collision(Base* b) {
                 // ドア: 8(下), 9(右), 10(左)
                 // --------------------------------------------------
             case 210:
-                if (tip == 7)  Warp(12, 15.5f, 8.8f);  // 上ドア → 合流地点(12)へ
+                if (tip == 7){  Warp(12, 15.5f, 8.8f);  // 上ドア → 合流地点(12)へ
+
+                std::vector<TalkData> talkList = {
+                      { eSpeaker_Player, "あの奥に下に降りる梯子があったはず。" },
+                      { eSpeaker_Player, "ちゃんと準備してから進もう。" },
+                };
+
+                new Talk(talkList, ePartner_None);
+                }
+
                 if (tip == 8)  Warp(27, 13.5f, 2.0f);    // 下ドア → ステージ27へ
                 if (tip == 9)  Warp(211, 1.6f, 3.9f);   // 右ドア → ステージ211へ
                 if (tip == 10) Warp(29, 19.5f, 5.8f);   // 左ドア → ステージ29へ戻る
@@ -1240,7 +1259,16 @@ void Player::Collision(Base* b) {
                 // ドア: 7(上), 8(下), 9(右)
                 // --------------------------------------------------
             case 111:
-                if (tip == 7) Warp(12, 5.5f, 8.8f);   // 上ドア → 合流地点(12)へ
+                if (tip == 7) {
+                    Warp(12, 5.5f, 8.8f);   // 上ドア → 合流地点(12)へ
+
+                        std::vector<TalkData> talkList = {
+                            { eSpeaker_Player, "あの奥に下に降りる梯子があったはず。" },
+                            { eSpeaker_Player, "ちゃんと準備してから進もう。" },
+                        };
+
+                        new Talk(talkList, ePartner_None);
+                }
                 if (tip == 8) Warp(18, 8.5f, 1.8f);    // 下ドア → ステージ18へ！
                 if (tip == 9) Warp(110, 1.4f, 3.8f);   // 右ドア → ステージ110へ
                 break;
