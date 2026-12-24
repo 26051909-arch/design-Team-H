@@ -163,6 +163,7 @@ public:
 	bool m_stage2TalkPlayed;
 	bool m_stage3TalkPlayed;
 	bool m_stage4TalkPlayed;
+	bool m_stage5TalkPlayed;
 
 
 	// ¤l‚Æ‰ï˜b‚µ‚½‚±‚Æ‚ª‚ ‚é‚©

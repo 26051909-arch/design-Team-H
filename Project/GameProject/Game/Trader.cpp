@@ -9,6 +9,11 @@
 // 他のファイル（Field.cppなど）で定義されているステージ番号を参照
 extern int g_currentStage;
 
+// 商人との会話の進行段階
+int g_trader_talk_count = 0;
+
+// 会話終了後、部屋を出たか
+bool g_trader_left_room_after_talk = false;
 
 // ==========================================
 // 商品データ定義（6種類・縦3×横2）
@@ -74,8 +79,13 @@ Trader::Trader(const CVector2D& pos):Base(eType_Trader){
 // ==========================================
 void Trader::Update()
 {
-    // ステージ5以外なら即座に自滅
     if (g_currentStage != 5) {
+
+        // 会話を一度でも終えていて、部屋を出た
+        if (g_trader_talk_count > 0) {
+            g_trader_left_room_after_talk = true;
+        }
+
         m_is_near = false;
         m_is_shop_open = false;
         SetKill();
@@ -111,24 +121,71 @@ void Trader::Update()
 
         std::vector<TalkData> talkList;
 
-        if (g_traderRoomEnterCount == 1) {
+        if (g_trader_talk_count == 0 || !g_trader_left_room_after_talk) {
+            
 
             // 初めて商人の部屋に来たとき
             talkList = {
-                {eSpeaker_Trader, "おや、旅の者か。"},
-                { eSpeaker_Player, "ここで何か売っているのか？" },
-                { eSpeaker_Trader, "ああ。必要なものがあれば見ていくといい。" },
+                {eSpeaker_Trader, "こんばんは。"},
+                { eSpeaker_Player, "あなたは誰？\nここで何してるの？" },
+                { eSpeaker_Trader, "僕は商人をしているものです。\n雨に降られてここに雨宿りしにきたんです。" },
+                { eSpeaker_Trader, "あなたは？" },
+                { eSpeaker_Player, "私は…\nちょっとね…。\n今は帰る為に下に降りる梯子を探してる。" },
+                { eSpeaker_Trader, "梯子ですか？\n梯子なら奥の方の部屋にありますよ。\n僕もその梯子を上ってきたので" },
+                { eSpeaker_Player, "そう…ありがとう。\nここでは何を売ってるの？" },
+                { eSpeaker_Trader, "薬などを売っています。他には清めた水や弓矢を。" },
+                { eSpeaker_Trader, "ここはまともに弔われていない遺体がありますからね。霊も多い。\nその為にも、清めた水を持っておくことをおすすめします。" },
+                { eSpeaker_Trader, "弓矢は対人用です。\nここには霊だけで無く、追剥も多いですから。" },
+                { eSpeaker_Player, "買いたいけど、生憎今はお金を持ってない。" },
+                { eSpeaker_Trader, "お金じゃなくて構いませんよ。\nどうやら、ここには至る所に瑪瑙（めのう）が落ちているの\nでそれを渡して貰えれば数に見合う品を売りますよ。" },
+                { eSpeaker_Player, "メノウって？" },
+                { eSpeaker_Trader, "瑪瑙は茜色で縞模様の入った石のようなものです\nこの国ではあまり価値がありませんが、宋に売りに行くと\nこれが飛ぶように売れるんです" },
+                { eSpeaker_Player, "分かった。品物が必要になったら、そのメノウを持ってくる" },
+                { eSpeaker_Trader, "はい。お待ちしています。" },
+
+
             };
 
         }
-        else {
+        else if(g_trader_talk_count == 1) 
+        {
+            
+                // 2回目以降に商人の部屋に来たとき
+                talkList = {
+                    {eSpeaker_Trader, "ようこそ。"},
+                };
+            
+        }
+        else if (g_trader_talk_count == 2)
+        {
 
-            // 2回目以降に商人の部屋に来たとき
+            // 3回目以降に商人の部屋に来たとき
             talkList = {
-                {eSpeaker_Trader, "おや、また来たのか。"},
-                { eSpeaker_Player, "また必要なものがあってな。" },
-                { eSpeaker_Trader, "そうか。ゆっくり見ていくといい。" },
+                { eSpeaker_Player, "あなたはずっと商人をしてるの？" },
+                { eSpeaker_Trader, "実を言うと、私は数年前まで宋にある屠畜場で働いていたんです。"},
+                { eSpeaker_Player, "どんな仕事なの？" },
+                { eSpeaker_Trader, "豚や羊を処理して食用の肉に加工する仕事ですよ。\nやりがいを感じていたは良いものの、疫病のせいで家畜の供\n給が止まって失業しました。"},
+                { eSpeaker_Player, "その後、すぐに商人に？" },
+                { eSpeaker_Trader, "いいえ。仕事を失った後は荒れた都を宛てもなく放浪していま\nした。\n飢えと寒さでいつ野垂れ死にしてもおかしくない毎日でしたよ。"},
+                { eSpeaker_Player, "そうなんだ…。" },
+                { eSpeaker_Trader, "そんな放浪生活をしていた酷い雨の日に、雨宿りをする為\nにボロ屋に入ったんです。\nそこでとある老人に出会ったのです。"},
+                { eSpeaker_Trader, "私の人生が再び輝きを取り戻したのは、あの日からなんです。"},
+
             };
+
+        }
+        else if (g_trader_talk_count == 3)
+        {
+            // 3回目以降に商人の部屋に来たとき
+            talkList = {
+
+                { eSpeaker_Player, "雨宿りをした場所で何があったの？" },
+
+
+
+            };
+
+
         }
 
         new Talk(talkList, ePartner_Trader, true);

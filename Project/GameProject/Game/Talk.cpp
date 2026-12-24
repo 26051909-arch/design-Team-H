@@ -1,6 +1,8 @@
 #include"Talk.h"
 #include"Trader.h"
 
+extern int g_trader_talk_count;
+extern bool g_trader_left_room_after_talk;
 
 // 【主人公】口閉じ・口パク
 static TexAnim _player_idle[] = {
@@ -112,6 +114,18 @@ void Talk::Update()
             }
             // 全ての会話が終わったらこのオブジェクトを削除
             else {
+
+                // 商人との会話を最後まで終えた
+                if (m_partner == ePartner_Trader) {
+
+                    // 次の会話段階へ進める
+                    if (g_trader_talk_count == 0 || g_trader_left_room_after_talk) {
+                        g_trader_talk_count++;
+                    }
+
+                    // 次回の入室に備えてリセット
+                    g_trader_left_room_after_talk = false;
+                }
 
                 // 商人との会話が終わったらショップを開く
                 if (m_open_shop_after) {

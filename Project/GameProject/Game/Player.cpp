@@ -1143,7 +1143,24 @@ void Player::Collision(Base* b) {
                 // --------------------------------------------------
             case 4:
                 if (tip == 9) Warp(3, 1.5f, 2.92f); // 3へ（左ドア前）
-                if (tip == 7) Warp(5, 9.5f, 11.0f);  // 5へ
+                if (tip == 7) {
+                    Warp(5, 9.5f, 11.0f);  // 5へ
+
+                    // ステージ5に初めて入ったときだけ会話を再生
+                    if (!m_stage5TalkPlayed) {
+                        std::vector<TalkData> talkList = {
+                            { eSpeaker_Player, "そういえば、私が上ってきた梯子はどこだっけ…" },
+                            { eSpeaker_Player, "…？\n誰かいる。" },
+
+
+                        };
+
+                        new Talk(talkList, ePartner_None);
+
+                        m_stage5TalkPlayed = true;
+                    }
+                }
+
                 break;
 
                 // --------------------------------------------------
