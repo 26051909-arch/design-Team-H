@@ -171,6 +171,9 @@ public:
 	//ƒƒmƒE‚ğ‰‚ß‚ÄE‚Á‚½‚©‚Ç‚¤‚©
 	bool m_menou_get;
 
+	//”¯‚Ì–Ñ‚ğ‰‚ß‚ÄE‚Á‚½‚©‚Ç‚¤‚©
+	bool m_hair_get;
+
 	float m_damage_timer = 0.0f;
 
 	//‰ß‹‚ÌˆÊ’u

@@ -485,7 +485,7 @@ void Field::Update() {
 
         if (!g_stage1BornCreated)
         {
-            new Born(CVector2D(960, 900));
+            new Born(CVector2D(960, 700));
             g_stage1BornCreated = true;
         }  
 

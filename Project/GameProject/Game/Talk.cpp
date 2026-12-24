@@ -130,12 +130,29 @@ void Talk::Update()
     }
 
 
-    // 1文字ずつ流す処理（2バイト文字＝Shift-JIS想定）
-    if (m_disp_len < (int)m_full_text.length()) {
-        if (++m_timer >= 3) {
+    // 1文字ずつ流す処理
+    if (m_disp_len < (int)m_full_text.length())
+    {
+        if (++m_timer >= 3)
+        {
             m_timer = 0;
-            m_disp_len += 2;
-            if (m_disp_len > (int)m_full_text.length()) {
+
+            // 次の文字へ進める
+            unsigned char c = (unsigned char)m_full_text[m_disp_len];
+
+            if (c == '\n')
+            {
+                // 改行は1バイト
+                m_disp_len += 1;
+            }
+            else
+            {
+                // 日本語（Shift-JIS）は2バイト
+                m_disp_len += 2;
+            }
+
+            if (m_disp_len > (int)m_full_text.length())
+            {
                 m_disp_len = (int)m_full_text.length();
             }
         }
@@ -227,8 +244,42 @@ void Talk::Draw()
 
         FONT("MyFont36")->Draw((int)fukidashi_x + 60, (int)fukidashi_y - 10, 1.0f, 1.0f, 0.2f, "%s", name);
 
+        // 表示する文字を取得
         std::string sub = m_full_text.substr(0, m_disp_len);
-        FONT("MyFont36")->Draw((int)fukidashi_x + 80, (int)fukidashi_y + 70, 0.0f, 0.0f, 0.0f, "%s", sub.c_str());
+
+        // 改行ごとに分割して描画
+        int line = 0;
+        int start = 0;
+
+        while (start <= (int)sub.length())
+        {
+            // 次の改行位置を探す
+            int end = (int)sub.find('\n', start);
+
+            // 改行が見つからなければ最後まで
+            if (end == (int)std::string::npos)
+            {
+                end = (int)sub.length();
+            }
+
+            // 1行分の文字を取り出す
+            std::string lineText = sub.substr(start, end - start);
+
+            // 1行ずつ描画（行ごとに下へ移動）
+            FONT("MyFont36")->Draw(
+                (int)fukidashi_x + 80,
+                (int)fukidashi_y + 70 + line * 45,
+                0.0f, 0.0f, 0.0f,
+                "%s", lineText.c_str()
+            );
+
+            // 最後まで来たら終了
+            if (end == (int)sub.length())
+                break;
+
+            start = end + 1;
+            line++;
+        }
 
         if (m_disp_len >= (int)m_full_text.length()) {
             FONT("MyFont36")->Draw((int)fukidashi_x + 700, (int)fukidashi_y + 200, 0.3f, 0.3f, 0.3f, "▼[Z]");

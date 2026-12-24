@@ -72,6 +72,9 @@ Player::Player(const CVector2D& pos, int direction) : Base(eType_Player)
     //メノウとったかの確認
     m_menou_get = false;
 
+    //髪の毛をとったかの確認
+    m_hair_get = false;
+
     //ガードフラグ
     gird_flag = false;
 
@@ -98,8 +101,10 @@ Player::Player(const CVector2D& pos, int direction) : Base(eType_Player)
 
     std::vector<TalkData> talkList =
     {
-        { eSpeaker_Player, "ここは……どこだ？" },
-        { eSpeaker_Player, "ひとまず、周囲を調べてみよう。" },
+        { eSpeaker_Player, "どのくらい寝てたんだろう" },
+        { eSpeaker_Player, "……" },
+        { eSpeaker_Player, "私はこれからどうやって生きていけばいいんでしょうか？" },
+       
     };
 
     new Talk(talkList);
@@ -1119,7 +1124,7 @@ void Player::Collision(Base* b) {
                     if (!m_stage4TalkPlayed) {
                         std::vector<TalkData> talkList = {
                             { eSpeaker_Player, "…！" },
-                            { eSpeaker_Player, "ここにも追剥がいる" },
+                            { eSpeaker_Player, "追剥がいる" },
                             { eSpeaker_Player, "見つかると危険かも" },
 
 
@@ -1343,6 +1348,22 @@ void Player::Collision(Base* b) {
             }
 
             b->SetKill();
+
+            // メノウを初めて拾ったときだけ再生
+            if (!m_menou_get) {
+                std::vector<TalkData> talkList = {
+                    { eSpeaker_Player, "綺麗な髪。" },
+                    { eSpeaker_Player, "売ればお金になりそう。" },
+                    { eSpeaker_Player, "…ごめんなさい" },
+                    { eSpeaker_Player, "でも私には何も無いから、こんな風に意地汚く生きていく\nしかないんです" },
+                    { eSpeaker_Player, "……\n他の場所を探せば髪の毛の残った死体があるかも。" },
+
+                };
+
+                new Talk(talkList, ePartner_None);
+
+                m_menou_get = true;
+            }
         }
         break;
 

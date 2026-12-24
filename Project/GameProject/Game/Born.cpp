@@ -82,6 +82,32 @@ void Born::Draw()
 	if (!m_cut) {
 		m_img_hairborn.SetPos(m_pos);
 		m_img_hairborn.Draw();
+
+
+		// プレイヤーを取得
+		Base* player = Base::FindObject(eType_Player);
+
+		if (player != nullptr && g_currentStage == 1)
+		{
+			// プレイヤーと骨の距離を調べる
+			float distanceX = abs(player->m_pos.x - m_pos.x);
+			float distanceY = abs(player->m_pos.y - m_pos.y);
+
+			// 骨に近づいている場合だけ表示
+			if (distanceX <= 150.0f && distanceY <= 90.0f)
+			{
+				if (FONT("MyFont36"))
+				{
+					FONT("MyFont36")->Draw(
+						(int)m_pos.x - 70,
+						(int)m_pos.y + 60,
+						1.0f, 1.0f,
+						1.0f,
+						"[マウス左]"
+					);
+				}
+			}
+		}
 	}
 	else {
 
