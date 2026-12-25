@@ -150,7 +150,7 @@ void Trader::Update()
         else if(g_trader_talk_count == 1) 
         {
             
-                // 2回目以降に商人の部屋に来たとき
+                // 1回目に商人の部屋に来たとき
                 talkList = {
                     {eSpeaker_Trader, "ようこそ。"},
                 };
@@ -159,7 +159,7 @@ void Trader::Update()
         else if (g_trader_talk_count == 2)
         {
 
-            // 3回目以降に商人の部屋に来たとき
+            // 2回目に商人の部屋に来たとき
             talkList = {
                 { eSpeaker_Player, "あなたはずっと商人をしてるの？" },
                 { eSpeaker_Trader, "実を言うと、私は数年前まで宋にある屠畜場で働いていたんです。"},
@@ -176,7 +176,7 @@ void Trader::Update()
         }
         else if (g_trader_talk_count == 3)
         {
-            // 3回目以降に商人の部屋に来たとき
+            // 3回目に商人の部屋に来たとき
             talkList = {
 
                 { eSpeaker_Trader, "ところで、遺体を見ることに抵抗は無いんですか？"},
@@ -192,7 +192,7 @@ void Trader::Update()
         else if (g_trader_talk_count == 4)
         {
 
-            // 4回目以降に商人の部屋に来たとき
+            // 4回目に商人の部屋に来たとき
             talkList = {
                 { eSpeaker_Player, "あなたが出会ったって老人はあなたにどんな影響を与えたの？" },
                 { eSpeaker_Trader, "その老人は仙人だったんです。"},
@@ -207,7 +207,7 @@ void Trader::Update()
         else if (g_trader_talk_count == 5)
         {
 
-            // 5回目以降に商人の部屋に来たとき
+            // 5回目に商人の部屋に来たとき
             talkList = {
                 { eSpeaker_Trader, "「何でも手に入る生活はあまりにも退屈だ。失う痛みも無け\nれば、飢えも後ろめたさも無い。私は気付いた。\n価値とは失った後に自分の中に残る寂寞感なのだ。」"},
                 { eSpeaker_Trader, "彼は黄金を奪おうとした私の心を見透かしたように言いまし\nた。\n自分と同じような「空っぽの地獄」に落としたく無かったの\nでしょう。"},
@@ -221,7 +221,7 @@ void Trader::Update()
         else if (g_trader_talk_count == 6)
         {
 
-            // 6回目以降に商人の部屋に来たとき
+            // 6回目に商人の部屋に来たとき
             talkList = {
                
                 { eSpeaker_Trader, "差し支えなければ、あなたの親代わりだった人のことを聞\nかせていただけませんか？"},
@@ -233,6 +233,15 @@ void Trader::Update()
 
             };
 
+        }
+        else if (g_trader_talk_count >= 7)
+        {
+            // 7回目以降に商人の部屋に来たとき
+            talkList = {
+
+                { eSpeaker_Trader, "ようこそ"},
+
+            };
         }
         
 
