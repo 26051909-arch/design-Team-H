@@ -284,7 +284,7 @@ void Inventory::Draw()
 
                 FONT_T()->Draw((int)x + 100, (int)y + 90,
                     1.0f, 1.0f, 0.0f,
-                    "Š” : %d / 22", itemCount, m_max_hair_count);
+                    "Š” : %d / 23", itemCount, m_max_hair_count);
 
             }
             // ‚»‚Ì‘¼‚ÌƒAƒCƒeƒ€

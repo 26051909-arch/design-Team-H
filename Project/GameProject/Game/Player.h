@@ -143,6 +143,18 @@ public:
 
 	//ゲット髪
 	int m_hair_count;
+	// エンディングの種類
+	enum eEndingRoute {
+		eEnding_None,
+		eEnding_NoHair,    // 髪0束
+		eEnding_Normal,    // 髪1～23束
+		eEnding_AllHair    // 髪23束
+	};
+
+	// 現在のエンディングルート
+	eEndingRoute m_endingRoute;
+
+
 	//ゲットメノウ
 	int m_menou_count;
 
@@ -164,7 +176,7 @@ public:
 	bool m_stage3TalkPlayed;
 	bool m_stage4TalkPlayed;
 	bool m_stage5TalkPlayed;
-
+	bool m_stage999TalkPlayed;
 
 	// 商人と会話したことがあるか
 	bool m_traderTalkPlayed;

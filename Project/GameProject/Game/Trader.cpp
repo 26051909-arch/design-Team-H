@@ -120,8 +120,15 @@ void Trader::Update()
         PUSH(CInput::eButton1)) {
 
         std::vector<TalkData> talkList;
-
-        if (g_trader_talk_count == 0 || !g_trader_left_room_after_talk) {
+        // 会話終了後、部屋を出ずに再度話しかけた場合
+        if (g_trader_talk_count > 0 && !g_trader_left_room_after_talk)
+        {
+            talkList = {
+                { eSpeaker_Trader, "ようこそ。" },
+            };
+        }
+        else if (g_trader_talk_count == 0)
+        {
             
 
             // 初めて商人の部屋に来たとき
@@ -228,9 +235,9 @@ void Trader::Update()
                 { eSpeaker_Player, "あの人は、私に生き方を教えてくれた。いや、自然と学んだ\nと言う方が正しいかも。" },
                 { eSpeaker_Player, "他人を騙すか、何かを奪うかしないと明日を生きられないって。\n正しい生き方で無いことは分かってるけど、私もあの人も\nその事にずっと無関心でいたの。" },
                 { eSpeaker_Player, "あの人が死んだ時、私は泣いた。\nでも、それは手向けの為の涙じゃなかった。" },
-                { eSpeaker_Player, "私には盗むという生きがい以外何も無いって気付いたから。\n私は空っぽな人間なんだ。\n私が私じゃなかったら、もっと上手く生きれたかもしれない。" },
-                { eSpeaker_Player, "でも、それも詭弁なんだろうね。" },
-
+                { eSpeaker_Player, "私には盗むという生きがい以外何も無いって気付いたから。\n今までずっと、誰かにすがって、罪を犯すことでしか生きて\nこられなかったから。" },
+                { eSpeaker_Player, "空っぽで汚れた自分のまま、これから何十年も一人で生きて\nいかなきゃいけないのかと思ったら、どうしようもなく打ち\nひしがれて、涙が出たの。" },
+                { eSpeaker_Player, "私が私じゃなかったら、もっと上手く生きれたかもしれない。\n…でも、それも詭弁なんだろうね。"},
             };
 
         }

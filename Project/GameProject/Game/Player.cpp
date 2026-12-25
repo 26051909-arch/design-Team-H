@@ -11,6 +11,7 @@
 #include"Geninn.h"
 #include "PGuard.h"
 #include"Talk.h"
+#include"Trader.h"
 
 
 
@@ -50,6 +51,8 @@ Player::Player(const CVector2D& pos, int direction) : Base(eType_Player)
     //反転フラグの初期化
     m_flip = (m_direction == eDirection_Right);
 
+    m_endingRoute = eEnding_None;
+
     //髪の数
     m_hair_count = 0;
     //メノウの数
@@ -63,7 +66,7 @@ Player::Player(const CVector2D& pos, int direction) : Base(eType_Player)
     m_stage2TalkPlayed = false;
     m_stage3TalkPlayed = false;
     m_stage4TalkPlayed = false;
-
+    m_stage999TalkPlayed = false;
 
 
     //商人と会話したことあるか
@@ -614,14 +617,19 @@ void Player::StateDown()
 
     //アニメーション終了確認
     if (m_img.CheckAnimationEnd()) {
-        // ステージ999以外の場合
+        // ステージ999以外で死亡した場合は復活
         if (g_currentStage != 999)
         {
+
+            // ステージ5以外で倒されたか確認
+            bool needTalk = (g_currentStage != 5);
+
+
             // ステージ5に移動
             g_currentStage = 5;
 
             // プレイヤーの復活位置
-            m_pos = CVector2D(960, 540);
+            m_pos = CVector2D(960, 340);
             m_pos_old = m_pos;
 
             // HPを全回復
@@ -635,6 +643,21 @@ void Player::StateDown()
 
             // アニメーションを初期化
             m_anim = -1;
+
+            // ステージ5以外で倒された場合の会話
+            if (needTalk)
+            {
+                std::vector<TalkData> talkList = {
+                   { eSpeaker_Player, "ん…。" },
+                   { eSpeaker_Trader, "目が覚めましたか？\nメノウを探していたらあなたが倒れているのを見つけたん\nです。" },
+                   { eSpeaker_Player, "…助けてくれてありがとう。" },
+
+                  
+
+                };
+
+                new Talk(talkList, ePartner_Trader, false);
+            }
         }
         else
         {
@@ -720,7 +743,7 @@ void Player::Update()
 
     // (Debug用)
     if (PUSH(CInput::eShift)) { 
-        g_currentStage = 5;
+        g_currentStage =12;
         // ステージ右の真ん中の上の部屋にプレイヤー出現位置に移動
         m_pos = CVector2D(9.75 * MAP_TIP_SIZE, 4 * MAP_TIP_SIZE);
         m_pos_old = m_pos;
@@ -1309,9 +1332,39 @@ void Player::Collision(Base* b) {
                 // ドア: 7(上), 8(下×2)
                 // --------------------------------------------------
             case 12:
-                if (tip == 10) Warp(111, 11.6f, 1.8f);  //左ドアー＞ステージ111へ
-                if (tip == 9)  Warp(210, 9.5f, 1.8f);   //右ドアー＞ステージ210へ
-                if (tip == 7) Warp(999, 10.5f, 11.0f); // 上ドア → Bossステージ(999)へ
+                if (tip == 10) Warp(111, 11.6f, 1.8f);
+                if (tip == 9)  Warp(210, 9.5f, 1.8f);
+
+                if (tip == 7 && !m_stage999TalkPlayed)
+                {
+                    Warp(999, 10.5f, 11.0f);
+
+                    std::vector<TalkData> talkList;
+
+                    // 髪の束を1本も持っていない場合
+                    if (m_hair_count == 0)
+                    {
+                        talkList = {
+                            { eSpeaker_Player, "ここが最後の場所…" },
+                            { eSpeaker_Genin, "……" },
+                            { eSpeaker_Player, "あなたは一体……？" },
+                        };
+                    }
+                    // 髪の束を1本以上持っている場合
+                    else
+                    {
+                        talkList = {
+                            { eSpeaker_Player, "あなたが、この場所の主ですか？" },
+                            { eSpeaker_Genin, "よくここまで辿り着いたな。" },
+                            { eSpeaker_Player, "もう逃げるつもりはありません。" },
+                        };
+                    }
+
+                    new Talk(talkList, ePartner_Genin, false);
+
+                    m_stage999TalkPlayed = true;
+                }
+
                 break;
 
             } // switch (g_currentStage) の終わり
@@ -1366,8 +1419,8 @@ void Player::Collision(Base* b) {
 
             b->SetKill();
 
-            // メノウを初めて拾ったときだけ再生
-            if (!m_menou_get) {
+            // 髪を初めて拾ったときだけ再生
+            if (!m_hair_get) {
                 std::vector<TalkData> talkList = {
                     { eSpeaker_Player, "綺麗な髪。" },
                     { eSpeaker_Player, "売ればお金になりそう。" },
@@ -1379,7 +1432,7 @@ void Player::Collision(Base* b) {
 
                 new Talk(talkList, ePartner_None);
 
-                m_menou_get = true;
+                m_hair_get = true;
             }
         }
         break;

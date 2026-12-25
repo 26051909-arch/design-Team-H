@@ -1078,7 +1078,7 @@ void Field::Update() {
         
         
         if (!g_stage999GeninnCreated){
-                new Geninn(CVector2D(300, 300));
+                new Geninn(CVector2D(960, 540));
                 g_stage999GeninnCreated = true;
         }
 

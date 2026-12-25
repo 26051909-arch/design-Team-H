@@ -73,7 +73,7 @@ Geninn::Geninn(const CVector2D& pos) :Base(eType_Geninn)
     SetGeninnAnimation(eAnimIdleMae);
 
     // テスト用：生成時に戦闘開始
-    StartBattle();
+   // StartBattle();
 }
 
 
