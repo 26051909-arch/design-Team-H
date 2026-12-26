@@ -1,5 +1,7 @@
 #pragma once
 #include"Base/Base.h"
+#include <vector>
+#include <string>
 
 
 class Ending : public Base
@@ -21,18 +23,27 @@ private:
 
 	//フェードアウトの透明度
 	float m_fadeAlpha;
-
-	//フェードアウトが終わったか
-	bool m_fadeEnd;
-
-	// フェードアウト速度
-	float m_fadeSpeed;
-
 	int m_phase;       // フェードの段階
 	
 
 	// エンディング背景画像
 	CImage m_img[4];
+
+	// エンディング文章
+	std::vector<std::string> m_textList;
+
+	// 現在の文章番号
+	int m_textIndex;
+
+	// 現在表示している文字数
+	int m_dispLen;
+
+	// 文字送りタイマー
+	int m_textTimer;
+
+	// 最後の文章まで終了したか
+	bool m_textFinished;
+
 
 public:
 
