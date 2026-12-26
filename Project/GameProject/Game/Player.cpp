@@ -1364,6 +1364,7 @@ void Player::Collision(Base* b) {
 
 
                         };
+                        new Talk(talkList, ePartner_Genin, false, true);
                     }
                     // 髪の束を1本以上持っている場合
                     else

@@ -172,8 +172,10 @@ void Init(void)
 	//会話用吹き出し
 	ADD_RESOURCE("Fukidashi", CImage::CreateImage("Image/UI/Fukidashi.png"));
 
-
-
+	//画像
+	// エンディング画像
+	ADD_RESOURCE("Ending1", CImage::CreateImage("Image/Ending/Ending1.png"));
+	//ADD_RESOURCE("Ending1", CImage::CreateImage("Image/Player/PlayerKaiwa.png"));
 
 	//フォント
 	ADD_RESOURCE("TitleFont", CFont::CreateInstance("TitleFont", "C:\\Windows\\Fonts\\msgothic.ttc", 32));
@@ -181,11 +183,7 @@ void Init(void)
 	ADD_RESOURCE("MyFont36", CFont::CreateInstance("MyFont36", "Font/x12y16pxMaruMonica.ttf", 36));
 
 
-	//画像
-	ADD_RESOURCE("Ending1", CImage::CreateImage("Image/Ending/Ending1.png"));
-
-
-
+	
 
 
 

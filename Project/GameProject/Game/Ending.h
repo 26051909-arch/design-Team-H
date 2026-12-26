@@ -28,6 +28,9 @@ private:
 	// フェードアウト速度
 	float m_fadeSpeed;
 
+	int m_phase;       // フェードの段階
+	
+
 	// エンディング背景画像
 	CImage m_img[4];
 
