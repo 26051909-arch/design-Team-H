@@ -23,6 +23,7 @@
 #include"Game/PGuard.h"
 #include"Game/GGuard.h"
 #include"Game/Talk.h"
+#include"Game/Ending.h"
 #include"Game/Heal.h"
 
 #include"Game/Field.h"
@@ -180,7 +181,8 @@ void Init(void)
 	ADD_RESOURCE("MyFont36", CFont::CreateInstance("MyFont36", "Font/x12y16pxMaruMonica.ttf", 36));
 
 
-
+	//‰æ‘œ
+	ADD_RESOURCE("Ending1", CImage::CreateImage("Image/Ending/Ending1.png"));
 
 
 

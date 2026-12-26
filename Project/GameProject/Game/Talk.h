@@ -48,6 +48,7 @@ private:
 
     bool m_open_shop_after;
 
+    bool m_start_ending1;
 
 public:
     /// <summary>
@@ -55,7 +56,7 @@ public:
     /// </summary>
     /// <param name="list">流したい会話データのリスト</param>
     /// <param name="partner">右側に立たせる相手（省略するとひとりごと）</param>
-    Talk(const std::vector<TalkData>& list, int partner = ePartner_None, bool openShopAfter = false);
+    Talk(const std::vector<TalkData>& list, int partner = ePartner_None, bool openShopAfter = false, bool startEnding1 = false);
 
     void Update();
     void Draw();

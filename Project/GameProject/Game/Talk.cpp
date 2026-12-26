@@ -1,5 +1,6 @@
 #include"Talk.h"
 #include"Trader.h"
+#include"Ending.h"
 
 extern int g_trader_talk_count;
 extern bool g_trader_left_room_after_talk;
@@ -47,11 +48,12 @@ TexAnimData Talk::_genin_anim_data[] = {
 
 
 //コンストラクタ
-Talk::Talk(const std::vector<TalkData>& list, int partner, bool openShopAfter)
+Talk::Talk(const std::vector<TalkData>& list, int partner, bool openShopAfter, bool startEnding1)
     : Base(eType_Talk)
 {
 
     m_open_shop_after = openShopAfter;
+    m_start_ending1 = startEnding1;
 
     m_font = GET_RESOURCE("MyFont36", CFont);
     m_player_stand = COPY_RESOURCE("Stand_Player", CImage);
@@ -135,6 +137,12 @@ void Talk::Update()
                     if (trader) {
                         trader->OpenShop();
                     }
+                }
+
+                // エンディング1へ移行する
+                if (m_start_ending1) {
+                    // ここに後でEndingオブジェクトの生成処理を追加する
+                    new Ending(0);
                 }
 
                 SetKill();
