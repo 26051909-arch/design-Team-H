@@ -44,6 +44,8 @@ private:
 	// 最後の文章まで終了したか
 	bool m_textFinished;
 
+	// 改行位置で待機しているか
+	bool m_waitNextLine;
 
 public:
 

@@ -6,6 +6,7 @@
 #include"GRotateSlash.h"
 #include"Blood.h"
 #include"GGuard.h"
+#include"Talk.h"
 
 #include<cmath>
 #include<cstdlib>
@@ -51,6 +52,11 @@ Geninn::Geninn(const CVector2D& pos) :Base(eType_Geninn)
 
     //戦闘開始前
     m_battle_started = false;
+
+    m_battle_finished = false;
+    m_player_won = false;
+
+    m_result_talk_started = false;
 
     //攻撃関連
     m_attack_created = false;
@@ -619,9 +625,11 @@ void Geninn::StateDeath()
 {
     SetGeninnAnimation(GetDeathAnimation(), false);
 
+    // アニメーションが最後まで再生されたら停止
     if (m_img.CheckAnimationEnd())
     {
-        SetKill();
+        // 最後のコマで止める
+        // SetKill()は呼ばない
     }
 }
 
@@ -633,6 +641,60 @@ void Geninn::Update()
     if (g_currentStage != m_stage)
         return;
 
+    // ボス戦終了後の会話を一度だけ開始
+    if (m_battle_finished && !m_result_talk_started)
+    {
+        m_result_talk_started = true;
+
+        Player* player =
+            dynamic_cast<Player*>(Base::FindObject(eType_Player));
+
+        if (player != nullptr)
+        {
+            std::vector<TalkData> talkList;
+            int endingType = -1;
+
+            // プレイヤー敗北
+            if (!m_player_won)
+            {
+                talkList = {
+                    { eSpeaker_Genin, "お前の負けだ。" },
+                    { eSpeaker_Player, "……。" },
+                };
+
+                endingType = 1;
+            }
+            // プレイヤー勝利
+            else
+            {
+                int hairCount = player->GetHair();
+
+                // 髪が23束
+                if (hairCount >= 23)
+                {
+                    talkList = {
+                        { eSpeaker_Player, "これで、すべて集まった……。" },
+                        { eSpeaker_Genin, "そうか……。" },
+                    };
+
+                    endingType = 3;
+                }
+                // 髪が1～22束
+                else
+                {
+                    talkList = {
+                        { eSpeaker_Player, "まだ足りない……。" },
+                        { eSpeaker_Genin, "……。" },
+                    };
+
+                    endingType = 2;
+                }
+            }
+
+            // 会話終了後に対応するエンディングへ
+            new Talk(talkList, ePartner_Genin, false, endingType);
+        }
+    }
 
     if (m_invincible_timer > 0.0f)
     {
@@ -641,7 +703,6 @@ void Geninn::Update()
         if (m_invincible_timer < 0.0f)
             m_invincible_timer = 0.0f;
     }
-
 
     m_pos_old = m_pos;
 
@@ -683,7 +744,6 @@ void Geninn::Update()
 
     m_img.UpdateAnimation();
 }
-
 
 // 描画
 void Geninn::Draw()
@@ -849,6 +909,11 @@ void Geninn::TakeDamage(int damage, int type, int direction)
             if (m_hp <= 0.0f)
             {
                 m_hp = 0.0f;
+
+                // 下人が倒されたのでプレイヤーの勝利
+                m_battle_finished = true;
+                m_player_won = true;
+
                 m_state = eState_Death;
             }
 
@@ -874,6 +939,11 @@ void Geninn::TakeDamage(int damage, int type, int direction)
     if (m_hp <= 0.0f)
     {
         m_hp = 0.0f;
+
+        // 下人が倒されたのでプレイヤーの勝利
+        m_battle_finished = true;
+        m_player_won = true;
+
         m_state = eState_Death;
     }
     else

@@ -1,6 +1,7 @@
 #include"Talk.h"
 #include"Trader.h"
 #include"Ending.h"
+#include "Geninn.h"
 
 extern int g_trader_talk_count;
 extern bool g_trader_left_room_after_talk;
@@ -48,12 +49,12 @@ TexAnimData Talk::_genin_anim_data[] = {
 
 
 //コンストラクタ
-Talk::Talk(const std::vector<TalkData>& list, int partner, bool openShopAfter, bool startEnding1)
+Talk::Talk(const std::vector<TalkData>& list, int partner, bool openShopAfter, int endingType, bool startGeninnBattle)
     : Base(eType_Talk)
 {
-
     m_open_shop_after = openShopAfter;
-    m_start_ending1 = startEnding1;
+    m_ending_type = endingType;
+    m_start_geninn_battle = startGeninnBattle;
 
     m_font = GET_RESOURCE("MyFont36", CFont);
     m_player_stand = COPY_RESOURCE("Stand_Player", CImage);
@@ -139,10 +140,23 @@ void Talk::Update()
                     }
                 }
 
-                // エンディング1へ移行する
-                if (m_start_ending1) {
-                    // ここに後でEndingオブジェクトの生成処理を追加する
-                    new Ending(0);
+                // 会話終了後に下人との戦闘を開始
+                if (m_start_geninn_battle)
+                {
+                    Geninn* geninn =
+                        dynamic_cast<Geninn*>(Base::FindObject(eType_Geninn));
+
+                    if (geninn != nullptr)
+                    {
+                        geninn->StartBattle();
+                    }
+                }
+
+                // 指定されたエンディングへ移行する
+                if (m_ending_type >= 0)
+                {
+                    new Ending(m_ending_type);
+
                 }
 
                 SetKill();

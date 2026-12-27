@@ -16,19 +16,42 @@ Ending::Ending(int endingType) : Base(eType_Ending)
     m_textTimer = 0;
     m_textFinished = false;
 
+    m_waitNextLine = false;
+
     // 背景画像の読み込み
     m_img[0] = COPY_RESOURCE("Ending1", CImage);
-    m_img[0].SetSize(SCREEN_WIDTH, SCREEN_HEIGHT);
-    m_img[0].SetPos(0, 0);
+    m_img[1] = COPY_RESOURCE("Ending2", CImage);
+   // m_img[2] = COPY_RESOURCE("Ending3", CImage);
+   // m_img[3] = COPY_RESOURCE("Ending4", CImage);
+
+    for (int i = 0; i < 4; i++)
+    {
+        m_img[i].SetSize(SCREEN_WIDTH, SCREEN_HEIGHT);
+        m_img[i].SetPos(0, 0);
+    }
 
 
     if (m_endingType == eEnding_1)
     {
         m_textList =
         {
-            "長い旅の果てに、主人公は羅生門へとたどり着いた。\nそこには一人の男が立っていた。",
-            "男は静かに主人公を見つめていた。",
-            "そして、物語は幕を閉じる。"
+            "少女は、それきり何も言わずに、急な梯子を一段ずつ降りて行った。\n\n"
+            "門の下へ出ると、あれほど激しく降っていた雨はすっかり上がり、\n"
+            "雲の切れ間から、眩しい程澄んだ陽の光が差し込んでいた。\n"
+            "雨に洗われた朱塗りの柱も、ぬかるんだ石畳も、\n"
+            "まるで何事もなかったかのように明るく照らし出されている。",
+
+            "もっとも、空が晴れたところで、この荒れ果てた京都の町が変わる\nわけではない。\n"
+            "明日からの糧一つ持たない少女の行く末に、何の保証もないことは同じだ。\n\n"
+            "それでも少女は、眩しそうに一度だけ空を見上げると、もう二度と羅生門を\n"
+            "振り返らなかった。",
+
+            "空っぽだったはずの胸の奥に、自ら選んだ小さな意志を抱えたまま、\n"
+            "光の差す大路へと歩き出した。",
+
+
+
+
         };
     }
     else if (m_endingType == eEnding_2)
@@ -37,6 +60,22 @@ Ending::Ending(int endingType) : Base(eType_Ending)
         {
             "エンディング2の文章1",
             "エンディング2の文章2"
+        };
+    }
+    else if (m_endingType == eEnding_3)
+    {
+        m_textList =
+        {
+            "エンディング3の文章1",
+            "エンディング3の文章2"
+        };
+    }
+    else if (m_endingType == eEnding_4)
+    {
+        m_textList =
+        {
+            "エンディング4の文章1",
+            "エンディング4の文章2"
         };
     }
 
@@ -87,17 +126,27 @@ void Ending::Update()
     {
         if (m_textFinished) return;
 
+        int textSize =
+            (int)m_textList[m_textIndex].length();
+
         // Zキーが押された
         if (PUSH(CInput::eButton1))
         {
-            // 文章が途中なら全文表示
-            if (m_dispLen < (int)m_textList[m_textIndex].length())
+            // 改行位置で待機している場合
+            if (m_waitNextLine)
             {
-                m_dispLen =
-                    (int)m_textList[m_textIndex].length();
+                // 連続している改行をまとめて飛ばす
+                while (m_dispLen < (int)m_textList[m_textIndex].length() &&
+                    m_textList[m_textIndex][m_dispLen] == '\n')
+                {
+                    m_dispLen++;
+                }
+
+                m_waitNextLine = false;
+                m_textTimer = 0;
             }
-            // 全文表示済みなら次の文章へ
-            else
+            // 文章が最後まで表示されている場合
+            else if (m_dispLen >= textSize)
             {
                 m_textIndex++;
 
@@ -108,14 +157,29 @@ void Ending::Update()
                     return;
                 }
 
-                // 次の文章を最初から表示
                 m_dispLen = 0;
                 m_textTimer = 0;
             }
+            // 文字が途中なら現在の行を一気に表示
+            else
+            {
+                size_t nextLine =
+                    m_textList[m_textIndex].find('\n', m_dispLen);
+
+                if (nextLine != std::string::npos)
+                {
+                    m_dispLen = (int)nextLine;
+                    m_waitNextLine = true;
+                }
+                else
+                {
+                    m_dispLen = textSize;
+                }
+            }
         }
 
-        // 1文字ずつ表示
-        if (m_dispLen < (int)m_textList[m_textIndex].length())
+        // 改行待機中でなければ文字を流す
+        if (!m_waitNextLine && m_dispLen < textSize)
         {
             if (++m_textTimer >= 3)
             {
@@ -124,25 +188,22 @@ void Ending::Update()
                 unsigned char c =
                     (unsigned char)m_textList[m_textIndex][m_dispLen];
 
-                // 改行
+                // 改行に到達したら停止
                 if (c == '\n')
                 {
-                    m_dispLen++;
+                    m_waitNextLine = true;
                 }
-                // Shift-JISの日本語
+                // 日本語（Shift-JIS）
                 else if ((c >= 0x81 && c <= 0x9F) ||
                     (c >= 0xE0 && c <= 0xFC))
                 {
                     m_dispLen += 2;
                 }
-                // 半角英数字など
+                // 半角英数字
                 else
                 {
                     m_dispLen++;
                 }
-
-                int textSize =
-                    (int)m_textList[m_textIndex].length();
 
                 if (m_dispLen > textSize)
                 {
@@ -207,9 +268,9 @@ void Ending::Draw()
                 sub.substr(start, end - start);
 
             // 黒文字で描画
-            FONT("MyFont36")->Draw(
+            FONT("MyFont60")->Draw(
                 180,
-                780 + line * 55,
+                780 + line * 55 - 400,
                 0.0f, 0.0f, 0.0f,
                 "%s",
                 lineText.c_str()
@@ -223,10 +284,10 @@ void Ending::Draw()
         }
 
         // 次の文章へ進める合図
-        if (m_dispLen >=
-            (int)m_textList[m_textIndex].length())
+        if (m_waitNextLine ||
+            m_dispLen >= (int)m_textList[m_textIndex].length())
         {
-            FONT("MyFont36")->Draw(
+            FONT("MyFont60")->Draw(
                 1650,
                 1000,
                 0.3f, 0.3f, 0.3f,

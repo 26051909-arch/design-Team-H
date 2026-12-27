@@ -89,6 +89,15 @@ private:
     // 戦闘開始フラグ
     bool m_battle_started;
 
+    // 戦闘終了フラグ
+    bool m_battle_finished;
+
+    // 勝敗結果（true = 下人の敗北、false = 下人の勝利）
+    bool m_player_won;
+
+    // 戦闘後の会話を開始したか
+    bool m_result_talk_started;
+
     // 攻撃を一度だけ発生させるためのフラグ
     bool m_attack_created;
 
@@ -156,9 +165,22 @@ public:
     // プレイヤーから攻撃を受けたとき
     void TakeDamage(int damage, int type, int direction);
     
+    // プレイヤーが倒された場合
+    void SetPlayerDefeat()
+    {
+        if (m_battle_finished) return;
+
+        m_battle_finished = true;
+        m_player_won = false;
+    }
 
     float m_invincible_timer; // 無敵時間
 
     // アニメーションデータ
     static TexAnimData _anim_data[];
+
+
+    // 戦闘結果の取得
+    bool IsBattleFinished() const { return m_battle_finished; }
+    bool IsPlayerWon() const { return m_player_won; }
 };

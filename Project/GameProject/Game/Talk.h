@@ -48,7 +48,17 @@ private:
 
     bool m_open_shop_after;
 
-    bool m_start_ending1;
+    // 会話終了後に移行するエンディング
+    // -1 = エンディングなし
+    //  0 = Ending1
+    //  1 = Ending2
+    //  2 = Ending3
+    //  3 = Ending4
+    int m_ending_type;
+
+
+    // 会話終了後に下人との戦闘を開始するか
+    bool m_start_geninn_battle;
 
 public:
     /// <summary>
@@ -56,7 +66,7 @@ public:
     /// </summary>
     /// <param name="list">流したい会話データのリスト</param>
     /// <param name="partner">右側に立たせる相手（省略するとひとりごと）</param>
-    Talk(const std::vector<TalkData>& list, int partner = ePartner_None, bool openShopAfter = false, bool startEnding1 = false);
+    Talk(const std::vector<TalkData>& list, int partner = ePartner_None, bool openShopAfter = false, int endingType = -1, bool startGeninnBattle = false);
 
     void Update();
     void Draw();

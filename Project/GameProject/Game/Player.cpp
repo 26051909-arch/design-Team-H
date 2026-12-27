@@ -661,8 +661,16 @@ void Player::StateDown()
         }
         else
         {
-            // ステージ999なら通常の死亡処理
-            SetKill();
+            Geninn* geninn = dynamic_cast<Geninn*>(
+                Base::FindObject(eType_Geninn)
+                );
+
+            if (geninn != nullptr)
+            {
+                geninn->SetPlayerDefeat();
+            }
+
+           // SetKill();
         }
     }
 }
@@ -1364,19 +1372,38 @@ void Player::Collision(Base* b) {
 
 
                         };
-                        new Talk(talkList, ePartner_Genin, false, true);
+                        new Talk(talkList, ePartner_None, false, 0);
                     }
                     // 髪の束を1本以上持っている場合
                     else
                     {
                         talkList = {
-                            { eSpeaker_Player, "あなたが、この場所の主ですか？" },
-                            { eSpeaker_Genin, "よくここまで辿り着いたな。" },
-                            { eSpeaker_Player, "もう逃げるつもりはありません。" },
+                       
+                            { eSpeaker_Genin, "女一人、こんなところで何をしている。" },
+                            { eSpeaker_Player, "…。" },
+                            { eSpeaker_Genin, "その手に持っているのは髪か？\nまさか、死人の髪ではないだろうな？" },
+                            { eSpeaker_Genin, "噂には聞いていたが…。\nこれだけ無法な土地になれば、おかしなことではないな。" },
+                            { eSpeaker_Player, "あなたは？" },
+                            { eSpeaker_Genin, "俺は主人に暇を出されて、行き場が無くなったんだ。" },
+                            { eSpeaker_Genin, "このまま飢えて死ぬか、悪人になって生き延びるか。\nそんな事を考えていたら、雨になってな。\nここで雨を凌いでいる。" },
+                            { eSpeaker_Genin, "で、その髪をどうするつもりだ？" },
+                            { eSpeaker_Player, "これはカツラにして売るの。" },
+                            { eSpeaker_Genin, "正気か？いくら何でも罰当たりすぎるだろう。" },
+                            { eSpeaker_Player, "罰当たり？生きる為にはそんなこと言ってる余裕なんて\n無い。" },
+                            { eSpeaker_Player, "あなたみたいに、主に暇を出されただけの男なら、\nまだ他にも生き方を選べるでしょうけどね。" },
+                            { eSpeaker_Genin, "言ってくれる。お前は死体から髪を取って心が痛まない\nのか？" },
+                            { eSpeaker_Player, "私の主は生きてた頃は蛇を「干魚だ」なんて嘘を\nついて売りさばいてた。" },
+                            { eSpeaker_Player, "まともに生きてこなかった人間の死体をどうしようが\nどうでもいいでしょ。" },
+                            { eSpeaker_Genin, "…。そうか。" },
+                            { eSpeaker_Genin, "これから、どんな選択ができようが俺は今が大変なんだ。" },
+
+
+
+
                         };
                     }
 
-                    new Talk(talkList, ePartner_Genin, false);
+                    new Talk(talkList, ePartner_Genin, false, -1, true);
 
                     m_stage999TalkPlayed = true;
                 }

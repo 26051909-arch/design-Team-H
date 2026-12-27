@@ -175,12 +175,15 @@ void Init(void)
 	//画像
 	// エンディング画像
 	ADD_RESOURCE("Ending1", CImage::CreateImage("Image/Ending/Ending1.png"));
-	//ADD_RESOURCE("Ending1", CImage::CreateImage("Image/Player/PlayerKaiwa.png"));
+	ADD_RESOURCE("Ending2", CImage::CreateImage("Image/Ending/Ending2.png"));
+
 
 	//フォント
 	ADD_RESOURCE("TitleFont", CFont::CreateInstance("TitleFont", "C:\\Windows\\Fonts\\msgothic.ttc", 32));
 	ADD_RESOURCE("MyFont", CFont::CreateInstance("MyFont", "Font/x12y16pxMaruMonica.ttf", 24));
 	ADD_RESOURCE("MyFont36", CFont::CreateInstance("MyFont36", "Font/x12y16pxMaruMonica.ttf", 36));
+	ADD_RESOURCE("MyFont48", CFont::CreateInstance("MyFont48", "Font/x12y16pxMaruMonica.ttf", 48));
+	ADD_RESOURCE("MyFont60", CFont::CreateInstance("MyFont60", "Font/x12y16pxMaruMonica.ttf", 60));
 
 
 	
