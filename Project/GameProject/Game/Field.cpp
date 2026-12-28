@@ -486,33 +486,7 @@ void Field::Update() {
         if (!g_stage1BornCreated)
         {
             new Born(CVector2D(960, 700));
-            new Born(CVector2D(100, 700));
-            new Born(CVector2D(150, 700));
-            new Born(CVector2D(200, 700));
-            new Born(CVector2D(250, 700));
-            new Born(CVector2D(300, 700));
-            new Born(CVector2D(350, 700));
-            new Born(CVector2D(400, 700));
-            new Born(CVector2D(450, 700));
-            new Born(CVector2D(500, 700));
-            new Born(CVector2D(550, 700));
-            new Born(CVector2D(600, 700));
-            new Born(CVector2D(650, 700));
-            new Born(CVector2D(700, 700));
-            new Born(CVector2D(750, 700));
-            new Born(CVector2D(800, 700));
-            new Born(CVector2D(850, 700));
-            new Born(CVector2D(900, 700));
-            new Born(CVector2D(1000, 700));
-            new Born(CVector2D(1050, 700));
-            new Born(CVector2D(1100, 700));
-            new Born(CVector2D(1150, 700));
-            new Born(CVector2D(1200, 700));
-            new Born(CVector2D(1300, 700));
-            new Born(CVector2D(1400, 700));
-            new Born(CVector2D(1500, 700));
-            new Born(CVector2D(1600, 700));
-
+           
             g_stage1BornCreated = true;
         }  
 
