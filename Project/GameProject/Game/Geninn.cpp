@@ -38,7 +38,7 @@ Geninn::Geninn(const CVector2D& pos) :Base(eType_Geninn)
 
     //HP‚Ì‰Šú‰»
     //m_max_hp = 270.0f;
-    m_max_hp = 50.0f;
+    m_max_hp = 200.0f;
     m_hp = m_max_hp;
 
     // ‰Šúó‘Ô
