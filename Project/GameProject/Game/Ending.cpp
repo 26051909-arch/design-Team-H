@@ -22,7 +22,7 @@ Ending::Ending(int endingType) : Base(eType_Ending)
     m_img[0] = COPY_RESOURCE("Ending1", CImage);
     m_img[1] = COPY_RESOURCE("Ending2", CImage);
     m_img[2] = COPY_RESOURCE("Ending3", CImage);
-   // m_img[3] = COPY_RESOURCE("Ending4", CImage);
+    m_img[3] = COPY_RESOURCE("Ending4", CImage);
 
     for (int i = 0; i < 4; i++)
     {
@@ -30,14 +30,24 @@ Ending::Ending(int endingType) : Base(eType_Ending)
         m_img[i].SetPos(0, 0);
     }
 
-    // エンディング3だけ大きくする
+    // エンディング3・４だけ大きくする
     m_img[2].SetSize(
+        SCREEN_WIDTH * 1.2f,
+        SCREEN_HEIGHT * 1.2f
+    );
+
+    m_img[3].SetSize(
         SCREEN_WIDTH * 1.2f,
         SCREEN_HEIGHT * 1.2f
     );
 
     // 画面中央に配置する
     m_img[2].SetPos(
+        -SCREEN_WIDTH * 0.1f,
+        -SCREEN_HEIGHT * 0.1f
+    );
+
+    m_img[3].SetPos(
         -SCREEN_WIDTH * 0.1f,
         -SCREEN_HEIGHT * 0.1f
     );
@@ -114,8 +124,15 @@ Ending::Ending(int endingType) : Base(eType_Ending)
     {
         m_textList =
         {
-            "エンディング4の文章1",
-            "エンディング4の文章2"
+            "少女は呆然と頭を抱える下人を横目に、奪い取った髪を抱えて\n"
+            "急な梯子を駆け下りて門を後にした。",
+
+            "数年後、大路の一等地に貴族御用達の添え髪専門店が建った。\n"
+            "その数カ月後には、その店の店主が巨万の富を築いたとの噂までも流れた。",
+
+            "もっとも、その添え髪の原料がどこから来たのかーー\n"
+            "そして誰から来たのかを、気にする者は誰もいなかった。",
+
         };
     }
 
@@ -314,7 +331,7 @@ void Ending::Draw()
             float b = 0.0f;
 
             // エンディング2だけ白色
-            if (m_endingType == eEnding_2 || m_endingType == eEnding_3)
+            if (m_endingType == eEnding_2 || m_endingType == eEnding_3 || m_endingType == eEnding_4)
             {
                 r = 1.0f;
                 g = 1.0f;
@@ -330,7 +347,7 @@ void Ending::Draw()
                 textY -= 150;
             }
 
-            // エンディング2だけ上に移動
+            // エンディング3だけ下に移動
             if (m_endingType == eEnding_3)
             {
                 textY += 130;
@@ -363,7 +380,7 @@ void Ending::Draw()
             float b = 0.0f;
 
             // エンディング2だけ白色
-            if (m_endingType == eEnding_2 || m_endingType == eEnding_3)
+            if (m_endingType == eEnding_2 || m_endingType == eEnding_3 || m_endingType == eEnding_4)
             {
                 r = 1.0f;
                 g = 1.0f;

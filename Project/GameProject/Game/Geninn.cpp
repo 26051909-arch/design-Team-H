@@ -695,8 +695,18 @@ void Geninn::Update()
                 if (hairCount >= 23)
                 {
                     talkList = {
-                        { eSpeaker_Player, "これで、すべて集まった……。" },
-                        { eSpeaker_Genin, "そうか……。" },
+                        { eSpeaker_Player, "はぁ…はぁ…甘くみないで。" },
+                        { eSpeaker_Genin, "どうして…俺が負けたんだ…。" },
+                        { eSpeaker_Player, "私はいつ命を落とすか分からない場所で生きてきた。\nさっき悪人になることを決めたあなたとは生き抜く力が違うの。" },
+                        { eSpeaker_Genin, "ははは…。どうする？俺を殺すか…？" },
+                        { eSpeaker_Player, "命は奪わない。\nだけど、あなたの髪は貰っていく。"},
+                        { eSpeaker_Genin, "やめろっ…！\n俺は死人じゃない！" },
+                        { eSpeaker_Player, "死人と同じようなものでしょ。\nあなたみたいな碌でも無い人間が傷つこうが、人は気にしな\nいし。" },
+                        { eSpeaker_Player, "私からしたら好都合なの。" },
+
+
+
+
                     };
 
                     endingType = 3;
@@ -705,8 +715,8 @@ void Geninn::Update()
                 else
                 {
                     talkList = {
-                        { eSpeaker_Player, "はぁ…はぁ…甘くみないで" },
-                        { eSpeaker_Genin, "どうして…俺が負けたんだ…" },
+                        { eSpeaker_Player, "はぁ…はぁ…甘くみないで。" },
+                        { eSpeaker_Genin, "どうして…俺が負けたんだ…。" },
                         { eSpeaker_Player, "私はいつ命を落とすか分からない場所で生きてきた。\nさっき悪人になることを決めたあなたとは生き抜く力が違うの。" },
                         { eSpeaker_Genin, "ははは…。どうする？俺を殺すか…？" },
                         { eSpeaker_Player, "命は奪わない。\nだけど、刀は貰っていくから。"},
