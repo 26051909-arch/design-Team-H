@@ -37,7 +37,8 @@ Geninn::Geninn(const CVector2D& pos) :Base(eType_Geninn)
     m_rect = CRect(-24, -79, 24, 0);
 
     //HPの初期化
-    m_max_hp = 270.0f;
+    //m_max_hp = 270.0f;
+    m_max_hp = 50.0f;
     m_hp = m_max_hp;
 
     // 初期状態
@@ -641,6 +642,18 @@ void Geninn::Update()
     if (g_currentStage != m_stage)
         return;
 
+
+    // プレイヤー敗北時は下人を待機状態にする
+    if (m_battle_finished && !m_player_won)
+    {
+        m_state = eState_Idle;
+
+        m_vec.x = 0;
+        m_vec.y = 0;
+    }
+
+
+
     // ボス戦終了後の会話を一度だけ開始
     if (m_battle_finished && !m_result_talk_started)
     {
@@ -705,6 +718,29 @@ void Geninn::Update()
     }
 
     m_pos_old = m_pos;
+
+
+    // 勝敗が決まった後は通常の行動を止める
+    if (m_battle_finished)
+    {
+        if (m_player_won)
+        {
+            // プレイヤー勝利：死亡アニメーションを再生
+            if (m_state == eState_Death)
+            {
+                StateDeath();
+            }
+        }
+        else
+        {
+            // プレイヤー敗北：待機アニメーションで停止
+            SetGeninnAnimation(GetIdleAnimation());
+        }
+
+        m_img.UpdateAnimation();
+        return;
+    }
+
 
     switch (m_state)
     {

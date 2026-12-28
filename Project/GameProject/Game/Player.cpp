@@ -1388,14 +1388,17 @@ void Player::Collision(Base* b) {
                             { eSpeaker_Genin, "このまま飢えて死ぬか、悪人になって生き延びるか。\nそんな事を考えていたら、雨になってな。\nここで雨を凌いでいる。" },
                             { eSpeaker_Genin, "で、その髪をどうするつもりだ？" },
                             { eSpeaker_Player, "これはカツラにして売るの。" },
-                            { eSpeaker_Genin, "正気か？いくら何でも罰当たりすぎるだろう。" },
-                            { eSpeaker_Player, "罰当たり？生きる為にはそんなこと言ってる余裕なんて\n無い。" },
-                            { eSpeaker_Player, "あなたみたいに、主に暇を出されただけの男なら、\nまだ他にも生き方を選べるでしょうけどね。" },
-                            { eSpeaker_Genin, "言ってくれる。お前は死体から髪を取って心が痛まない\nのか？" },
+                            { eSpeaker_Genin, "正気か？いくら何でも罰当たりすぎるだろう。\n…お前は死体から髪を取って心が痛まないのか？" },
+                            { eSpeaker_Player, "心が痛む痛まないの話じゃない。"},
                             { eSpeaker_Player, "私の主は生きてた頃は蛇を「干魚だ」なんて嘘を\nついて売りさばいてた。" },
-                            { eSpeaker_Player, "まともに生きてこなかった人間の死体をどうしようが\nどうでもいいでしょ。" },
-                            { eSpeaker_Genin, "…。そうか。" },
-                            { eSpeaker_Genin, "これから、どんな選択ができようが俺は今が大変なんだ。" },
+                            { eSpeaker_Player, "まともに生きれない人間はこうやって生きるしかない。\n仕方ないでしょう。" },
+                            { eSpeaker_Genin, "なるほどな。仕方ないか…。" },
+                            { eSpeaker_Genin, "俺にも、どうやらまともに生きる道は残されていないようだ。\nお前の言う通り、生きる為には仕方がない。" },
+                            { eSpeaker_Player, "何…急に…" },
+                            { eSpeaker_Genin, "なら、俺が今ここでお前から着物と髪を奪い取っても、\n恨んでくれるなよ。" },
+                            { eSpeaker_Genin, "俺もそうしなければ、飢え死にする体なんだ。\n恨むなら、この理不尽な世の中を恨むんだな。" },
+                            { eSpeaker_Player, "…！" },
+
 
 
 
@@ -1467,8 +1470,8 @@ void Player::Collision(Base* b) {
                 std::vector<TalkData> talkList = {
                     { eSpeaker_Player, "綺麗な髪。" },
                     { eSpeaker_Player, "売ればお金になりそう。" },
-                    { eSpeaker_Player, "…ごめんなさい" },
-                    { eSpeaker_Player, "でも私には何も無いから、こんな風に意地汚く生きていく\nしかないんです" },
+                    { eSpeaker_Player, "…ごめんなさい。" },
+                    { eSpeaker_Player, "私には何も無いから、こんな風に意地汚く生きていく\nしかないんです。" },
                     { eSpeaker_Player, "……\n他の場所を探せば髪の毛の残った死体があるかも。" },
 
                 };
@@ -1692,7 +1695,7 @@ static TexAnim _deathMae[] = {
     {92,6},
     {93,6},
     {94,6},
-    {95,6},
+   // {95,6},
 };
 
 static TexAnim _deathUshiro[] = {
@@ -1701,7 +1704,7 @@ static TexAnim _deathUshiro[] = {
     {98,6},
     {99,6},
     {100,6},
-    {101,6},
+   // {101,6},
 };
 
 static TexAnim _deathYoko[] = {
