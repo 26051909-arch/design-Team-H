@@ -176,6 +176,7 @@ void Init(void)
 	// エンディング画像
 	ADD_RESOURCE("Ending1", CImage::CreateImage("Image/Ending/Ending1.png"));
 	ADD_RESOURCE("Ending2", CImage::CreateImage("Image/Ending/Ending2.png"));
+	ADD_RESOURCE("Ending3", CImage::CreateImage("Image/Ending/Ending3.png"));
 
 
 	//フォント

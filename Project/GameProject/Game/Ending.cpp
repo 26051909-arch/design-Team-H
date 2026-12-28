@@ -21,7 +21,7 @@ Ending::Ending(int endingType) : Base(eType_Ending)
     // 背景画像の読み込み
     m_img[0] = COPY_RESOURCE("Ending1", CImage);
     m_img[1] = COPY_RESOURCE("Ending2", CImage);
-   // m_img[2] = COPY_RESOURCE("Ending3", CImage);
+    m_img[2] = COPY_RESOURCE("Ending3", CImage);
    // m_img[3] = COPY_RESOURCE("Ending4", CImage);
 
     for (int i = 0; i < 4; i++)
@@ -29,6 +29,18 @@ Ending::Ending(int endingType) : Base(eType_Ending)
         m_img[i].SetSize(SCREEN_WIDTH, SCREEN_HEIGHT);
         m_img[i].SetPos(0, 0);
     }
+
+    // エンディング3だけ大きくする
+    m_img[2].SetSize(
+        SCREEN_WIDTH * 1.2f,
+        SCREEN_HEIGHT * 1.2f
+    );
+
+    // 画面中央に配置する
+    m_img[2].SetPos(
+        -SCREEN_WIDTH * 0.1f,
+        -SCREEN_HEIGHT * 0.1f
+    );
 
 
     if (m_endingType == eEnding_1)
@@ -58,8 +70,22 @@ Ending::Ending(int endingType) : Base(eType_Ending)
     {
         m_textList =
         {
-            "エンディング2の文章1",
-            "エンディング2の文章2"
+            "下人は素早く、少女の着物と髪を剥ぎ取った。\n"
+            "それから、足にしがみつこうとした少女を手荒く奥に蹴り飛ばした。\n\n"
+            "剥ぎ取った茜色の着物と髪の毛をわきに抱えて、またたく間に\n"
+            "急な梯子を夜の底へ駆け下りた。",
+
+            "しばらく死んだように倒れていた少女がカビ臭い床から裸の体を\n"
+            "起こしたのは、それから間もなくの事である。\n\n"
+            "錫杖のような足を引きずりながら、梯子の口まで這って行った。\n"
+            "そうして、そこから門の下を覗き込んだ。",
+
+            "下にはただ、黒洞々たる夜とくすんだ鏡のような水溜まりがある。\n"
+            "少女はただ水溜まりに映る髪と服を失った自分を見ていた。",
+
+            "下人の行方は、誰も知らない。",
+
+
         };
     }
     else if (m_endingType == eEnding_3)
@@ -267,11 +293,34 @@ void Ending::Draw()
             std::string lineText =
                 sub.substr(start, end - start);
 
-            // 黒文字で描画
+            
+            // エンディングの種類によって文字色を変更
+            float r = 0.0f;
+            float g = 0.0f;
+            float b = 0.0f;
+
+            // エンディング2だけ白色
+            if (m_endingType == eEnding_2 || m_endingType == eEnding_3)
+            {
+                r = 1.0f;
+                g = 1.0f;
+                b = 1.0f;
+            }
+
+            // エンディングの種類によって文字の描画位置を変更
+            int textY = 780 - 400;
+
+            // エンディング2だけ上に移動
+            if (m_endingType == eEnding_2)
+            {
+                textY -= 150;
+            }
+
+            // 文字を描画
             FONT("MyFont60")->Draw(
                 180,
-                780 + line * 55 - 400,
-                0.0f, 0.0f, 0.0f,
+                textY + line * 55,
+                r, g, b,
                 "%s",
                 lineText.c_str()
             );
@@ -287,10 +336,25 @@ void Ending::Draw()
         if (m_waitNextLine ||
             m_dispLen >= (int)m_textList[m_textIndex].length())
         {
+
+            // エンディングの種類によって文字色を変更
+            float r = 0.0f;
+            float g = 0.0f;
+            float b = 0.0f;
+
+            // エンディング2だけ白色
+            if (m_endingType == eEnding_2 || m_endingType == eEnding_3)
+            {
+                r = 1.0f;
+                g = 1.0f;
+                b = 1.0f;
+            }
+
+
             FONT("MyFont60")->Draw(
                 1650,
                 1000,
-                0.3f, 0.3f, 0.3f,
+                r, g, b,
                 "▼[Z]"
             );
         }

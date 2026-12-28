@@ -671,8 +671,11 @@ void Geninn::Update()
             if (!m_player_won)
             {
                 talkList = {
-                    { eSpeaker_Genin, "お前の負けだ。" },
-                    { eSpeaker_Player, "……。" },
+                    
+                    { eSpeaker_Player, "やめてっ！" },
+                    { eSpeaker_Genin, "悪く思うなよ。俺も生きるのに必死なんだ。" },
+                    
+
                 };
 
                 endingType = 1;
@@ -696,8 +699,15 @@ void Geninn::Update()
                 else
                 {
                     talkList = {
-                        { eSpeaker_Player, "まだ足りない……。" },
-                        { eSpeaker_Genin, "……。" },
+                        { eSpeaker_Player, "はぁ…はぁ…甘くみないで" },
+                        { eSpeaker_Genin, "どうして…俺が負けたんだ…" },
+                        { eSpeaker_Player, "私はいつ命を落とすか分からない場所で生きてきた。\nさっき悪人になることを決めたあなたとは生き抜く力が違うの。" },
+                        { eSpeaker_Genin, "ははは…。どうする？俺を殺すか…？" },
+                        { eSpeaker_Player, "命は奪わない。\nだけど、刀は貰っていくから。"},
+                        { eSpeaker_Player, "売れば少しはお金になるし、これからの護身にもなるでしょ？" },
+                        { eSpeaker_Genin, "くそっ…待て…！" },
+
+
                     };
 
                     endingType = 2;
