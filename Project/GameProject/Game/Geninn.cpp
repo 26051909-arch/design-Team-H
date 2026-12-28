@@ -624,16 +624,22 @@ void Geninn::StateDamage()
 // 死亡
 void Geninn::StateDeath()
 {
-    SetGeninnAnimation(GetDeathAnimation(), false);
+    int anim = GetDeathAnimation();
 
-    // アニメーションが最後まで再生されたら停止
+    // 死亡アニメーションを開始
+    if (m_anim != anim)
+    {
+        m_anim = anim;
+        m_img.ChangeAnimation(anim, false);
+    }
+
+    // アニメーション終了確認
     if (m_img.CheckAnimationEnd())
     {
-        // 最後のコマで止める
-        // SetKill()は呼ばない
+        // ここではSetKill()しない
+        // 会話・エンディングへ進むため
     }
 }
-
 
 // 更新
 void Geninn::Update()
@@ -1188,7 +1194,11 @@ static TexAnim _damageLeft[] =
 
 static TexAnim _deathMae[] =
 {
-    {0, 1},
+    {216, 3},
+    {217, 3},
+    {218, 3},
+    {219, 3},
+
 };
 
 static TexAnim _deathUshiro[] =
