@@ -40,6 +40,9 @@ Title::Title() : Base(eType_Title)
     m_title_img = COPY_RESOURCE("TitleName", CImage);
     m_tree1 = COPY_RESOURCE("Tree1", CImage);
     m_tree2 = COPY_RESOURCE("Tree1", CImage);
+    m_human1 = COPY_RESOURCE("Human1", CImage);
+    m_human2 = COPY_RESOURCE("Human2", CImage);
+
 
 
     // âÊñ ÉTÉCÉYÇ…çáÇÌÇπÇÈ
@@ -49,12 +52,17 @@ Title::Title() : Base(eType_Title)
     m_title_img.SetSize(1200, 400);
     m_tree1.SetSize(600, 490);
     m_tree2.SetSize(600, 490);
+    m_human1.SetSize(200, 200);
+    m_human2.SetSize(240, 240);
 
 
     // âÊëúÇÃíÜêS
     m_tree1.SetCenter(280, 240);
     m_tree2.SetCenter(280, 240);
     m_rashomon_img.SetCenter(960, 540);
+    m_human1.SetCenter(100, 100);
+    m_human2.SetCenter(120, 120);
+
     m_ground_img.SetCenter(960, 540);
     m_rain_img.SetCenter(960, 540);
     m_title_img.SetCenter(600, 150);
@@ -65,6 +73,9 @@ Title::Title() : Base(eType_Title)
     m_tree1.SetPos(CVector2D(200, 850));
     m_tree2.SetPos(CVector2D(1720, 850));
     m_rashomon_img.SetPos(CVector2D(960, 600));
+    m_human1.SetPos(CVector2D(1170, 920));
+    m_human2.SetPos(CVector2D(280, 890));
+
     m_ground_img.SetPos(CVector2D(960, 540));
     m_rain_img.SetPos(CVector2D(960, 540));
     m_title_img.SetPos(CVector2D(960, 250));
@@ -158,6 +169,12 @@ void Title::Draw()
 
     // îwåi
     m_rashomon_img.Draw();
+
+
+    //êl
+    m_human1.Draw();
+    m_human2.Draw();
+
 
     // âJ
     m_rain_img.Draw();

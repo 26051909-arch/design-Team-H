@@ -191,6 +191,8 @@ void Init(void)
 	ADD_RESOURCE("TitleName", CImage::CreateImage("Image/Title/fude_óÖê∂ñÂ.png"));
 	ADD_RESOURCE("TitleGround", CImage::CreateImage("Image/Title/pngwing.com.png"));
 	ADD_RESOURCE("Tree1", CImage::CreateImage("Image/Title/tree1.png"));
+	ADD_RESOURCE("Human1", CImage::CreateImage("Image/Title/Human1.png"));
+	ADD_RESOURCE("Human2", CImage::CreateImage("Image/Title/Human2.png"));
 
 
 

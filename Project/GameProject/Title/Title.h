@@ -22,6 +22,10 @@ private:
     CImage m_tree1;
     CImage m_tree2;
 
+    //l‚Ì‰æ‘œ
+    CImage m_human1;
+    CImage m_human2;
+
 
 
     // —‹‚Ì‰‰o
