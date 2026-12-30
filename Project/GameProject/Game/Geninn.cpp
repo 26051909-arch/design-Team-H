@@ -816,6 +816,10 @@ void Geninn::Draw()
     m_img.SetPos(m_pos);
     m_img.Draw();
 
+    // 戦闘開始前はHPを表示しない
+    if (!m_battle_started)
+        return;
+
     // HPバーの位置とサイズ
     CVector2D hpPos(440, 850);
     CVector2D hpSize(1040, 20);

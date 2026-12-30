@@ -312,6 +312,31 @@ void Ending::Draw()
         int line = 0;
         int start = 0;
 
+
+        // 白文字のエンディングだけ黒い背景を表示
+        if (m_endingType == eEnding_2 ||
+            m_endingType == eEnding_3 ||
+            m_endingType == eEnding_4)
+        {
+            int textY = 780 - 400;
+
+            if (m_endingType == eEnding_2)
+                textY -= 250;
+
+            if (m_endingType == eEnding_3)
+                textY += 50;
+
+            if (m_endingType == eEnding_4)
+                textY -= 50;
+
+            Utility::DrawQuad(
+                CVector2D(150, textY - 15),
+                CVector2D(1650, 420),
+                CVector4D(0.0f, 0.0f, 0.0f, 0.55f)
+            );
+        }
+
+
         while (start <= (int)sub.length())
         {
             int end = (int)sub.find('\n', start);
@@ -352,6 +377,7 @@ void Ending::Draw()
             {
                 textY += 130;
             }
+
 
             // 文字を描画
             FONT("MyFont60")->Draw(
