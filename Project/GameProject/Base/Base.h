@@ -1,5 +1,6 @@
 #pragma once
 enum {
+    eType_Opening,
     eType_Field,
     eType_Map,
     eType_Door,
@@ -34,6 +35,7 @@ enum {
     eType_UI,
     eType_Talk,
     eType_Ending,
+    eType_Title,
     eType_Scene,
 };
 

@@ -40,11 +40,13 @@
     <ClInclude Include="Game\Heal.h" />
     <ClInclude Include="Game\Inventory.h" />
     <ClInclude Include="Game\Menou.h" />
+    <ClInclude Include="Game\Opening.h" />
     <ClInclude Include="Game\PGuard.h" />
     <ClInclude Include="Game\Player.h" />
     <ClInclude Include="Game\PSlash.h" />
     <ClInclude Include="Game\Splash.h" />
     <ClInclude Include="Game\Talk.h" />
+    <ClInclude Include="Title\Title.h" />
     <ClInclude Include="Game\Trader.h" />
     <ClInclude Include="Game\UI.h" />
     <ClInclude Include="Global.h" />
@@ -71,11 +73,13 @@
     <ClCompile Include="Game\Heal.cpp" />
     <ClCompile Include="Game\Inventory.cpp" />
     <ClCompile Include="Game\Menou.cpp" />
+    <ClCompile Include="Game\Opening.cpp" />
     <ClCompile Include="Game\PGuard.cpp" />
     <ClCompile Include="Game\Player.cpp" />
     <ClCompile Include="Game\PSlash.cpp" />
     <ClCompile Include="Game\Splash.cpp" />
     <ClCompile Include="Game\Talk.cpp" />
+    <ClCompile Include="Title\Title.cpp" />
     <ClCompile Include="Game\Trader.cpp" />
     <ClCompile Include="Game\UI.cpp" />
     <ClCompile Include="main.cpp" />

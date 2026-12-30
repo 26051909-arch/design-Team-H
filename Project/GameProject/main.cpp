@@ -1,4 +1,5 @@
 #include "Base/Base.h"
+#include"Game/Opening.h"
 #include"Game/Player.h"
 #include"Game/PSlash.h"
 #include"Game/GhostY.h"
@@ -24,6 +25,7 @@
 #include"Game/GGuard.h"
 #include"Game/Talk.h"
 #include"Game/Ending.h"
+#include"Title/Title.h"
 #include"Game/Heal.h"
 
 #include"Game/Field.h"
@@ -172,12 +174,20 @@ void Init(void)
 	//会話用吹き出し
 	ADD_RESOURCE("Fukidashi", CImage::CreateImage("Image/UI/Fukidashi.png"));
 
+	//オープニング画像
+	ADD_RESOURCE("Opening", CImage::CreateImage("Image/Opening/Opening1.png"));
+
 	//画像
 	// エンディング画像
 	ADD_RESOURCE("Ending1", CImage::CreateImage("Image/Ending/Ending1.png"));
 	ADD_RESOURCE("Ending2", CImage::CreateImage("Image/Ending/Ending2.png"));
 	ADD_RESOURCE("Ending3", CImage::CreateImage("Image/Ending/Ending3.png"));
 	ADD_RESOURCE("Ending4", CImage::CreateImage("Image/Ending/Ending4.png"));
+
+
+	//タイトル画像
+	ADD_RESOURCE("Rashomon", CImage::CreateImage("Image/Title/Rashoumonn.png"));
+	ADD_RESOURCE("TitleRain", CImage::CreateImage("Image/Title/RainSprite.png", Title::_anim_data, 1200, 675));
 
 
 	//フォント
@@ -206,11 +216,10 @@ void Init(void)
 	SOUND("BGM")->Play(true);
 
 
-	new Player(CVector2D(960, 600), Player::eDirection_Mae);
-	//new GhostY(CVector2D(5 * MAP_TIP_SIZE, 6 * MAP_TIP_SIZE), GhostY::eDirection_Right);
-	new UI();
+	//new Player(CVector2D(960, 600), Player::eDirection_Mae);
+	//new UI();
 
-
+	new Title();
 
 
 
@@ -221,9 +230,9 @@ void Init(void)
 	ADD_RESOURCE("MapTip", CImage::CreateImage("Image/Field/new-Tiles/YukaTile.png"));
 
 	// ② フィールドの生成（これが ① より下に書かれているかチェック！）
-	new Field();
+	//new Field();
 
-	new Inventory();
+	//new Inventory();
 
 
 
