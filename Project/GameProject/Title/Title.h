@@ -18,6 +18,12 @@ private:
     // ‘è–¼‰æ‘œ
     CImage m_title_img;
 
+
+    // —‹‚Ì‰‰o
+    int m_lightningTimer;  // —‹‚ªŒõ‚é‚Ü‚Å‚ÌŠÔ
+    int m_lightningCount;  // Œõ‚Á‚Ä‚¢‚éŠÔ
+    bool m_lightningFlash; // —‹‚ªŒõ‚Á‚Ä‚¢‚é‚©
+
 public:
 
     Title();

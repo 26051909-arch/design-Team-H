@@ -35,31 +35,37 @@ Title::Title() : Base(eType_Title)
 {
     // 画像の読み込み
     m_rashomon_img = COPY_RESOURCE("Rashomon", CImage);
-   // m_ground_img = COPY_RESOURCE("TitleGround", CImage);
+    m_ground_img = COPY_RESOURCE("TitleGround", CImage);
     m_rain_img = COPY_RESOURCE("TitleRain", CImage);
-   // m_title_img = COPY_RESOURCE("TitleName", CImage);
+    m_title_img = COPY_RESOURCE("TitleName", CImage);
 
     // 画面サイズに合わせる
     m_rashomon_img.SetSize(1920, 1080);
-   // m_ground_img.SetSize(1920, 1080);
+    m_ground_img.SetSize(1920, 1080);
     m_rain_img.SetSize(1920, 1080);
-   // m_title_img.SetSize(800, 300);
+    m_title_img.SetSize(1200, 400);
 
     // 画像の中心
     m_rashomon_img.SetCenter(960, 540);
-   // m_ground_img.SetCenter(960, 540);
+    m_ground_img.SetCenter(960, 540);
     m_rain_img.SetCenter(960, 540);
-   // m_title_img.SetCenter(400, 150);
+    m_title_img.SetCenter(600, 150);
 
     // 画像の表示位置
-    m_rashomon_img.SetPos(CVector2D(960, 540));
-   // m_ground_img.SetPos(CVector2D(960, 540));
+    m_rashomon_img.SetPos(CVector2D(960, 600));
+    m_ground_img.SetPos(CVector2D(960, 540));
     m_rain_img.SetPos(CVector2D(960, 540));
-   // m_title_img.SetPos(CVector2D(960, 250));
+    m_title_img.SetPos(CVector2D(960, 250));
 
 
     // 雨のアニメーション設定
     m_rain_img.ChangeAnimation(0, true);
+
+
+    // 雷の初期化
+    m_lightningTimer = 0;
+    m_lightningCount = 0;
+    m_lightningFlash = false;
 }
 
 
@@ -69,6 +75,35 @@ void Title::Update()
 {
     // 雨のアニメーション更新
     m_rain_img.UpdateAnimation();
+
+
+    // -------------------------
+   // 雷の演出
+   // -------------------------
+
+    if (m_lightningFlash)
+    {
+        m_lightningCount++;
+
+        // 約6フレーム光らせる
+        if (m_lightningCount >= 6)
+        {
+            m_lightningFlash = false;
+            m_lightningCount = 0;
+        }
+    }
+    else
+    {
+        m_lightningTimer++;
+
+        // 約240フレームごとに雷を光らせる
+        if (m_lightningTimer >= 240)
+        {
+            m_lightningTimer = 0;
+            m_lightningFlash = true;
+            m_lightningCount = 0;
+        }
+    }
 
 
     // Enterキーを押したらオープニングへ
@@ -87,15 +122,27 @@ void Title::Update()
 // 描画
 void Title::Draw()
 {
-    // 背景
-    m_rashomon_img.Draw();
+   
 
     // 地面
-  //  m_ground_img.Draw();
+    m_ground_img.Draw();
+
+    // 雷の光
+    if (m_lightningFlash)
+    {
+        Utility::DrawQuad(
+            CVector2D(0, 0),
+            CVector2D(SCREEN_WIDTH, SCREEN_HEIGHT),
+            CVector4D(1.0f, 1.0f, 1.0f, 0.65f)
+        );
+    }
+
+    // 背景
+    m_rashomon_img.Draw();
 
     // 雨
     m_rain_img.Draw();
 
     // 題名
-  //  m_title_img.Draw();
+    m_title_img.Draw();
 }

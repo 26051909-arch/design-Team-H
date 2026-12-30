@@ -1229,12 +1229,20 @@ static TexAnim _deathUshiro[] =
 
 static TexAnim _deathRight[] =
 {
-    {0, 1},
+    {240, 3},
+    {241, 3},
+    {242, 3},
+    {243, 3},
+
 };
 
 static TexAnim _deathLeft[] =
 {
-    {0, 1},
+    {252, 3},
+    {253, 3},
+    {254, 3},
+    {255, 3},
+
 };
 
 

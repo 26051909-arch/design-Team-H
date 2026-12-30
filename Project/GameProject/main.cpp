@@ -188,6 +188,8 @@ void Init(void)
 	//タイトル画像
 	ADD_RESOURCE("Rashomon", CImage::CreateImage("Image/Title/Rashoumonn.png"));
 	ADD_RESOURCE("TitleRain", CImage::CreateImage("Image/Title/RainSprite.png", Title::_anim_data, 1200, 675));
+	ADD_RESOURCE("TitleName", CImage::CreateImage("Image/Title/fude_羅生門.png"));
+	ADD_RESOURCE("TitleGround", CImage::CreateImage("Image/Title/pngwing.com.png"));
 
 
 	//フォント
