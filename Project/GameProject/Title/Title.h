@@ -18,6 +18,11 @@ private:
     // ‘è–¼‰æ‘œ
     CImage m_title_img;
 
+    //–Ø‚Ì‰æ‘œ
+    CImage m_tree1;
+    CImage m_tree2;
+
+
 
     // —‹‚Ì‰‰o
     int m_lightningTimer;  // —‹‚ªŒõ‚é‚Ü‚Å‚ÌŠÔ

@@ -38,24 +38,37 @@ Title::Title() : Base(eType_Title)
     m_ground_img = COPY_RESOURCE("TitleGround", CImage);
     m_rain_img = COPY_RESOURCE("TitleRain", CImage);
     m_title_img = COPY_RESOURCE("TitleName", CImage);
+    m_tree1 = COPY_RESOURCE("Tree1", CImage);
+    m_tree2 = COPY_RESOURCE("Tree1", CImage);
+
 
     // 画面サイズに合わせる
     m_rashomon_img.SetSize(1920, 1080);
     m_ground_img.SetSize(1920, 1080);
     m_rain_img.SetSize(1920, 1080);
     m_title_img.SetSize(1200, 400);
+    m_tree1.SetSize(600, 490);
+    m_tree2.SetSize(600, 490);
+
 
     // 画像の中心
+    m_tree1.SetCenter(280, 240);
+    m_tree2.SetCenter(280, 240);
     m_rashomon_img.SetCenter(960, 540);
     m_ground_img.SetCenter(960, 540);
     m_rain_img.SetCenter(960, 540);
     m_title_img.SetCenter(600, 150);
+    
+
 
     // 画像の表示位置
+    m_tree1.SetPos(CVector2D(200, 850));
+    m_tree2.SetPos(CVector2D(1720, 850));
     m_rashomon_img.SetPos(CVector2D(960, 600));
     m_ground_img.SetPos(CVector2D(960, 540));
     m_rain_img.SetPos(CVector2D(960, 540));
     m_title_img.SetPos(CVector2D(960, 250));
+   
 
 
     // 雨のアニメーション設定
@@ -136,6 +149,12 @@ void Title::Draw()
             CVector4D(1.0f, 1.0f, 1.0f, 0.65f)
         );
     }
+
+    //左の木の表示
+    m_tree1.Draw();
+    //右の木の表示
+    m_tree2.Draw();
+
 
     // 背景
     m_rashomon_img.Draw();

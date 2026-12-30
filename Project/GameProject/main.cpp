@@ -190,6 +190,8 @@ void Init(void)
 	ADD_RESOURCE("TitleRain", CImage::CreateImage("Image/Title/RainSprite.png", Title::_anim_data, 1200, 675));
 	ADD_RESOURCE("TitleName", CImage::CreateImage("Image/Title/fude_óÖê∂ñÂ.png"));
 	ADD_RESOURCE("TitleGround", CImage::CreateImage("Image/Title/pngwing.com.png"));
+	ADD_RESOURCE("Tree1", CImage::CreateImage("Image/Title/tree1.png"));
+
 
 
 	//ÉtÉHÉìÉg
