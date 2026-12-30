@@ -319,16 +319,16 @@ void Geninn::SelectNextAction()
     m_attack_created = false;
 
     // 次の行動までの待機時間
-    m_action_timer = 0.8f;
+    m_action_timer = 0.7f;
 
     // プレイヤーの方向を向く
     SetDirectionToPlayer();
 
     // 15%の確率でガード
-    if (rand() % 100 < 15)
+    if (rand() % 100 < 19)
     {
         m_state = eState_Guard;
-        m_guard_timer = 0.8f;
+        m_guard_timer = 0.7f;
         return;
     }
 
@@ -616,7 +616,7 @@ void Geninn::StateDamage()
         m_damage_effect_created = false;
 
         m_state = eState_Idle;
-        m_action_timer = 0.5f;
+        m_action_timer = 0.3f;
     }
 }
 
@@ -999,7 +999,8 @@ void Geninn::TakeDamage(int damage, int type, int direction)
     }
 
 
-    // 通常ダメージ
+   
+   // 通常ダメージ
     m_hp = (std::max)(0.0f, m_hp - damage);
 
     if (m_hp <= 0.0f)
@@ -1014,12 +1015,21 @@ void Geninn::TakeDamage(int damage, int type, int direction)
     }
     else
     {
-        m_state = eState_Damage;
-        m_invincible_timer = 0.8f; // 1秒間無敵
-    }
+        // 無敵時間を設定
+        m_invincible_timer = 0.8f;
 
-    m_damage_effect_created = false;
-    m_attack_created = false;
+        // 回転攻撃中なら攻撃を中断しない
+        if (m_state == eState_RotateAttack)
+        {
+            return;
+        }
+
+        // それ以外は通常のダメージ状態へ
+        m_state = eState_Damage;
+
+        m_damage_effect_created = false;
+        m_attack_created = false;
+    }
 }
 
 
