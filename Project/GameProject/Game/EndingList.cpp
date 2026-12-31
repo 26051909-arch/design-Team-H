@@ -76,7 +76,7 @@ void EndingList::Draw()
     FONT("MyFont60")->Draw(
         100, 170,
         1.0f, 1.0f, 1.0f,
-        "エンド1：未定"
+        "エンド1：飢餓陣営"
     );
 
     FONT("MyFont36")->Draw(
@@ -104,7 +104,7 @@ void EndingList::Draw()
     FONT("MyFont60")->Draw(
         100, 400,
         1.0f, 1.0f, 1.0f,
-        "エンド2：未定"
+        "エンド2：羅生門"
     );
 
     FONT("MyFont36")->Draw(
@@ -132,7 +132,7 @@ void EndingList::Draw()
     FONT("MyFont60")->Draw(
         100, 630,
         1.0f, 1.0f, 1.0f,
-        "エンド3：未定"
+        "エンド3：少女と死"
     );
 
     FONT("MyFont36")->Draw(
@@ -161,7 +161,7 @@ void EndingList::Draw()
     FONT("MyFont60")->Draw(
         100, 860,
         1.0f, 1.0f, 1.0f,
-        "エンド4：未定"
+        "エンド4：ムーン・パレス"
     );
 
     FONT("MyFont36")->Draw(
@@ -171,4 +171,11 @@ void EndingList::Draw()
     );
 
     m_ending_img[3].Draw();
+
+
+    FONT("MyFont60")->Draw(
+        760, 1040,
+        1.0f, 1.0f, 1.0f,
+        "Zでタイトルに戻る"
+    );
 }
