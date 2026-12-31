@@ -29,6 +29,9 @@ private:
 	// エンディング背景画像
 	CImage m_img[4];
 
+	// リザルト画面の背景画像
+	CImage m_resultImg;
+
 	// エンディング文章
 	std::vector<std::string> m_textList;
 
@@ -50,6 +53,22 @@ private:
 
 	// エンディング開始時の髪の束数
 	int m_hairCount;
+
+	// リザルト画面のカウント用
+	int m_displayHairCount;   // 表示中の髪の束数
+	int m_displayTime;        // 表示中のクリア時間
+	int m_resultTimer;        // カウント用タイマー
+
+	// リザルト画面の強調演出用
+	int m_highlightIndex;     // 0:エンド名 1:髪 2:時間
+	int m_highlightTimer;     // 強調演出のタイマー
+	bool m_countFinished;     // カウント終了フラグ
+
+	bool m_highlightFinished;	//3項目すべて強調が終わったかフラグ
+
+
+	// ランキング登録済みか
+	bool m_rankingRegistered;
 
 public:
 

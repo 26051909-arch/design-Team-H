@@ -1,5 +1,7 @@
 #include"Ending.h"
 #include"Player.h"
+#include"Ranking.h"
+#include"Title/Title.h"
 #include"Result/GameResult.h"
 
 
@@ -65,6 +67,13 @@ Ending::Ending(int endingType) : Base(eType_Ending)
         -SCREEN_WIDTH * 0.1f,
         -SCREEN_HEIGHT * 0.1f
     );
+
+
+    // リザルト画面の背景画像
+    m_resultImg = COPY_RESOURCE("GameResult", CImage);
+
+    m_resultImg.SetSize(SCREEN_WIDTH, SCREEN_HEIGHT);
+    m_resultImg.SetPos(0, 0);
 
 
     if (m_endingType == eEnding_1)
@@ -150,6 +159,23 @@ Ending::Ending(int endingType) : Base(eType_Ending)
         };
     }
 
+
+    // リザルト画面の初期化
+    m_displayHairCount = 0;
+    m_displayTime = 0;
+    m_resultTimer = 0;
+
+    m_highlightIndex = 0;
+    m_highlightTimer = 0;
+
+    m_countFinished = false;
+    m_highlightFinished = false;
+
+
+
+    // ランキング登録済みか
+    m_rankingRegistered = false;
+
 }
 
 
@@ -229,6 +255,13 @@ void Ending::Update()
                     // クリアタイム計測終了
                     StopGameTimer();
 
+                    // ランキングに登録（1回だけ）
+                    if (!m_rankingRegistered)
+                    {
+                        Ranking::AddRanking(m_hairCount, GetGameTime());
+                        m_rankingRegistered = true;
+                    }
+
                     // リザルト画面へ
                     m_phase = 3;
 
@@ -289,6 +322,76 @@ void Ending::Update()
                 }
             }
         }
+    }
+
+
+    // -------------------------
+// リザルト画面
+// -------------------------
+    else if (m_phase == 3)
+    {
+
+        // カウントと強調がすべて終了してからタイトルに戻る
+        if (m_countFinished && m_highlightFinished)
+        {
+            if (PUSH(CInput::eButton1))
+            {
+                SetKill();
+                new Title();
+                return;
+            }
+        }
+
+
+        // まだカウント中
+        if (!m_countFinished)
+        {
+            m_resultTimer++;
+
+            // 髪の束数をカウント
+            if (m_resultTimer % 3 == 0)
+            {
+                if (m_displayHairCount < m_hairCount)
+                {
+                    m_displayHairCount++;
+                }
+            }
+
+            // クリア時間をカウント
+            if (m_displayTime < GetGameTime())
+            {
+                m_displayTime++;
+            }
+
+            // 両方のカウントが終了
+            if (m_displayHairCount >= m_hairCount &&
+                m_displayTime >= GetGameTime())
+            {
+                m_countFinished = true;
+                m_highlightIndex = 0;
+                m_highlightTimer = 0;
+            }
+        }
+        // カウント終了後は順番に強調
+        else if (!m_highlightFinished)
+        {
+            m_highlightTimer++;
+
+            // 30フレームごとに次の項目へ
+            if (m_highlightTimer >= 30)
+            {
+                m_highlightTimer = 0;
+                m_highlightIndex++;
+
+                // 3項目すべて強調したら終了
+                if (m_highlightIndex >= 3)
+                {
+                    m_highlightIndex = 2;
+                    m_highlightFinished = true;
+                }
+            }
+        }
+
     }
 }
 
@@ -446,15 +549,18 @@ void Ending::Draw()
 
 
     // -------------------------
-// リザルト画面
-// -------------------------
+ // リザルト画面
+ // -------------------------
     if (m_phase == 3)
     {
-        // 背景
+        // リザルト背景
+        m_resultImg.Draw();
+
+        // 黒い半透明の枠
         Utility::DrawQuad(
-            CVector2D(0, 0),
-            CVector2D(SCREEN_WIDTH, SCREEN_HEIGHT),
-            CVector4D(0.05f, 0.08f, 0.12f, 1.0f)
+            CVector2D(550, 330),
+            CVector2D(850, 450),
+            CVector4D(0.0f, 0.0f, 0.0f, 0.75f)
         );
 
         // エンド名
@@ -466,34 +572,84 @@ void Ending::Draw()
             "エンド4：ムーン・パレス"
         };
 
-        FONT("MyFont60")->Draw(
-            700, 250,
-            1.0f, 1.0f, 1.0f,
-            "%s",
-            endingName[m_endingType]
-        );
+        // 強調中かどうか
+        bool isLarge =
+            m_countFinished &&
+            !m_highlightFinished &&
+            m_highlightTimer < 15;
 
 
-        FONT("MyFont60")->Draw(
-            700, 400,
-            1.0f, 1.0f, 1.0f,
-            "集めた髪の束：%d束",
-            m_hairCount
-        );
+        // ① エンド名
+        if (m_countFinished && m_highlightIndex == 0 && isLarge)
+        {
+            FONT("MyFont72")->Draw(
+                700, 450,
+                1.0f, 1.0f, 1.0f,
+                "%s", endingName[m_endingType]
+            );
+        }
+        else
+        {
+            FONT("MyFont60")->Draw(
+                700, 450,
+                1.0f, 1.0f, 1.0f,
+                "%s", endingName[m_endingType]
+            );
+        }
 
+        // ② 髪の束数
+        if (m_countFinished && m_highlightIndex == 1 && isLarge)
+        {
+            FONT("MyFont72")->Draw(
+                700, 600,
+                1.0f, 1.0f, 1.0f,
+                "集めた髪の束：%d束",
+                m_displayHairCount
+            );
+        }
+        else
+        {
+            FONT("MyFont60")->Draw(
+                700, 600,
+                1.0f, 1.0f, 1.0f,
+                "集めた髪の束：%d束",
+                m_displayHairCount
+            );
+        }
 
-        // クリアタイム
-        int totalSeconds = GetGameTime();
+        // ③ クリアタイム
+        int minutes = m_displayTime / 60;
+        int seconds = m_displayTime % 60;
 
-        int minutes = totalSeconds / 60;
-        int seconds = totalSeconds % 60;
+        if (m_countFinished && m_highlightIndex == 2 && isLarge)
+        {
+            FONT("MyFont72")->Draw(
+                700, 700,
+                1.0f, 1.0f, 1.0f,
+                "クリアタイム：%d分%d秒",
+                minutes,
+                seconds
+            );
+        }
+        else
+        {
+            FONT("MyFont60")->Draw(
+                700, 700,
+                1.0f, 1.0f, 1.0f,
+                "クリアタイム：%d分%d秒",
+                minutes,
+                seconds
+            );
+        }
 
-        FONT("MyFont60")->Draw(
-            700, 500,
-            1.0f, 1.0f, 1.0f,
-            "クリアタイム：%d分%d秒",
-            minutes,
-            seconds
-        );
+        // タイトルに戻る案内
+        if (m_countFinished && m_highlightFinished)
+        {
+            FONT("MyFont60")->Draw(
+                750, 1000,
+                1.0f, 1.0f, 1.0f,
+                "Zを押してタイトルへ戻る"
+            );
+        }
     }
 }

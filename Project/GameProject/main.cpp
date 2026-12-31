@@ -186,7 +186,7 @@ void Init(void)
 	ADD_RESOURCE("Ending2", CImage::CreateImage("Image/Ending/Ending2.png"));
 	ADD_RESOURCE("Ending3", CImage::CreateImage("Image/Ending/Ending3.png"));
 	ADD_RESOURCE("Ending4", CImage::CreateImage("Image/Ending/Ending4.png"));
-
+	ADD_RESOURCE("GameResult", CImage::CreateImage("Image/Ending/ResultHaikei.png"));
 
 	//ƒ^ƒCƒgƒ‹‰æ‘œ
 	ADD_RESOURCE("Rashomon", CImage::CreateImage("Image/Title/Rashoumonn.png"));
@@ -203,6 +203,7 @@ void Init(void)
 	ADD_RESOURCE("EndingList2", CImage::CreateImage("Image/EndingList/Ending2E.png"));
 	ADD_RESOURCE("EndingList3", CImage::CreateImage("Image/EndingList/Ending3E.png"));
 	ADD_RESOURCE("EndingList4", CImage::CreateImage("Image/EndingList/Ending4E.png"));
+	
 
 
 
@@ -212,6 +213,7 @@ void Init(void)
 	ADD_RESOURCE("MyFont36", CFont::CreateInstance("MyFont36", "Font/x12y16pxMaruMonica.ttf", 36));
 	ADD_RESOURCE("MyFont48", CFont::CreateInstance("MyFont48", "Font/x12y16pxMaruMonica.ttf", 48));
 	ADD_RESOURCE("MyFont60", CFont::CreateInstance("MyFont60", "Font/x12y16pxMaruMonica.ttf", 60));
+	ADD_RESOURCE("MyFont72", CFont::CreateInstance("MyFont72", "Font/x12y16pxMaruMonica.ttf", 72));
 
 
 	

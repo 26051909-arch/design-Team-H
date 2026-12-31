@@ -1,6 +1,7 @@
 #include "Title.h"
 #include"Game/Opening.h"
 #include"Game/EndingList.h"
+#include"Game/Ranking.h"
 #include"Result/GameResult.h"
 
 // 雨のアニメーション
@@ -191,7 +192,11 @@ void Title::Update()
         {
             if (PUSH(CInput::eMouseL))
             {
-                m_page = ePage_Ranking;
+                // タイトル画面を終了
+                SetKill();
+
+                // ランキング画面を生成
+                new Ranking();
                 return;
             }
         }
@@ -299,29 +304,6 @@ void Title::Draw()
             "エンディング一覧"
         );
     }
-
-    // 仮のランキング画面
-    else if (m_page == ePage_Ranking)
-    {
-        Utility::DrawQuad(
-            CVector2D(0, 0),
-            CVector2D(SCREEN_WIDTH, SCREEN_HEIGHT),
-            CVector4D(0.05f, 0.08f, 0.12f, 1.0f)
-        );
-
-        FONT("MyFont60")->Draw(
-            780, 300,
-            1.0f, 1.0f, 1.0f,
-            "ランキング"
-        );
-
-        FONT("MyFont60")->Draw(
-            760, 900,
-            1.0f, 1.0f, 1.0f,
-            "Zでタイトルに戻る"
-        );
-    }
-
 
     
 }
