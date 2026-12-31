@@ -90,6 +90,20 @@ Title::Title() : Base(eType_Title)
     m_lightningTimer = 0;
     m_lightningCount = 0;
     m_lightningFlash = false;
+
+
+    // 開始案内の点滅
+    m_startTimer = 0;
+    m_startAlpha = 1.0f;
+
+
+    // ボタンの位置
+    m_rankingRect = CRect(750, 680, 1170, 770);
+    m_endingRect = CRect(750, 800, 1170, 890);
+
+
+    // 最初はタイトル画面
+    m_page = ePage_Title;
 }
 
 
@@ -97,47 +111,100 @@ Title::Title() : Base(eType_Title)
 // 更新
 void Title::Update()
 {
-    // 雨のアニメーション更新
-    m_rain_img.UpdateAnimation();
-
-
-    // -------------------------
-   // 雷の演出
-   // -------------------------
-
-    if (m_lightningFlash)
+    //タイトル画面
+    if (m_page == ePage_Title)
     {
-        m_lightningCount++;
+        // 雨のアニメーション更新
+        m_rain_img.UpdateAnimation();
 
-        // 約6フレーム光らせる
-        if (m_lightningCount >= 6)
+
+        // -------------------------
+       // 雷の演出
+       // -------------------------
+
+        if (m_lightningFlash)
         {
-            m_lightningFlash = false;
-            m_lightningCount = 0;
+            m_lightningCount++;
+
+            // 約6フレーム光らせる
+            if (m_lightningCount >= 6)
+            {
+                m_lightningFlash = false;
+                m_lightningCount = 0;
+            }
+        }
+        else
+        {
+            m_lightningTimer++;
+
+            // 約240フレームごとに雷を光らせる
+            if (m_lightningTimer >= 240)
+            {
+                m_lightningTimer = 0;
+                m_lightningFlash = true;
+                m_lightningCount = 0;
+            }
+        }
+
+        // 開始案内の点滅
+        m_startTimer++;
+
+        int phase = m_startTimer % 120;
+
+        if (phase < 60)
+        {
+            m_startAlpha = 0.3f + (phase / 60.0f) * 0.7f;
+        }
+        else
+        {
+            m_startAlpha = 1.0f - ((phase - 60) / 60.0f) * 0.7f;
+        }
+
+
+        // Enterキーを押したらオープニングへ
+        if (PUSH(CInput::eButton10))
+        {
+            // タイトル画面を終了
+            SetKill();
+
+            // オープニング画面を生成
+            new Opening();
+            return;
+        }
+
+
+        // マウス位置取得
+        CVector2D mousePos = CInput::GetMousePoint();
+
+        // ランキングボタン
+        if (CCollision::CollisionRectPoint(m_rankingRect, mousePos))
+        {
+            if (PUSH(CInput::eMouseL))
+            {
+                m_page = ePage_Ranking;
+                return;
+            }
+        }
+
+        // エンディング一覧ボタン
+        if (CCollision::CollisionRectPoint(m_endingRect, mousePos))
+        {
+            if (PUSH(CInput::eMouseL))
+            {
+                m_page = ePage_EndingList;
+                return;
+            }
         }
     }
+    // 仮のランキング画面・エンディング一覧画面
     else
     {
-        m_lightningTimer++;
-
-        // 約240フレームごとに雷を光らせる
-        if (m_lightningTimer >= 240)
+        // Enterキーでタイトルに戻る
+        if (PUSH(CInput::eButton1))
         {
-            m_lightningTimer = 0;
-            m_lightningFlash = true;
-            m_lightningCount = 0;
+            m_page = ePage_Title;
+            return;
         }
-    }
-
-
-    // Enterキーを押したらオープニングへ
-    if (PUSH(CInput::eButton10))
-    {
-        // タイトル画面を終了
-        SetKill();
-
-        // オープニング画面を生成
-        new Opening();
     }
 }
 
@@ -147,38 +214,132 @@ void Title::Update()
 void Title::Draw()
 {
    
+    // タイトル画面
+    if (m_page == ePage_Title)
+    {
 
-    // 地面
-    m_ground_img.Draw();
+        // 地面
+        m_ground_img.Draw();
 
-    // 雷の光
-    if (m_lightningFlash)
+        // 雷の光
+        if (m_lightningFlash)
+        {
+            Utility::DrawQuad(
+                CVector2D(0, 0),
+                CVector2D(SCREEN_WIDTH, SCREEN_HEIGHT),
+                CVector4D(1.0f, 1.0f, 1.0f, 0.65f)
+            );
+        }
+
+        //左の木の表示
+        m_tree1.Draw();
+        //右の木の表示
+        m_tree2.Draw();
+
+
+        // 背景
+        m_rashomon_img.Draw();
+
+
+        //人
+        m_human1.Draw();
+        m_human2.Draw();
+
+
+        // 雨
+        m_rain_img.Draw();
+
+        // 題名
+        m_title_img.Draw();
+
+
+        // ゲーム開始案内の背景（半透明の黒い枠）
+        Utility::DrawQuad(
+            CVector2D(520, 470),  // 左上の位置
+            CVector2D(880, 80),   // 幅と高さ
+            CVector4D(0.0f, 0.0f, 0.0f, 0.65f)
+        );
+
+        // ゲーム開始案内
+        FONT("MyFont60")->Draw(
+            650, 540,
+            m_startAlpha,
+            m_startAlpha,
+            m_startAlpha,
+            "Enterを押してゲームを始める"
+        );
+
+
+        // ランキングボタン
+        Utility::DrawQuad(
+            CVector2D(790, 620),
+            CVector2D(350, 100),
+            CVector4D(1.0f, 1.0f, 1.0f, 0.95f)
+        );
+
+        FONT("MyFont60")->Draw(
+            850, 695,
+            0.0f, 0.0f, 0.0f,
+            "ランキング"
+        );
+
+
+        // エンディング一覧ボタン
+        Utility::DrawQuad(
+            CVector2D(776, 740),
+            CVector2D(380, 100),
+            CVector4D(1.0f, 1.0f, 1.0f, 0.95f)
+        );
+
+        FONT("MyFont60")->Draw(
+            790, 815,
+            0.0f, 0.0f, 0.0f,
+            "エンディング一覧"
+        );
+    }
+
+    // 仮のランキング画面
+    else if (m_page == ePage_Ranking)
     {
         Utility::DrawQuad(
             CVector2D(0, 0),
             CVector2D(SCREEN_WIDTH, SCREEN_HEIGHT),
-            CVector4D(1.0f, 1.0f, 1.0f, 0.65f)
+            CVector4D(0.05f, 0.08f, 0.12f, 1.0f)
+        );
+
+        FONT("MyFont60")->Draw(
+            780, 300,
+            1.0f, 1.0f, 1.0f,
+            "ランキング"
+        );
+
+        FONT("MyFont60")->Draw(
+            760, 900,
+            1.0f, 1.0f, 1.0f,
+            "Zでタイトルに戻る"
         );
     }
 
-    //左の木の表示
-    m_tree1.Draw();
-    //右の木の表示
-    m_tree2.Draw();
 
+    // 仮のエンディング一覧画面
+    else if (m_page == ePage_EndingList)
+    {
+        Utility::DrawQuad(
+            CVector2D(0, 0),
+            CVector2D(SCREEN_WIDTH, SCREEN_HEIGHT),
+            CVector4D(0.05f, 0.08f, 0.12f, 1.0f)
+        );
 
-    // 背景
-    m_rashomon_img.Draw();
+        FONT("MyFont60")->Draw(
+            700, 250,
+            1.0f, 1.0f, 1.0f,
+            "エンディング一覧"
+        );
 
-
-    //人
-    m_human1.Draw();
-    m_human2.Draw();
-
-
-    // 雨
-    m_rain_img.Draw();
-
-    // 題名
-    m_title_img.Draw();
+        FONT("MyFont60")->Draw(
+            760, 900,
+            1.0f, 1.0f, 1.0f,
+            "Zでタイトルに戻る"
+        );
+    }
 }

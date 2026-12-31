@@ -33,6 +33,29 @@ private:
     int m_lightningCount;  // 光っている時間
     bool m_lightningFlash; // 雷が光っているか
 
+
+    // ゲーム開始案内の点滅
+    int m_startTimer;
+    float m_startAlpha;
+
+
+    // 画面の種類
+    enum
+    {
+        ePage_Title,
+        ePage_Ranking,
+        ePage_EndingList
+    };
+
+    int m_page;
+
+
+    // ランキング・エンディング一覧の枠
+    CRect m_rankingRect;
+    CRect m_endingRect;
+
+
+
 public:
 
     Title();

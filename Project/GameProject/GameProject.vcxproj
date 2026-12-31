@@ -27,6 +27,7 @@
     <ClInclude Include="Game\DorobouY.h" />
     <ClInclude Include="Game\DSlash.h" />
     <ClInclude Include="Game\Ending.h" />
+    <ClInclude Include="Game\EndingList.h" />
     <ClInclude Include="Game\Field.h" />
     <ClInclude Include="Game\Fire.h" />
     <ClInclude Include="Game\Geninn.h" />
@@ -44,6 +45,7 @@
     <ClInclude Include="Game\PGuard.h" />
     <ClInclude Include="Game\Player.h" />
     <ClInclude Include="Game\PSlash.h" />
+    <ClInclude Include="Game\Ranking.h" />
     <ClInclude Include="Game\Splash.h" />
     <ClInclude Include="Game\Talk.h" />
     <ClInclude Include="Title\Title.h" />
@@ -60,6 +62,7 @@
     <ClCompile Include="Game\DorobouY.cpp" />
     <ClCompile Include="Game\DSlash.cpp" />
     <ClCompile Include="Game\Ending.cpp" />
+    <ClCompile Include="Game\EndingList.cpp" />
     <ClCompile Include="Game\Field.cpp" />
     <ClCompile Include="Game\Fire.cpp" />
     <ClCompile Include="Game\Geninn.cpp" />
@@ -77,6 +80,7 @@
     <ClCompile Include="Game\PGuard.cpp" />
     <ClCompile Include="Game\Player.cpp" />
     <ClCompile Include="Game\PSlash.cpp" />
+    <ClCompile Include="Game\Ranking.cpp" />
     <ClCompile Include="Game\Splash.cpp" />
     <ClCompile Include="Game\Talk.cpp" />
     <ClCompile Include="Title\Title.cpp" />

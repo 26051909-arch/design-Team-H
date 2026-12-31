@@ -32,6 +32,8 @@
     <ClCompile Include="Game\Ending.cpp" />
     <ClCompile Include="Title\Title.cpp" />
     <ClCompile Include="Game\Opening.cpp" />
+    <ClCompile Include="Game\Ranking.cpp" />
+    <ClCompile Include="Game\EndingList.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Base\Base.h" />
@@ -65,5 +67,7 @@
     <ClInclude Include="Game\Ending.h" />
     <ClInclude Include="Title\Title.h" />
     <ClInclude Include="Game\Opening.h" />
+    <ClInclude Include="Game\Ranking.h" />
+    <ClInclude Include="Game\EndingList.h" />
   </ItemGroup>
 </Project>
