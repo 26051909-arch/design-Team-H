@@ -36,6 +36,8 @@ enum {
     eType_Talk,
     eType_Ending,
     eType_Title,
+    eType_EndingList,
+    eType_Ranking,
     eType_Scene,
 };
 

@@ -1,5 +1,6 @@
 #include "Title.h"
 #include"Game/Opening.h"
+#include"Game/EndingList.h"
 
 // 雨のアニメーション
 static TexAnim _rain[] =
@@ -97,9 +98,13 @@ Title::Title() : Base(eType_Title)
     m_startAlpha = 1.0f;
 
 
-    // ボタンの位置
-    m_rankingRect = CRect(750, 680, 1170, 770);
-    m_endingRect = CRect(750, 800, 1170, 890);
+   // ボタンの位置
+
+    // ランキング：左上 (790, 620)、右下 (1140, 720)
+    m_rankingRect = CRect(790, 620, 1140, 720);
+
+    // エンディング一覧：左上 (776, 740)、右下 (1156, 840)
+    m_endingRect = CRect(776, 740, 1156, 840);
 
 
     // 最初はタイトル画面
@@ -173,7 +178,6 @@ void Title::Update()
         }
 
 
-        // マウス位置取得
         CVector2D mousePos = CInput::GetMousePoint();
 
         // ランキングボタン
@@ -191,21 +195,13 @@ void Title::Update()
         {
             if (PUSH(CInput::eMouseL))
             {
-                m_page = ePage_EndingList;
+                SetKill();
+                new EndingList();
                 return;
             }
         }
     }
-    // 仮のランキング画面・エンディング一覧画面
-    else
-    {
-        // Enterキーでタイトルに戻る
-        if (PUSH(CInput::eButton1))
-        {
-            m_page = ePage_Title;
-            return;
-        }
-    }
+    
 }
 
 
@@ -321,25 +317,5 @@ void Title::Draw()
     }
 
 
-    // 仮のエンディング一覧画面
-    else if (m_page == ePage_EndingList)
-    {
-        Utility::DrawQuad(
-            CVector2D(0, 0),
-            CVector2D(SCREEN_WIDTH, SCREEN_HEIGHT),
-            CVector4D(0.05f, 0.08f, 0.12f, 1.0f)
-        );
-
-        FONT("MyFont60")->Draw(
-            700, 250,
-            1.0f, 1.0f, 1.0f,
-            "エンディング一覧"
-        );
-
-        FONT("MyFont60")->Draw(
-            760, 900,
-            1.0f, 1.0f, 1.0f,
-            "Zでタイトルに戻る"
-        );
-    }
+    
 }

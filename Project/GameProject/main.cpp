@@ -25,6 +25,8 @@
 #include"Game/GGuard.h"
 #include"Game/Talk.h"
 #include"Game/Ending.h"
+#include"Game/EndingList.h"
+#include"Game/Ranking.h"
 #include"Title/Title.h"
 #include"Game/Heal.h"
 
@@ -193,6 +195,13 @@ void Init(void)
 	ADD_RESOURCE("Tree1", CImage::CreateImage("Image/Title/tree1.png"));
 	ADD_RESOURCE("Human1", CImage::CreateImage("Image/Title/Human1.png"));
 	ADD_RESOURCE("Human2", CImage::CreateImage("Image/Title/Human2.png"));
+
+
+	//エンディング一覧
+	ADD_RESOURCE("EndingList1", CImage::CreateImage("Image/EndingList/Ending1E.png"));
+	ADD_RESOURCE("EndingList2", CImage::CreateImage("Image/EndingList/Ending2E.png"));
+	ADD_RESOURCE("EndingList3", CImage::CreateImage("Image/EndingList/Ending3E.png"));
+	ADD_RESOURCE("EndingList4", CImage::CreateImage("Image/EndingList/Ending4E.png"));
 
 
 
