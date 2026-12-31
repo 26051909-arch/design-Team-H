@@ -47,9 +47,15 @@ private:
 	// 改行位置で待機しているか
 	bool m_waitNextLine;
 
+
+	// エンディング開始時の髪の束数
+	int m_hairCount;
+
 public:
 
 	Ending(int endingType);
 	void Update();
 	void Draw();
+
+	
 };

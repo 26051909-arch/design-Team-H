@@ -1,6 +1,7 @@
 #include "Title.h"
 #include"Game/Opening.h"
 #include"Game/EndingList.h"
+#include"Result/GameResult.h"
 
 // 雨のアニメーション
 static TexAnim _rain[] =
@@ -169,6 +170,11 @@ void Title::Update()
         // Enterキーを押したらオープニングへ
         if (PUSH(CInput::eButton10))
         {
+
+            // タイマー開始
+            StartGameTimer();
+
+
             // タイトル画面を終了
             SetKill();
 

@@ -1,10 +1,24 @@
 #include"Ending.h"
+#include"Player.h"
+#include"Result/GameResult.h"
 
 
 Ending::Ending(int endingType) : Base(eType_Ending)
 {
     // エンディングの種類
     m_endingType = endingType;
+
+
+    // プレイヤーから髪の束数を取得
+    m_hairCount = 0;
+
+    Player* player = (Player*)Base::FindObject(eType_Player);
+
+    if (player != nullptr)
+    {
+        m_hairCount = player->GetHair();
+    }
+
 
     // フェードアウト初期値
     m_phase = 0;
@@ -211,6 +225,13 @@ void Ending::Update()
                 if (m_textIndex >= (int)m_textList.size())
                 {
                     m_textFinished = true;
+
+                    // クリアタイム計測終了
+                    StopGameTimer();
+
+                    // リザルト画面へ
+                    m_phase = 3;
+
                     return;
                 }
 
@@ -274,7 +295,7 @@ void Ending::Update()
 
 void Ending::Draw()
 {
-    if (m_phase >= 1)
+    if (m_phase >= 1 && m_phase <= 2)
     {
         // 画面全体を不透明な黒にする
         Utility::DrawQuad(
@@ -421,5 +442,58 @@ void Ending::Draw()
                 "▼[Z]"
             );
         }
+    }
+
+
+    // -------------------------
+// リザルト画面
+// -------------------------
+    if (m_phase == 3)
+    {
+        // 背景
+        Utility::DrawQuad(
+            CVector2D(0, 0),
+            CVector2D(SCREEN_WIDTH, SCREEN_HEIGHT),
+            CVector4D(0.05f, 0.08f, 0.12f, 1.0f)
+        );
+
+        // エンド名
+        const char* endingName[] =
+        {
+            "エンド1：飢餓陣営",
+            "エンド2：羅生門",
+            "エンド3：少女と死",
+            "エンド4：ムーン・パレス"
+        };
+
+        FONT("MyFont60")->Draw(
+            700, 250,
+            1.0f, 1.0f, 1.0f,
+            "%s",
+            endingName[m_endingType]
+        );
+
+
+        FONT("MyFont60")->Draw(
+            700, 400,
+            1.0f, 1.0f, 1.0f,
+            "集めた髪の束：%d束",
+            m_hairCount
+        );
+
+
+        // クリアタイム
+        int totalSeconds = GetGameTime();
+
+        int minutes = totalSeconds / 60;
+        int seconds = totalSeconds % 60;
+
+        FONT("MyFont60")->Draw(
+            700, 500,
+            1.0f, 1.0f, 1.0f,
+            "クリアタイム：%d分%d秒",
+            minutes,
+            seconds
+        );
     }
 }

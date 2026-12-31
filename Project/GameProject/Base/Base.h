@@ -35,6 +35,7 @@ enum {
     eType_UI,
     eType_Talk,
     eType_Ending,
+    eType_GameResult,
     eType_Title,
     eType_EndingList,
     eType_Ranking,

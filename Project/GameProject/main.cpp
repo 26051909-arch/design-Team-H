@@ -26,6 +26,7 @@
 #include"Game/Talk.h"
 #include"Game/Ending.h"
 #include"Game/EndingList.h"
+#include"Result/GameResult.h"
 #include"Game/Ranking.h"
 #include"Title/Title.h"
 #include"Game/Heal.h"

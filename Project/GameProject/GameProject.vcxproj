@@ -48,6 +48,7 @@
     <ClInclude Include="Game\Ranking.h" />
     <ClInclude Include="Game\Splash.h" />
     <ClInclude Include="Game\Talk.h" />
+    <ClInclude Include="Result\GameResult.h" />
     <ClInclude Include="Title\Title.h" />
     <ClInclude Include="Game\Trader.h" />
     <ClInclude Include="Game\UI.h" />
@@ -83,6 +84,7 @@
     <ClCompile Include="Game\Ranking.cpp" />
     <ClCompile Include="Game\Splash.cpp" />
     <ClCompile Include="Game\Talk.cpp" />
+    <ClCompile Include="Result\GameResult.cpp" />
     <ClCompile Include="Title\Title.cpp" />
     <ClCompile Include="Game\Trader.cpp" />
     <ClCompile Include="Game\UI.cpp" />
